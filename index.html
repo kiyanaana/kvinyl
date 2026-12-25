@@ -714,6 +714,71 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .songresult button.added{background:#f1efeb!important;color:#55514b!important;border-color:#ddd8cf!important}
 .albumtools button{color:#77736d!important}
 
+
+
+/* Restored tactile recording sequence, record wall and neutral privacy choice */
+.process .factory-scene{
+ display:grid!important;position:relative!important;visibility:visible!important;
+ width:min(64vw,700px)!important;height:clamp(220px,42vh,430px)!important;
+ overflow:hidden!important;perspective:1000px!important;
+ background:linear-gradient(150deg,#f4f1eb,#d8d4cc 58%,#bdb7ac)!important;
+ border:1px solid #c9c3b8!important;border-radius:5px!important;
+ box-shadow:inset 0 2px 5px #fff9,0 22px 45px #0002!important;
+}
+.process .press-machine{
+ display:grid!important;visibility:visible!important;position:relative!important;
+ width:min(42vw,360px)!important;aspect-ratio:1.12!important;
+ background:linear-gradient(145deg,#f0eee8,#aaa69e 52%,#77736c)!important;
+ border:1px solid #8d8981!important;border-radius:8px!important;
+ box-shadow:inset 0 2px 3px #fff9,0 18px 28px #0003!important;
+ transform:perspective(700px) rotateX(7deg)!important;
+}
+.process .press-machine:before{width:76%!important;background:radial-gradient(circle,#aaa69e 0 4%,#282827 4.5% 5%,#151515 5.5% 70%,#555 71% 73%,#999 74%)!important;box-shadow:inset 0 3px 8px #fff5,0 5px 12px #0005!important}
+.process .press-machine:after{display:block!important;width:18%!important;height:18%!important;background:radial-gradient(circle at 35% 30%,#fff,#c8c8c8 30%,#555 70%,#222)!important;box-shadow:0 0 0 5px #222!important}
+.process .press-platter{display:block!important;position:absolute!important;z-index:1!important;width:76%!important;aspect-ratio:1!important;border-radius:50%!important;background:radial-gradient(circle,#aaa 0 4%,#222 4.5% 5%,#151515 5.5% 70%,#555 71% 73%,#aaa 74%)!important;box-shadow:inset 0 4px 12px #fff5,0 12px 15px #0005!important;animation:spin 2.6s linear infinite!important}
+.process .press-disc{display:block!important;position:absolute!important;z-index:2!important;width:70%!important;aspect-ratio:1!important;border-radius:50%!important;opacity:1!important;background:repeating-radial-gradient(circle,#111 0 1px,#353535 1.5px 2.5px,#101010 3px 4px)!important;box-shadow:inset 0 2px 6px #fff5,0 5px 12px #0006!important;animation:spin 2.6s linear infinite!important}
+.process .press-arm{display:block!important;z-index:5!important;width:39%!important;height:10px!important;right:6%!important;top:15%!important;background:linear-gradient(#fff,#aaa 45%,#555 55%,#eee)!important;box-shadow:0 3px 5px #0003!important}
+.process .press-plate{display:block!important;z-index:6!important;left:8%!important;right:8%!important;height:18%!important;top:-10%!important;background:linear-gradient(180deg,#fff,#bfc1c0 35%,#777 50%,#dfe0df 70%,#999)!important;box-shadow:0 12px 18px #0004!important;animation:pressDown 4.2s ease-in-out infinite!important}
+.process .press-hub{display:block!important;z-index:7!important}
+.process .process-material{display:block!important;position:absolute!important;inset:0!important;z-index:8!important;pointer-events:none!important}
+.process .process-material span,.process .process-material i,.process .process-material b{display:block!important}
+.process[data-stage="0"] .press-arm{transform:rotate(53deg)!important}
+.process[data-stage="1"] .press-arm{transform:rotate(22deg) translateX(-10px)!important}
+.process[data-stage="2"] .press-plate{animation:pressDown 1.8s ease-in-out infinite!important}
+.process[data-stage="3"] .press-disc{filter:brightness(1.35)!important}
+.process[data-stage="4"] .press-plate{animation:pressDown 1.4s ease-in-out infinite!important}
+.process[data-stage="5"] .press-disc{filter:brightness(1.25)!important;transform:scale(.98)!important}
+.process[data-stage="6"] .press-arm{transform:rotate(70deg)!important}
+.process .process-copy .progress i{background:#34332f!important}
+.process .processline,.process .process-kicker{color:#272622!important}
+.process .process-detail{color:#77736b!important}
+.shelf{display:flex!important;align-items:flex-end!important;gap:3px!important;height:clamp(88px,15vh,130px)!important;flex:none!important;overflow:hidden!important;border-bottom:8px solid #dedbd4!important;background:transparent!important;box-shadow:0 8px 10px -9px #000!important}
+.shelf .spine{display:flex!important;width:clamp(12px,2.1vw,25px)!important;flex:none!important;border:1px solid #b9b1a5!important;border-radius:0!important;box-shadow:inset 2px 0 3px #fff8,2px 0 3px #0002!important}
+.album{cursor:pointer!important}
+.album .cover{position:relative!important;cursor:pointer!important}
+.album .cover .album-play{display:grid!important;position:absolute!important;inset:0!important;margin:auto!important;width:54px!important;height:54px!important;border:1px solid #ffffffc9!important;border-radius:50%!important;background:#ffffffdf!important;color:#222!important;place-items:center!important;opacity:0!important;transform:scale(.86)!important;transition:opacity .18s,transform .18s!important;z-index:5!important;box-shadow:0 5px 18px #0002!important}
+.album:hover .cover .album-play,.album:focus-within .cover .album-play{opacity:1!important;transform:scale(1)!important}
+.album .cover .album-play span{display:block!important;font-size:20px!important;margin-left:3px!important;color:#222!important}
+.albumtools button:first-child{display:none!important}
+.albumtools button{color:#777!important}
+@media(hover:none) and (pointer:coarse){.album .cover .album-play{opacity:1!important;transform:none!important}}
+.privacy-modal{background:#17171766!important;backdrop-filter:blur(10px)!important}
+.privacy-card{background:#fff!important;border:1px solid #e4e0d8!important;border-radius:8px!important;box-shadow:0 22px 65px #0002!important}
+.privacy-card .eyebrow{color:#77736b!important}
+.privacy-card h2{color:#222!important}
+.privacy-card p{color:#777!important}
+.privacy-choice{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin:20px 0 0!important}
+.privacy-option{background:#f5f3ee!important;color:#242321!important;border:1px solid #d9d5cc!important;border-radius:3px!important;min-height:44px!important}
+.privacy-option.active{background:#242321!important;color:#fff!important;border-color:#242321!important;box-shadow:none!important}
+.privacy-option:focus-visible{outline:2px solid #888!important}
+.privacy-card .primary{background:#242321!important;color:#fff!important;border:0!important;border-radius:3px!important}
+@media(max-width:760px){
+ .process .factory-scene{width:min(88vw,430px)!important;height:min(34dvh,270px)!important}
+ .process .press-machine{width:min(68vw,300px)!important}
+ .shelf{height:76px!important}
+ .shelf .spine{width:14px!important}
+}
+
 </style></head>
 <body class="menu-closed"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" title="Open menu">☰</button><div id="app">
 <aside class="sidebar" id="sidebar"><div class="brand">THE VINYL ROOM</div>
@@ -907,6 +972,14 @@ function renderLibrary(){
    title.textContent=r.name||'Untitled';
    cover.append(title);
   }
+  const play=document.createElement('button');
+  play.type='button';play.className='album-play';play.setAttribute('aria-label','Play '+(r.name||'record'));
+  const triangle=document.createElement('span');triangle.textContent='▶';play.append(triangle);
+  play.onclick=e=>{e.stopPropagation();current=i;showView('listening');startPlayback()};
+  cover.append(play);
+  cover.onclick=()=>openEditor(r.id);
+  cover.tabIndex=0;cover.setAttribute('role','button');cover.setAttribute('aria-label','Edit '+(r.name||'record'));
+  cover.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEditor(r.id)}};
   const meta=document.createElement('div');
   meta.className='albummeta';
   const name=document.createElement('span');
