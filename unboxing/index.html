@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>a record for you · the vinyl room</title>
+<style>
+:root{color-scheme:light;--ink:#171717;--muted:#777;--line:#e7e7e7}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:grid;place-items:center;padding:28px}
+main{width:min(100%,520px);text-align:center}
+.eyebrow{font-size:10px;letter-spacing:.2em;color:#888;text-transform:lowercase}
+h1{font-size:clamp(28px,6vw,42px);font-weight:500;letter-spacing:-.06em;margin:15px 0 8px}
+.subtitle{font-size:13px;color:#777;margin:0 0 30px}
+.scene{height:310px;display:grid;place-items:center;position:relative;perspective:900px;margin:0 auto 24px}
+.sleeve{width:min(68vw,270px);aspect-ratio:1;background:#e8e8e8;background-size:cover;background-position:center;box-shadow:0 18px 45px #00000014;position:absolute;display:grid;place-items:end center;padding:18px;transform:translateX(-22px) rotate(-5deg);transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.sleeve:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#ffffff22,transparent 55%);pointer-events:none}
+.sleeve span{font-size:12px;letter-spacing:.04em;position:relative;z-index:1;background:#ffffffc9;padding:7px 12px;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.disc{width:min(62vw,248px);aspect-ratio:1;border-radius:50%;position:absolute;left:calc(50% + 28px);top:50%;transform:translate(-50%,-50%) scale(.78);opacity:0;background:repeating-radial-gradient(circle,#111 0 1px,#292929 1.5px 2px,#111 2.5px 3.5px);box-shadow:0 18px 35px #0004;transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .7s}
+.disc:after{content:"";position:absolute;inset:37%;border-radius:50%;background:var(--label,#eee) var(--label-image,none) center/cover no-repeat;border:4px solid #222}
+.open .sleeve{transform:translateX(-125px) rotate(-9deg)}
+.open .disc{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.meta{min-height:48px;margin:0 auto 22px}
+.meta strong{display:block;font-size:17px;font-weight:600}
+.meta span{display:block;font-size:12px;color:#888;margin-top:5px}
+.note{font-family:Georgia,serif;font-style:italic;font-size:15px;line-height:1.6;color:#555;max-width:360px;margin:0 auto 24px;white-space:pre-wrap}
+.actions{display:flex;flex-direction:column;gap:9px;width:min(100%,300px);margin:0 auto}
+button,a{font:inherit;text-decoration:none}
+button{border:1px solid var(--ink);background:var(--ink);color:#fff;padding:14px 18px;font-size:12px;cursor:pointer}
+a.secondary{border:1px solid var(--line);color:#555;padding:13px 18px;font-size:12px}
+.status{font-size:11px;color:#999;margin-top:18px}
+.error{color:#777;font-size:14px;line-height:1.6}
+@media(max-width:480px){body{padding:20px}.scene{height:270px}.open .sleeve{transform:translateX(-92px) rotate(-9deg)}}
+</style>
+</head>
+<body>
+<main id="experience">
+<div class="eyebrow">the vinyl room · a little something for you</div>
+<h1>you've received a record.</h1>
+<p class="subtitle">made especially for you.</p>
+<div class="scene" id="scene">
+<div class="disc" id="disc"></div>
+<div class="sleeve" id="sleeve"><span id="sleeveTitle"></span></div>
+</div>
+<div class="meta"><strong id="recordName"></strong><span id="recordArtist"></span></div>
+<p class="note" id="recordNote"></p>
+<div class="actions">
+<button id="openGift">open your record</button>
+<a class="secondary" id="playRecord" hidden>play this vinyl</a>
+<a class="secondary" href="../">visit the vinyl room</a>
+</div>
+<div class="status" id="status">your record is being added to your library.</div>
+</main>
+<script>
+(()=>{
+ const KEY='vinylroom.records.v3';
+ const params=new URLSearchParams(location.hash.slice(1));
+ const encoded=params.get('vinyl');
+ const status=document.getElementById('status');
+ const fail=()=>{document.getElementById('experience').innerHTML='<p class="error">this record link is incomplete or invalid. ask the sender to share the vinyl again.</p>';};
+ if(!encoded){fail();return}
+ let record;
+ try{
+  record=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(encoded)))));
+  if(!record||typeof record!=='object'||!Array.isArray(record.tracks))throw new Error('invalid record');
+ }catch(e){fail();return}
+ const id='gift-'+encoded.slice(0,32).replace(/[^a-z0-9]/gi,'');
+ record.id=id;
+ record.visibility='private';
+ let records=[];
+ try{records=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(records))records=[]}catch(e){records=[]}
+ const existing=records.findIndex(item=>item.id===id);
+ if(existing>=0)records[existing]={...records[existing],...record};
+ else records.unshift(record);
+ try{localStorage.setItem(KEY,JSON.stringify(records));}
+ catch(e){status.textContent='your browser storage is full. the record is ready here, but could not be saved to your library.'}
+ const sleeve=document.getElementById('sleeve');
+ sleeve.style.backgroundColor=record.sleeve||'#eee';
+ if(record.cover)sleeve.style.backgroundImage='url("'+String(record.cover).replace(/"/g,'')+'")';
+ document.getElementById('sleeveTitle').textContent=record.name||'a record for you';
+ document.getElementById('recordName').textContent=record.name||'untitled record';
+ document.getElementById('recordArtist').textContent=record.artist||'a gift from someone special';
+ document.getElementById('recordNote').textContent=record.note||'';
+ document.getElementById('disc').style.setProperty('--label',record.label||'#eee');
+ const label=record.labelImage||record.cover;
+ if(label)document.getElementById('disc').style.setProperty('--label-image','url("'+String(label).replace(/"/g,'')+'")');
+ const play=document.getElementById('playRecord');
+ play.href='../listeningroom/?record='+encodeURIComponent(id)+'&autoplay=1';
+ play.hidden=false;
+ document.getElementById('openGift').addEventListener('click',()=>{
+  document.getElementById('scene').classList.add('open');
+  document.getElementById('openGift').hidden=true;
+  status.textContent='added to your library · ready to listen';
+ });
+ status.textContent=existing>=0?'this record is already in your library.':'the record has been added to your library.';
+})();
+</script>
+</body>
+</html>
