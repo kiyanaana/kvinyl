@@ -87,7 +87,7 @@ button:hover,.listen:hover{transform:translateY(-2px);background:#333}
  const label=record.labelImage||record.cover;if(label)$('disc').style.setProperty('--label-image','url("'+String(label).replace(/"/g,'')+'")');
  $('status').textContent=saved?(existing>=0?'this record is in your library':'added to your library'):'your browser could not save this record, but you can still open it';
  const hasNote=String(record.note||'').trim().length>0;
- $('noteText').textContent=record.note||'';if(!hasNote){$('noteLabel').textContent='your record is ready';$('noteText').hidden=true;$('noteSub').textContent='would you like to listen to it?';}else{$('noteSub').textContent='would you like to listen to this record?';}
+ $('noteText').textContent=record.note||'';if(!hasNote){$('noteLabel').textContent='';$('noteText').hidden=true;$('noteSub').textContent='would you like to listen to it?';}else{$('noteSub').textContent='would you like to listen to this record?';}
  const listen=()=>{location.href='../listeningroom/?record='+encodeURIComponent(id)+'&autoplay=1'};
  $('listenButton').addEventListener('click',listen);
  let startX=0,startY=0,offset=0,dragging=false,done=false;
