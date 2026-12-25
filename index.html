@@ -86,6 +86,54 @@ body.menu-open .menu-toggle{left:218px}
 #app{min-height:100%;width:100%}
 .main{width:100%}
 @media(max-width:760px){.sidebar{width:min(245px,82vw)}body.menu-open .menu-toggle{left:min(258px,calc(82vw + 13px))}}
+
+/* Refined 2020s Apple-like finish and realistic record rendering */
+:root{--ink:#17191c;--muted:#777d84;--line:#e6e8eb;--paper:#fff;--soft:#f5f6f7;--accent:#17191c}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:-.012em}
+button,input,textarea{font-family:inherit}
+.vinyl,.readyvinyl,.press-disc{border-radius:50%;position:relative;overflow:hidden;background-color:#090a0b;background-image:repeating-radial-gradient(circle at 48% 48%,#08090a 0 1px,#25282b 1.4px 2px,#111315 2.4px 3.2px,#303337 3.4px 4px);box-shadow:inset 0 1px 2px #fff8,inset 0 -18px 30px #000b,0 26px 42px #0003,0 5px 10px #0003}
+.vinyl:before,.readyvinyl:before,.press-disc:before{content:"";position:absolute;inset:2%;border-radius:50%;background:repeating-radial-gradient(circle at 48% 48%,transparent 0 3px,#ffffff0b 3.5px 4px);pointer-events:none}
+.vinyl:after,.readyvinyl:after,.press-disc:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(125deg,#ffffff38 0%,transparent 20%,transparent 52%,#ffffff12 65%,transparent 76%);pointer-events:none}
+.readyvinyl{width:min(34vw,330px);aspect-ratio:1;flex:none}
+.readyvinyl:focus{outline:none}
+.privacy-modal{display:none;position:absolute;inset:0;z-index:20;background:#11182755;backdrop-filter:blur(16px);align-items:center;justify-content:center;padding:24px}
+.privacy-modal.show{display:flex}
+.privacy-card{width:min(440px,100%);background:#fff;border:1px solid #ffffffb8;border-radius:24px;padding:32px;box-shadow:0 24px 80px #0002}
+.privacy-card .eyebrow{font-size:10px;letter-spacing:.16em;color:#858b92;font-weight:700}
+.privacy-card h2{font-size:25px;line-height:1.15;letter-spacing:-.04em;margin:16px 0 10px;color:#17191c}
+.privacy-card p{font-size:14px;line-height:1.5;color:#6b7178;margin:0 0 24px}
+.privacy-check{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid #eceef0;border-bottom:1px solid #eceef0;font-size:14px}
+.privacy-check input{width:18px;height:18px;accent-color:#17191c}
+.privacy-card .primary{width:100%;margin-top:24px;min-height:46px;border-radius:12px;background:#17191c;color:#fff;border:0}
+.ready{gap:20px}
+.ready h2{font-size:25px;letter-spacing:-.04em;color:#17191c}
+.readyactions{gap:10px}
+.readyactions button{min-height:44px;border-radius:12px}
+.readyactions .primary{background:#17191c;color:#fff}
+.readyactions .secondary{background:#f4f5f6;border:1px solid #e6e8eb;color:#17191c}
+.process{background:radial-gradient(ellipse at 50% 30%,#fff 0%,#f7f8f9 58%,#eceff2 100%)}
+.factory-scene{position:relative;width:min(60vw,520px);height:min(40vh,330px);display:grid;place-items:center;perspective:900px}
+.press-machine{transform-style:preserve-3d;transition:transform .7s ease,filter .7s ease}
+.press-machine.spin{animation:machineFloat 4s ease-in-out infinite}
+.press-disc{transition:transform .8s ease,filter .8s ease}
+.process[data-stage="0"] .press-machine{transform:rotateX(8deg) scale(.92)}
+.process[data-stage="1"] .press-arm{transform:rotate(12deg) translateX(10px)}
+.process[data-stage="2"] .press-plate{transform:translateY(-28px)}
+.process[data-stage="3"] .press-plate{transform:translateY(12px)}
+.process[data-stage="4"] .press-plate{transform:translateY(12px) scaleY(.96)}
+.process[data-stage="5"] .press-disc{filter:brightness(1.35);transform:rotate(8deg)}
+.process[data-stage="6"] .press-disc{filter:brightness(1.1);transform:scale(.94)}
+.process-detail{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:12px;color:#737b84}
+.processline{font-size:19px;color:#20242a;letter-spacing:-.025em}
+.process-count{font-size:10px;letter-spacing:.14em;color:#9299a1}
+.progress{background:#e5e8eb;border-radius:99px;overflow:hidden}
+.progress i{background:#252a30;border-radius:99px;transition:width .5s ease}
+@keyframes machineFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.songresult{transition:background .16s ease,transform .16s ease}
+.songresult:hover{background:#f4f6f8;transform:translateY(-1px)}
+#songSearch{transition:border-color .15s,box-shadow .15s}
+#songSearch:focus{border-color:#9ca3aa;box-shadow:0 0 0 4px #1111110a}
+@media(max-width:760px){.readyvinyl{width:min(58vw,280px)}.privacy-card{padding:25px}.factory-scene{width:85vw;height:34vh}}
 </style></head>
 <body class="menu-closed"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" title="Open menu">☰</button><div id="app">
 <aside class="sidebar" id="sidebar"><div class="brand">THE VINYL ROOM</div>
@@ -119,8 +167,8 @@ body.menu-open .menu-toggle{left:218px}
 </div></div>
 <div class="studiofoot"><button class="secondary" id="studioPrev" style="display:none">Back</button><button class="primary" id="studioNext">Next →</button><button class="primary" id="makeVinyl" style="display:none">Make my vinyl</button></div>
 </div>
-<div class="process" id="process"><div class="press-machine spin"><div class="press-plate"></div><div class="press-platter"></div><div class="press-disc"></div><div class="press-arm"></div><div class="press-hub"></div></div><div class="processline" id="processLine">Mastering</div><div class="progress"><i id="progressBar"></i></div></div>
-<div class="ready" id="ready"><div class="readyvinyl" id="finalVinyl"></div><h2>Your vinyl is ready!</h2><div class="readyactions"><div class="visibility"><button class="active" data-visibility="private">Private</button><button data-visibility="public">Public</button></div><div class="shareline"><button class="secondary" id="shareBtn">Share it to a loved one ↗</button><button class="secondary" id="copyBtn">Copy link</button></div><button class="primary" id="readyLibrary">Go to library</button><button class="secondary" id="readyListen">Go to listening room</button><button class="backtoedit" id="backToEdit">← Back to editing</button></div></div>
+<div class="process" id="process"><div class="factory-scene" id="factoryScene"><div class="press-machine spin"><div class="press-plate"></div><div class="press-platter"></div><div class="press-disc"></div><div class="press-arm"></div><div class="press-hub"></div></div><div class="process-detail" id="processDetail">Preparing the audio master</div></div><div class="processline" id="processLine">Mastering</div><div class="progress"><i id="progressBar"></i></div><div class="process-count" id="processCount">STEP 1 OF 7</div></div>
+<div class="ready" id="ready"><div class="readyvinyl" id="finalVinyl"></div><h2>Your vinyl is ready.</h2><div class="readyactions"><div class="shareline"><button class="primary" id="shareBtn">Share it to a loved one ↗</button><button class="secondary" id="copyBtn">Copy link</button></div><button class="secondary" id="readyLibrary">Go to library</button><button class="secondary" id="readyListen">Go to listening room</button><button class="backtoedit" id="backToEdit">← Back to editing</button></div></div><div class="privacy-modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle"><div class="privacy-card"><span class="eyebrow">YOUR NEW RECORD</span><h2 id="privacyTitle">Your vinyl is ready to be shared.</h2><p>It will be public by default. Would you like to keep it private?</p><label class="privacy-check"><input id="keepPrivate" type="checkbox"> <span>Keep this record private</span></label><button class="primary" id="privacyDone">Done</button></div></div>
 </section>
 <section class="view" id="library"><div class="library"><div class="viewhead"><h1>Library</h1><button class="primary" data-go="studio">＋ Create</button></div><div class="shelf" id="shelf"></div><div class="albumgrid" id="albumGrid"></div></div>
 <div class="editor" id="editor"><div class="viewhead"><button class="back" id="closeEditor">← Back</button><button class="plain" id="deleteRecord">Delete record</button></div><div class="editorgrid"><div class="editpreview"><div class="vinyl" id="editDisc"></div></div><div class="editfields"><input class="field" id="editName" placeholder="Record name"><textarea class="field fieldarea" id="editNote" placeholder="Note"></textarea><div class="swatches" id="editColors"></div><div class="visibility"><button data-editvis="private">Private</button><button data-editvis="public">Public</button></div><button class="secondary" id="editCover">Change cover image</button><input id="editCoverFile" type="file" accept="image/*" hidden><button class="primary" id="saveEdit">Save changes</button></div></div></div>
@@ -154,10 +202,43 @@ let searchResults=[];
 function renderSearchResults(){const box=$('#songResults');box.innerHTML='';searchResults.forEach(song=>{const added=draft.tracks.some(t=>t.trackId===song.trackId);const row=document.createElement('div');row.className='songresult';const img=document.createElement('img');img.src=song.artworkUrl100||'';img.alt='';const meta=document.createElement('div');const title=document.createElement('strong');title.textContent=song.trackName;const sub=document.createElement('small');sub.textContent=song.artistName+' · '+(song.collectionName||'');meta.append(title,sub);const btn=document.createElement('button');btn.textContent=added?'Added ✓':'＋ Add';btn.className=added?'added':'';btn.disabled=added;btn.onclick=()=>{draft.tracks.push({trackId:song.trackId,title:song.trackName,artist:song.artistName,artwork:song.artworkUrl100,cover:song.artworkUrl100,preview:song.previewUrl,album:song.collectionName});if(draft.tracks.length===1){draft.cover=song.artworkUrl100?.replace('100x100bb','600x600bb')||song.artworkUrl100;draft.labelImage=draft.cover;draft.name=draft.name||song.collectionName||song.trackName;draft.artist=draft.artist||song.artistName;$('#recordName').value=draft.name;$('#artist').value=draft.artist;paintDisc($('#studioDisc'),draft.disc,draft.label,draft.labelImage)}renderSelected();renderSearchResults()};row.append(img,meta,btn);box.append(row)})}
 function renderSelected(){const box=$('#selectedTracks');box.innerHTML='';if(!draft.tracks.length){box.innerHTML='<div class="emptytracks">Your selected songs will appear here.</div>';return}draft.tracks.forEach((t,i)=>{const row=document.createElement('div');row.className='selectedtrack';row.draggable=true;row.dataset.index=i;const n=document.createElement('span');n.textContent=String(i+1).padStart(2,'0');const art=document.createElement('img');art.src=t.artwork||'';const meta=document.createElement('div');const title=document.createElement('strong');title.textContent=t.title||t;const artist=document.createElement('small');artist.textContent=t.artist||'';meta.append(title,artist);const up=document.createElement('button');up.textContent='↑';up.disabled=i===0;up.onclick=()=>moveTrack(i,-1);const down=document.createElement('button');down.textContent='↓';down.disabled=i===draft.tracks.length-1;down.onclick=()=>moveTrack(i,1);const del=document.createElement('button');del.textContent='×';del.onclick=()=>{draft.tracks.splice(i,1);renderSelected();renderSearchResults()};row.append(n,art,meta,up,down,del);row.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',String(i))});row.addEventListener('dragover',e=>e.preventDefault());row.addEventListener('drop',e=>{e.preventDefault();const from=Number(e.dataTransfer.getData('text/plain'));const [item]=draft.tracks.splice(from,1);draft.tracks.splice(i,0,item);renderSelected();renderSearchResults()});box.append(row)})}
 function moveTrack(i,d){const j=i+d;if(j<0||j>=draft.tracks.length)return;[draft.tracks[i],draft.tracks[j]]=[draft.tracks[j],draft.tracks[i]];renderSelected();renderSearchResults()}
-async function searchSongs(){const q=$('#songSearch').value.trim();if(!q)return;$('#searchHint').textContent='Searching the music catalogue…';$('#songResults').innerHTML='';try{const url='https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&entity=song&limit=12';const res=await fetch(url);if(!res.ok)throw Error('Search unavailable');const data=await res.json();searchResults=data.results||[];renderSearchResults();$('#searchHint').textContent=searchResults.length?searchResults.length+' songs found. Add the ones you want.':'No songs found. Try another title or artist.'}catch(e){$('#searchHint').textContent='Music search is temporarily unavailable. Try again, or paste a playlist link.'}}
-$('#searchSongs').onclick=searchSongs;$('#songSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchSongs()}});
-$('#makeVinyl').onclick=()=>{syncDraft();draft.name=draft.name||'Untitled record';draft.id='v'+Date.now();$('#process').classList.add('active');let stages=['Audio mastering','Lacquer cutting','Electroplating','Vinyl pressing','Trimming & quality check'];let i=0;$('#progressBar').style.width='0';$('#processLine').textContent=stages[0];let timer=setInterval(()=>{i++;$('#progressBar').style.width=(i/stages.length*100)+'%';if(i<stages.length)$('#processLine').textContent=stages[i];else{clearInterval(timer);records.unshift({...draft,tracks:draft.tracks.map(t=>typeof t==='string'?{title:t,artist:''}:t)});persist();$('#finalVinyl').style.background= $('#designDisc').style.background;$('#finalVinyl').style.setProperty('--final-cover',draft.labelImage?'url('+draft.labelImage+')':'none');$('#finalVinyl').style.setProperty('--final-label',draft.label);$('#process').classList.remove('active');$('#ready').classList.add('active')}},1450)};
-$$('[data-visibility]').forEach(b=>b.onclick=()=>{draft.visibility=b.dataset.visibility;$$('[data-visibility]').forEach(x=>x.classList.toggle('active',x===b));if(draft.id){let r=records.find(x=>x.id===draft.id);if(r){r.visibility=draft.visibility;persist()}}});
+let searchTimer=null,searchController=null,searchSequence=0,lastQuery='';
+async function searchSongs(){
+ const q=$('#songSearch').value.trim();if(!q){searchResults=[];renderSearchResults();$('#searchHint').textContent='Type a song, artist or album to search.';return}
+ const seq=++searchSequence;lastQuery=q;if(searchController)searchController.abort();searchController=new AbortController();
+ $('#searchHint').textContent='Searching…';
+ try{const url='https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&entity=song&limit=16';const res=await fetch(url,{signal:searchController.signal});if(!res.ok)throw Error('Search unavailable');const data=await res.json();if(seq!==searchSequence||q!==$('#songSearch').value.trim())return;searchResults=data.results||[];renderSearchResults();$('#searchHint').textContent=searchResults.length?searchResults.length+' results':'No matches. Try another search.'}
+ catch(e){if(e.name!=='AbortError'&&seq===searchSequence)$('#searchHint').textContent='Search is temporarily unavailable. Try again.'}
+}
+function scheduleSearch(){clearTimeout(searchTimer);const q=$('#songSearch').value.trim();if(q.length<2){if(searchController)searchController.abort();searchResults=[];renderSearchResults();$('#searchHint').textContent='Type at least two characters to search.';return}searchTimer=setTimeout(searchSongs,260)}
+$('#searchSongs').onclick=()=>{clearTimeout(searchTimer);searchSongs()};
+$('#songSearch').addEventListener('input',scheduleSearch);
+$('#songSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(searchTimer);searchSongs()}});
+const manufacturingStages=[
+ ['Audio mastering','Balancing levels and preparing the audio master.'],
+ ['Lacquer cutting','A cutting stylus engraves the master groove into lacquer.'],
+ ['Electroplating','The lacquer master is metalized to create a metal negative.'],
+ ['Stamper preparation','Metal mothers and stampers are formed, checked and polished.'],
+ ['Vinyl pressing','A heated PVC puck is pressed between the stampers.'],
+ ['Cooling & trimming','The record cools under pressure; excess vinyl is trimmed.'],
+ ['Quality control','The finished disc is inspected for warps, noise and defects.']
+];
+$('#makeVinyl').onclick=()=>{
+ syncDraft();draft.name=draft.name||'Untitled record';draft.id='v'+Date.now();
+ $('#process').classList.add('active');$('#process').dataset.stage='0';let i=0;
+ const paintStage=()=>{$('#processLine').textContent=manufacturingStages[i][0];$('#processDetail').textContent=manufacturingStages[i][1];$('#processCount').textContent='STEP '+(i+1)+' OF '+manufacturingStages.length;$('#progressBar').style.width=((i+1)/manufacturingStages.length*100)+'%';$('#process').dataset.stage=String(i)};
+ paintStage();const timer=setInterval(()=>{i++;if(i<manufacturingStages.length)paintStage();else{clearInterval(timer);
+  draft.visibility='public';records.unshift({...draft,tracks:draft.tracks.map(t=>typeof t==='string'?{title:t,artist:''}:t)});persist();
+  $('#finalVinyl').style.background=$('#designDisc').style.background;
+  $('#finalVinyl').style.setProperty('--final-cover',draft.labelImage?'url('+draft.labelImage+')':'none');
+  $('#finalVinyl').style.setProperty('--final-label',draft.label);
+  $('#process').classList.remove('active');$('#ready').classList.add('active');
+  $('#keepPrivate').checked=false;$('#privacyModal').classList.add('show');
+ }},1650);
+};
+$('#privacyDone').onclick=()=>{draft.visibility=$('#keepPrivate').checked?'private':'public';const saved=records.find(r=>r.id===draft.id);if(saved){saved.visibility=draft.visibility;persist()}$('#privacyModal').classList.remove('show')};
+
+
 function shareURL(){if(draft.visibility!=='public'){alert('Make this record public before sharing it.');return ''}const payload=btoa(unescape(encodeURIComponent(JSON.stringify({...draft,tracks:draft.tracks.map(t=>typeof t==='string'?{title:t}:t)}))));return location.origin+location.pathname+'#shared='+encodeURIComponent(payload)}
 $('#copyBtn').onclick=async()=>{let u=shareURL();if(!u)return;try{await navigator.clipboard.writeText(u);$('#copyBtn').textContent='Copied ✓'}catch(e){prompt('Copy this link',u)}};
 $('#shareBtn').onclick=()=>{let u=shareURL();if(!u)return;if(navigator.share)navigator.share({title:draft.name,url:u}).catch(()=>{});else{try{navigator.clipboard.writeText(u);$('#shareBtn').textContent='Link copied ✓'}catch(e){prompt('Share this link',u)}}};
