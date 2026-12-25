@@ -576,12 +576,17 @@ button.primary,button.secondary,.smallbtn,.upload,.visibility button{border-radi
 /* vinyl studio page layout */
 #studio{overflow-y:auto;overflow-x:hidden}
 #studio .studio{width:100%;min-height:100%;height:auto;min-height:100dvh;gap:clamp(12px,2vh,20px)}
-#studio .studioarea{width:100%;max-width:1320px;margin:0 auto;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:clamp(28px,5vw,76px);align-items:center}
-#studio .visual{width:min(100%,min(68vh,620px));height:auto;aspect-ratio:1}
-#studio .controls{max-width:460px;gap:16px}
+#studio .studioarea{width:100%;max-width:1440px;margin:0 auto;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);gap:clamp(48px,7vw,112px);align-items:center}
+#studio .visual{width:min(100%,min(72vh,700px));height:auto;aspect-ratio:1;justify-self:center}
+#studio .controls{width:100%;max-width:470px;justify-self:start;gap:18px}
 #studio .controlgroup{gap:9px}
-#studio .studiofoot{width:100%;max-width:1320px;margin:0 auto;flex-shrink:0}
+#studio .studiofoot{width:100%;max-width:1440px;margin:0 auto;flex-shrink:0}
 #studio #designStep .visual{min-height:300px}
+@media(max-width:900px){
+ #studio .studioarea{grid-template-columns:minmax(0,1fr) minmax(310px,.9fr);gap:clamp(24px,4vw,48px)}
+ #studio .visual{width:min(100%,min(60vh,560px))}
+ #studio .controls{max-width:440px;gap:14px}
+}
 @media(max-width:760px){
  #studio{overflow-y:auto}
  #studio .studio{min-height:100dvh;height:auto;padding:16px 18px 22px;gap:12px}
