@@ -162,6 +162,7 @@ const finish=()=>{
  jacket.style.transform='translate3d(calc(-50% + '+exit+'px),calc(-50% - 10px),0) rotateZ(9deg) rotateY(12deg) scale(.97)';
  jacket.style.opacity='0';
  jacket.style.boxShadow='30px 28px 42px #00000000';
+ $('reveal').insertBefore(disc,$('cover'));
  disc.classList.add('is-revealed');
  const reveal=()=>{clearTimeout(finishTimer);showFinal()};
  jacket.addEventListener('transitionend',event=>{if(event.target===jacket&&event.propertyName==='transform')reveal()},{once:true});
