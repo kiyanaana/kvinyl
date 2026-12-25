@@ -5,94 +5,103 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>a record for you · the vinyl room</title>
 <style>
-:root{color-scheme:light;--ink:#171717;--muted:#777;--line:#e7e7e7}
+:root{color-scheme:light;--ink:#171717;--muted:#858585;--line:#e7e7e7}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:grid;place-items:center;padding:28px}
-main{width:min(100%,520px);text-align:center}
-.eyebrow{font-size:10px;letter-spacing:.2em;color:#888;text-transform:lowercase}
-h1{font-size:clamp(28px,6vw,42px);font-weight:500;letter-spacing:-.06em;margin:15px 0 8px}
-.subtitle{font-size:13px;color:#777;margin:0 0 30px}
-.scene{height:310px;display:grid;place-items:center;position:relative;perspective:900px;margin:0 auto 24px}
-.sleeve{width:min(68vw,270px);aspect-ratio:1;background:#e8e8e8;background-size:cover;background-position:center;box-shadow:0 18px 45px #00000014;position:absolute;display:grid;place-items:end center;padding:18px;transform:translateX(-22px) rotate(-5deg);transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s}
-.sleeve:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#ffffff22,transparent 55%);pointer-events:none}
-.sleeve span{font-size:12px;letter-spacing:.04em;position:relative;z-index:1;background:#ffffffc9;padding:7px 12px;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.disc{width:min(62vw,248px);aspect-ratio:1;border-radius:50%;position:absolute;left:calc(50% + 28px);top:50%;transform:translate(-50%,-50%) scale(.78);opacity:0;background:repeating-radial-gradient(circle,#111 0 1px,#292929 1.5px 2px,#111 2.5px 3.5px);box-shadow:0 18px 35px #0004;transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .7s}
-.disc:after{content:"";position:absolute;inset:37%;border-radius:50%;background:var(--label,#eee) var(--label-image,none) center/cover no-repeat;border:4px solid #222}
-.open .sleeve{transform:translateX(-125px) rotate(-9deg)}
-.open .disc{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.meta{min-height:48px;margin:0 auto 22px}
-.meta strong{display:block;font-size:17px;font-weight:600}
-.meta span{display:block;font-size:12px;color:#888;margin-top:5px}
-.note{font-family:Georgia,serif;font-style:italic;font-size:15px;line-height:1.6;color:#555;max-width:360px;margin:0 auto 24px;white-space:pre-wrap}
-.actions{display:flex;flex-direction:column;gap:9px;width:min(100%,300px);margin:0 auto}
-button,a{font:inherit;text-decoration:none}
-button{border:1px solid var(--ink);background:var(--ink);color:#fff;padding:14px 18px;font-size:12px;cursor:pointer}
-a.secondary{border:1px solid var(--line);color:#555;padding:13px 18px;font-size:12px}
-.status{font-size:11px;color:#999;margin-top:18px}
+html,body{margin:0;min-height:100%;background:#f5f5f5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{min-height:100svh;display:grid;place-items:center;padding:24px;overflow-x:hidden}
+main{width:min(100%,760px);min-height:min(820px,calc(100svh - 48px));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.intro{position:absolute;inset:0;display:grid;place-items:center;background:#f5f5f5;z-index:5;transition:opacity 1.2s ease,visibility 1.2s}
+.intro span{font-family:Georgia,serif;font-size:clamp(28px,6vw,48px);font-weight:400;letter-spacing:-.04em;color:#252525}
+.intro.gone{opacity:0;visibility:hidden;pointer-events:none}
+.eyebrow{font-size:10px;letter-spacing:.2em;color:#888;text-transform:lowercase;margin-bottom:12px}
+h1{font-size:clamp(25px,5vw,36px);font-weight:500;letter-spacing:-.055em;margin:0 0 8px}
+.subtitle{font-size:13px;color:#777;margin:0}
+.scene{height:clamp(290px,48vh,430px);width:min(100%,650px);position:relative;display:grid;place-items:center;perspective:1200px;touch-action:pan-y;margin:12px auto 4px}
+.disc{width:min(65vw,340px);aspect-ratio:1;border-radius:50%;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.98);background:repeating-radial-gradient(circle,#111 0 1px,#292929 1.5px 2px,#111 2.5px 3.5px);box-shadow:0 24px 48px #0003;transition:filter .5s}
+.disc:before{content:"";position:absolute;inset:8%;border:1px solid #ffffff20;border-radius:50%}
+.disc:after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--label,#eee) var(--label-image,none) center/cover no-repeat;border:5px solid #202020;box-shadow:0 0 0 1px #ffffff50}
+.sleeve{width:min(68vw,355px);aspect-ratio:1;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#e8e8e8 center/cover no-repeat;box-shadow:0 22px 50px #0002;display:grid;place-items:end center;padding:20px;z-index:2;cursor:grab;touch-action:none;user-select:none;will-change:transform}
+.sleeve:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#ffffff35,transparent 52%);pointer-events:none}
+.sleeve:after{content:"";position:absolute;inset:0;border:1px solid #0000000c;pointer-events:none}
+.sleeve span{font-size:12px;letter-spacing:.04em;position:relative;z-index:1;background:#ffffffd9;padding:7px 12px;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scene.ready .sleeve{animation:arrive 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes arrive{from{opacity:0;transform:translate(-50%,-43%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.hint{font-size:12px;color:#777;margin:4px 0 0;min-height:20px}
+.hint strong{font-weight:600;color:#444}
+.progress{width:min(220px,55vw);height:2px;background:#e2e2e2;margin:13px auto 0;overflow:hidden}
+.progress span{display:block;width:0;height:100%;background:#333;transition:width .12s}
+.note-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f5f5f5;opacity:0;visibility:hidden;transform:scale(.94);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1),visibility .8s;padding:25px;z-index:3}
+.note-stage.visible{opacity:1;visibility:visible;transform:scale(1)}
+.note-label{font-size:10px;letter-spacing:.18em;color:#999;margin-bottom:22px}
+.note-text{font-family:Georgia,serif;font-size:clamp(23px,5vw,38px);line-height:1.45;max-width:520px;white-space:pre-wrap;overflow-wrap:anywhere}
+.note-sub{font-size:12px;color:#888;margin:20px 0 28px}
+button,.listen{font:inherit;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:14px 25px;font-size:12px;letter-spacing:.02em;cursor:pointer;transition:transform .2s,background .2s}
+button:hover,.listen:hover{transform:translateY(-2px);background:#333}
+.status{font-size:10px;color:#aaa;margin-top:22px;min-height:14px}
 .error{color:#777;font-size:14px;line-height:1.6}
-@media(max-width:480px){body{padding:20px}.scene{height:270px}.open .sleeve{transform:translateX(-92px) rotate(-9deg)}}
+@media(max-width:520px){body{padding:16px}main{min-height:calc(100svh - 32px)}.scene{height:350px}.sleeve{width:min(76vw,330px)}.disc{width:min(72vw,310px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <main id="experience">
+<div class="intro" id="intro"><span>this is for you..</span></div>
 <div class="eyebrow">the vinyl room · a little something for you</div>
-<h1>you've received a record.</h1>
-<p class="subtitle">made especially for you.</p>
+<h1 id="heading">a record, made for you.</h1>
+<p class="subtitle" id="subtitle">there's something waiting inside.</p>
 <div class="scene" id="scene">
 <div class="disc" id="disc"></div>
-<div class="sleeve" id="sleeve"><span id="sleeveTitle"></span></div>
+<div class="sleeve" id="sleeve" aria-label="pull the sleeve to the right to reveal the vinyl" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="sleeveTitle"></span></div>
+<div class="note-stage" id="noteStage">
+<div class="note-label">a little message for you</div>
+<div class="note-text" id="noteText"></div>
+<div class="note-sub">keep this close.</div>
+<button id="listenButton">listen to it</button>
 </div>
-<div class="meta"><strong id="recordName"></strong><span id="recordArtist"></span></div>
-<p class="note" id="recordNote"></p>
-<div class="actions">
-<button id="openGift">open your record</button>
-<a class="secondary" id="playRecord" hidden>play this vinyl</a>
-<a class="secondary" href="../">visit the vinyl room</a>
 </div>
-<div class="status" id="status">your record is being added to your library.</div>
+<p class="hint" id="hint">pull the sleeve to the right to reveal your record</p>
+<div class="progress" id="progress"><span id="progressBar"></span></div>
+<div class="status" id="status">a gift from someone special</div>
 </main>
 <script>
 (()=>{
  const KEY='vinylroom.records.v3';
- const params=new URLSearchParams(location.hash.slice(1));
- const encoded=params.get('vinyl');
- const status=document.getElementById('status');
- const fail=()=>{document.getElementById('experience').innerHTML='<p class="error">this record link is incomplete or invalid. ask the sender to share the vinyl again.</p>';};
+ const encoded=new URLSearchParams(location.hash.slice(1)).get('vinyl');
+ const fail=()=>{document.getElementById('experience').innerHTML='<p class="error">this record link is incomplete or invalid. ask the sender to share the vinyl again.</p>'};
  if(!encoded){fail();return}
  let record;
- try{
-  record=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(encoded)))));
-  if(!record||typeof record!=='object'||!Array.isArray(record.tracks))throw new Error('invalid record');
- }catch(e){fail();return}
+ try{record=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(encoded)))));if(!record||typeof record!=='object'||!Array.isArray(record.tracks))throw new Error('invalid record')}catch(e){fail();return}
  const id='gift-'+encoded.slice(0,32).replace(/[^a-z0-9]/gi,'');
- record.id=id;
- record.visibility='private';
- let records=[];
- try{records=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(records))records=[]}catch(e){records=[]}
+ record.id=id;record.visibility='private';
+ let records=[];try{records=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(records))records=[]}catch(e){records=[]}
  const existing=records.findIndex(item=>item.id===id);
- if(existing>=0)records[existing]={...records[existing],...record};
- else records.unshift(record);
- try{localStorage.setItem(KEY,JSON.stringify(records));}
- catch(e){status.textContent='your browser storage is full. the record is ready here, but could not be saved to your library.'}
- const sleeve=document.getElementById('sleeve');
- sleeve.style.backgroundColor=record.sleeve||'#eee';
+ if(existing>=0)records[existing]={...records[existing],...record};else records.unshift(record);
+ let saved=true;try{localStorage.setItem(KEY,JSON.stringify(records))}catch(e){saved=false}
+ const $=id=>document.getElementById(id);
+ const sleeve=$('sleeve'),scene=$('scene'),hint=$('hint'),bar=$('progressBar'),noteStage=$('noteStage');
+ sleeve.style.backgroundColor=record.sleeve||'#e8e8e8';
  if(record.cover)sleeve.style.backgroundImage='url("'+String(record.cover).replace(/"/g,'')+'")';
- document.getElementById('sleeveTitle').textContent=record.name||'a record for you';
- document.getElementById('recordName').textContent=record.name||'untitled record';
- document.getElementById('recordArtist').textContent=record.artist||'a gift from someone special';
- document.getElementById('recordNote').textContent=record.note||'';
- document.getElementById('disc').style.setProperty('--label',record.label||'#eee');
- const label=record.labelImage||record.cover;
- if(label)document.getElementById('disc').style.setProperty('--label-image','url("'+String(label).replace(/"/g,'')+'")');
- const play=document.getElementById('playRecord');
- play.href='../listeningroom/?record='+encodeURIComponent(id)+'&autoplay=1';
- play.hidden=false;
- document.getElementById('openGift').addEventListener('click',()=>{
-  document.getElementById('scene').classList.add('open');
-  document.getElementById('openGift').hidden=true;
-  status.textContent='added to your library · ready to listen';
- });
- status.textContent=existing>=0?'this record is already in your library.':'the record has been added to your library.';
+ $('sleeveTitle').textContent=record.name||'a record for you';
+ $('disc').style.setProperty('--label',record.label||'#eee');
+ const label=record.labelImage||record.cover;if(label)$('disc').style.setProperty('--label-image','url("'+String(label).replace(/"/g,'')+'")');
+ $('status').textContent=saved?(existing>=0?'this record is in your library':'added to your library'):'your browser could not save this record, but you can still open it';
+ const hasNote=String(record.note||'').trim().length>0;
+ $('noteText').textContent=record.note||'this one is for you. i hope it makes you smile.';
+ const listen=()=>{location.href='../listeningroom/?record='+encodeURIComponent(id)+'&autoplay=1'};
+ $('listenButton').addEventListener('click',listen);
+ let startX=0,startY=0,offset=0,dragging=false,done=false;
+ const maxPull=()=>Math.min(390,scene.clientWidth*.68);
+ const setOffset=x=>{offset=Math.max(0,Math.min(maxPull(),x));sleeve.style.transform='translate(calc(-50% + '+offset+'px),-50%) rotate('+Math.min(8,offset/38)+'deg)';bar.style.width=(offset/maxPull()*100)+'%';sleeve.setAttribute('aria-valuenow',String(Math.round(offset/maxPull()*100)))};
+ const finish=()=>{
+  if(done)return;done=true;offset=maxPull();sleeve.style.transition='transform .65s cubic-bezier(.2,.8,.2,1),opacity .5s';sleeve.style.transform='translate(calc(-50% + '+(scene.clientWidth*.9)+'px),-50%) rotate(12deg)';sleeve.style.opacity='0';$('disc').style.filter='drop-shadow(0 28px 30px #0002)';hint.textContent='your record is revealed';$('progress').style.opacity='0';
+  setTimeout(()=>{sleeve.hidden=true;if(hasNote){noteStage.classList.add('visible');$('heading').textContent='before you listen…';$('subtitle').textContent='there is a message for you.';hint.textContent=''}else{ $('heading').textContent=record.name||'your record';$('subtitle').textContent=record.artist||'made for you';hint.textContent='your record is ready';$('listenButton').click()}},720);
+ };
+ sleeve.addEventListener('pointerdown',e=>{if(done)return;dragging=true;startX=e.clientX-offset;startY=e.clientY;sleeve.setPointerCapture(e.pointerId);sleeve.style.transition='none';sleeve.style.cursor='grabbing'});
+ sleeve.addEventListener('pointermove',e=>{if(!dragging||done)return;const dx=e.clientX-startX,dy=e.clientY-startY;setOffset(Math.max(0,dx-Math.max(0,Math.abs(dy)-70)*.2));if(offset>maxPull()*.18)hint.innerHTML='<strong>keep pulling…</strong> the record is underneath';});
+ const release=()=>{if(!dragging||done)return;dragging=false;sleeve.style.cursor='grab';if(offset>maxPull()*.48)finish();else{offset=0;sleeve.style.transition='transform .45s cubic-bezier(.2,.8,.2,1)';sleeve.style.transform='translate(-50%,-50%)';bar.style.width='0%';hint.textContent='pull the sleeve further to reveal your record'}};
+ sleeve.addEventListener('pointerup',release);sleeve.addEventListener('pointercancel',release);
+ sleeve.addEventListener('keydown',e=>{if(done)return;if(e.key==='ArrowRight'){e.preventDefault();setOffset(offset+maxPull()*.22);if(offset>maxPull()*.48)finish()}if(e.key==='Enter'||e.key===' '){e.preventDefault();finish()}});
+ setTimeout(()=>{$('intro').classList.add('gone');scene.classList.add('ready')},1600);
 })();
 </script>
 </body>
