@@ -70,11 +70,11 @@ button:hover,.listen:hover{transform:translateY(-2px);background:#333}
 <script>
 (()=>{
  const KEY='vinylroom.records.v3';
- const encoded=new URLSearchParams(location.hash.slice(1)).get('vinyl');
+ const hash=location.hash.slice(1);const encoded=(hash.match(/(?:^|&)vinyl=([^&]*)/)||[])[1];
  const fail=()=>{document.getElementById('experience').innerHTML='<p class="error">this record link is incomplete or invalid. ask the sender to share the vinyl again.</p>'};
  if(!encoded){fail();return}
  let record;
- try{record=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(encoded)))));if(!record||typeof record!=='object'||!Array.isArray(record.tracks))throw new Error('invalid record')}catch(e){fail();return}
+ try{record=JSON.parse(decodeURIComponent(Array.from(atob(decodeURIComponent(encoded).replace(/ /g,'+')),c=>'%'+c.charCodeAt(0).toString(16).padStart(2,'0')).join('')));if(!record||typeof record!=='object'||!Array.isArray(record.tracks))throw new Error('invalid record')}catch(e){fail();return}
  const id='gift-'+encoded.slice(0,32).replace(/[^a-z0-9]/gi,'');
  record.id=id;record.visibility='private';
  let records=[];try{records=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(records))records=[]}catch(e){records=[]}
