@@ -739,7 +739,8 @@ function jsonp(url){return new Promise(res=>{const n='cb'+Math.random().toString
 const itunes=(q,c)=>jsonp('https://itunes.apple.com/search?media=music&entity=song&limit=100&country='+c+'&term='+encodeURIComponent(q)).then(d=>(d&&d.results)||[]);
 // Search several regional storefronts instead of relying only on the UK and US.
 // This broadens discovery; Apple does not expose one complete worldwide catalogue.
-const musicStorefronts=['us','gb','de','fr','jp','kr','in','br','au','ca'];
+const preferredStorefront=(navigator.language.match(/-([A-Z]{2})$/i)||[])[1]?.toLowerCase();
+const musicStorefronts=[...new Set([preferredStorefront,'us','gb','de','fr','jp','kr','in','br','au','ca'].filter(Boolean))].slice(0,10);
 function updateProviderLinks(query){
  const q=encodeURIComponent(query.trim());
  const urls={spotify:'https://open.spotify.com/search/'+q,apple:'https://music.apple.com/search?term='+q};
@@ -748,22 +749,22 @@ function updateProviderLinks(query){
 async function searchSongs(){
  const raw=$('#songSearch').value.trim();if(raw.length<2){$('#searchHint').textContent='type at least two characters to search.';return}
  const seq=++searchSequence;updateProviderLinks(raw);
- $('#searchHint').textContent='searching 10 international apple music storefronts…';
+ $('#searchHint').textContent='searching '+musicStorefronts.length+' international apple music storefronts…';
  $('#songResults').replaceChildren();searchResults=[];
- const parts=raw.split(/\\s+[-–—]\\s+/),plain=parts.join(' ');
- const norm=x=>String(x||'').toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'');
- const words=norm(plain).split(/\\s+/).filter(Boolean),seen=new Set(),all=[];
+ const parts=raw.split(/\s+[-–—]\s+/),plain=parts.join(' ');
+ const norm=x=>String(x||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'');
+ const words=norm(plain).split(/\s+/).filter(Boolean),seen=new Set(),all=[];
  const score=x=>{const t=norm(x.trackName),a=norm(x.artistName),h=t+' '+a+' '+norm(x.collectionName);return words.reduce((n,w)=>n+(h.includes(w)?1:0),0)};
  const merge=items=>{if(seq!==searchSequence)return;for(const x of items||[]){const k=norm(x.trackName+'|'+x.artistName);if(!seen.has(k)&&score(x)>0){seen.add(k);all.push(x)}}all.sort((a,b)=>score(b)-score(a));searchResults=all.slice(0,100);renderSearchResults()};
  const jobs=musicStorefronts.map(country=>itunes(plain,country).then(merge).catch(()=>[]));
  await Promise.all(jobs);
  if(seq!==searchSequence)return;
- if(searchResults.length){$('#searchHint').textContent=searchResults.length+' results · apple music · 10 international storefronts'}
- else{$('#searchHint').textContent='no matches found in the 10 searched storefronts. try spotify below or add the track manually.'}
+ if(searchResults.length){$('#searchHint').textContent=searchResults.length+' results · apple music · '+musicStorefronts.length+' international storefronts'}
+ else{$('#searchHint').textContent='no matches found in the '+musicStorefronts.length+' searched storefronts. try spotify below or add the track manually.'}
  const own=document.createElement('button');own.className='secondary';own.textContent='add “'+raw+'” manually';own.onclick=()=>{draft.tracks.push({trackId:'own'+Date.now(),title:raw,artist:''});renderSelected();own.textContent='added ✓';own.disabled=true};$('#songResults').append(own);
 }
 $('#searchSongs').onclick=searchSongs;
-$('#songSearch').addEventListener('input',()=>{updateProviderLinks($('#songSearch').value);$('#searchHint').textContent='press enter or search to check 10 international apple music storefronts.'});
+$('#songSearch').addEventListener('input',()=>{updateProviderLinks($('#songSearch').value);$('#searchHint').textContent='press enter or search to check '+musicStorefronts.length+' international apple music storefronts.'});
 $('#songSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchSongs()}});
 $('#makeVinyl').type='button';
 $('#makeVinyl').onclick=()=>{
