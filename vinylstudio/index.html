@@ -16,7 +16,7 @@
 
 /* center the studio progress indicator on the viewport, independent of header actions */
 #studio .studiohead{position:relative}
-#studio .studiohead .steps{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2}
+#studio .studiohead .steps{position:fixed;top:32px;left:50%;transform:translateX(-50%);z-index:1001}
 /* keep the menu control interactive above the studio interface */
 .menu-toggle{pointer-events:auto;touch-action:manipulation}
 /* THE VINYL ROOM — contemporary Apple-inspired interface */
@@ -579,8 +579,11 @@ button.primary,button.secondary,.smallbtn,.upload,.visibility button{border-radi
 }
 .edit-visibility-toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;width:max-content;min-width:110px;cursor:pointer;font-size:12px;color:#333;text-transform:lowercase}.edit-visibility-toggle input{position:absolute;opacity:0;width:1px;height:1px}.edit-toggle-track{position:relative;width:42px;height:24px;flex:none;border-radius:20px;background:#d1d1d6;transition:background .2s}.edit-toggle-track:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}.edit-visibility-toggle input:checked+.edit-toggle-track{background:#242426}.edit-visibility-toggle input:checked+.edit-toggle-track:after{transform:translateX(18px)}.edit-visibility-toggle input:focus-visible+.edit-toggle-track{outline:2px solid #777;outline-offset:3px}
 
-/* standalone studio: restore the global menu, keep the back link removed */
-body:has(#studio.active) #sidebar{display:none!important}
+/* standalone studio: use the same visible sidebar and menu behavior as the other sections */
+body:has(#studio.active) .menu-toggle{display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+/* keep the progress dots fixed at the top-center of the viewport */
+#studio .studiohead .steps{position:fixed;top:32px;left:50%;transform:translateX(-50%);z-index:1001}
+
 body:has(#studio.active) .menu-toggle{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 #studio .studiohead .back{display:none!important}
 #studio .studiohead{justify-content:flex-end}
