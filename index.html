@@ -572,7 +572,7 @@ button.primary,button.secondary,.smallbtn,.upload,.visibility button{border-radi
  background-position:center!important;
  clip-path:circle(50% at 50% 50%);
 }
-</style></head>
+.edit-visibility-toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;width:max-content;min-width:110px;cursor:pointer;font-size:12px;color:#333;text-transform:lowercase}.edit-visibility-toggle input{position:absolute;opacity:0;width:1px;height:1px}.edit-toggle-track{position:relative;width:42px;height:24px;flex:none;border-radius:20px;background:#d1d1d6;transition:background .2s}.edit-toggle-track:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}.edit-visibility-toggle input:checked+.edit-toggle-track{background:#242426}.edit-visibility-toggle input:checked+.edit-toggle-track:after{transform:translateX(18px)}.edit-visibility-toggle input:focus-visible+.edit-toggle-track{outline:2px solid #777;outline-offset:3px}</style></head>
 <body class="menu-closed"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" title="Open menu">☰</button><div id="app">
 <aside class="sidebar" id="sidebar">
 <button class="nav active" data-view="home" data-icon="home">Home</button>
@@ -622,7 +622,7 @@ button.primary,button.secondary,.smallbtn,.upload,.visibility button{border-radi
 <div class="edit-section"><span class="edit-label">vinyl label artwork</span><button class="secondary edit-upload" id="editLabel">＋ change centre label image</button><input id="editLabelFile" type="file" accept="image/*" hidden></div>
 <div class="edit-section"><span class="edit-label">vinyl colour</span><div class="swatches" id="editColors"></div></div>
 <div class="edit-section"><label class="edit-label" for="editNote">personal note</label><textarea class="field fieldarea" id="editNote" placeholder="add a dedication..."></textarea></div>
-<div class="edit-section"><span class="edit-label">visibility</span><div class="visibility"><button data-editvis="private">private</button><button data-editvis="public">public</button></div></div>
+<div class="edit-section"><span class="edit-label">visibility</span><label class="edit-visibility-toggle"><span id="editVisibilityStatus">private</span><input type="checkbox" id="editVisibilityToggle" role="switch" aria-label="public visibility"><span class="edit-toggle-track"></span></label></div>
 <div class="edit-section"><span class="edit-label">tracklist</span><div class="edit-tracklist" id="editTracklist"></div></div>
 <div class="edit-actions"><button class="primary" id="saveEdit">save changes</button></div>
 </div></div></div>
@@ -768,10 +768,10 @@ function renderLibrary(){let shelf=$('#shelf'),grid=$('#albumGrid');shelf.innerH
 let editing=null;
 function renderEditTracklist(){const host=$('#editTracklist');host.replaceChildren();const tracks=editing?.tracks||[];if(!tracks.length){const empty=document.createElement('div');empty.className='edit-track';empty.textContent='no tracks added';host.append(empty);return}tracks.forEach((track,i)=>{const row=document.createElement('div');row.className='edit-track';const title=document.createElement('span');title.textContent=String(i+1).padStart(2,'0')+'  '+(track.title||track);const artist=document.createElement('span');artist.textContent=track.artist||'';row.append(title,artist);host.append(row)})}
 function refreshEditPreview(){if(!editing)return;$('#editPreviewName').textContent=$('#editName').value||'untitled record';$('#editPreviewArtist').textContent=$('#editArtist').value||'';$('#editHeading').textContent=$('#editName').value||'edit your record';const preview=$('#editCoverPreview');preview.style.setProperty('--edit-sleeve-color',editing.sleeve||'#fff');preview.style.backgroundColor=editing.sleeve||'#fff';preview.style.backgroundImage=editing.cover?'url('+editing.cover+')':'none';preview.querySelector('span').style.display=editing.cover?'none':'block';paintDisc($('#editDisc'),editing.disc,editing.label,editing.labelImage)}
-function openEditor(id){editing=records.find(r=>r.id===id);if(!editing)return;$('#editor').classList.add('active');$('#editName').value=editing.name||'';$('#editArtist').value=editing.artist||'';$('#editNote').value=editing.note||'';refreshEditPreview();renderEditTracklist();swatches('#editColors',editing.disc,c=>{editing.disc=c;refreshEditPreview()});$('[data-editvis]').forEach(b=>b.classList.toggle('active',b.dataset.editvis===editing.visibility));}
+function openEditor(id){editing=records.find(r=>r.id===id);if(!editing)return;$('#editor').classList.add('active');$('#editName').value=editing.name||'';$('#editArtist').value=editing.artist||'';$('#editNote').value=editing.note||'';refreshEditPreview();renderEditTracklist();swatches('#editColors',editing.disc,c=>{editing.disc=c;refreshEditPreview()});$('#editVisibilityToggle').checked=editing.visibility==='public';$('#editVisibilityStatus').textContent=editing.visibility==='public'?'public':'private';}
 $('#editName').addEventListener('input',refreshEditPreview);$('#editArtist').addEventListener('input',refreshEditPreview);
 $('#closeEditor').onclick=()=>$('#editor').classList.remove('active');
-$('[data-editvis]').forEach(b=>b.onclick=()=>{if(!editing)return;editing.visibility=b.dataset.editvis;$('[data-editvis]').forEach(x=>x.classList.toggle('active',x===b))});
+$('#editVisibilityToggle').onchange=()=>{if(!editing)return;editing.visibility=$('#editVisibilityToggle').checked?'public':'private';$('#editVisibilityStatus').textContent=editing.visibility};
 $('#saveEdit').onclick=()=>{if(!editing)return;editing.name=$('#editName').value;editing.artist=$('#editArtist').value;editing.note=$('#editNote').value;persist();$('#editor').classList.remove('active');renderLibrary();};
 $('#deleteRecord').onclick=()=>{if(!editing||editing.welcome)return;records=records.filter(r=>r.id!==editing.id);persist();$('#editor').classList.remove('active');renderLibrary()};
 $('#editCover').onclick=()=>$('#editCoverFile').click();imageInput('#editCoverFile',url=>{if(editing){editing.cover=url;refreshEditPreview()}});
