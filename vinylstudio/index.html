@@ -572,7 +572,35 @@ button.primary,button.secondary,.smallbtn,.upload,.visibility button{border-radi
  background-position:center!important;
  clip-path:circle(50% at 50% 50%);
 }
-.edit-visibility-toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;width:max-content;min-width:110px;cursor:pointer;font-size:12px;color:#333;text-transform:lowercase}.edit-visibility-toggle input{position:absolute;opacity:0;width:1px;height:1px}.edit-toggle-track{position:relative;width:42px;height:24px;flex:none;border-radius:20px;background:#d1d1d6;transition:background .2s}.edit-toggle-track:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}.edit-visibility-toggle input:checked+.edit-toggle-track{background:#242426}.edit-visibility-toggle input:checked+.edit-toggle-track:after{transform:translateX(18px)}.edit-visibility-toggle input:focus-visible+.edit-toggle-track{outline:2px solid #777;outline-offset:3px}</style></head>
+.edit-visibility-toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;width:max-content;min-width:110px;cursor:pointer;font-size:12px;color:#333;text-transform:lowercase}.edit-visibility-toggle input{position:absolute;opacity:0;width:1px;height:1px}.edit-toggle-track{position:relative;width:42px;height:24px;flex:none;border-radius:20px;background:#d1d1d6;transition:background .2s}.edit-toggle-track:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}.edit-visibility-toggle input:checked+.edit-toggle-track{background:#242426}.edit-visibility-toggle input:checked+.edit-toggle-track:after{transform:translateX(18px)}.edit-visibility-toggle input:focus-visible+.edit-toggle-track{outline:2px solid #777;outline-offset:3px}
+/* vinyl studio page layout */
+#studio{overflow-y:auto;overflow-x:hidden}
+#studio .studio{width:100%;min-height:100%;height:auto;min-height:100dvh;gap:clamp(12px,2vh,20px)}
+#studio .studioarea{width:100%;max-width:1320px;margin:0 auto;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:clamp(28px,5vw,76px);align-items:center}
+#studio .visual{width:min(100%,min(68vh,620px));height:auto;aspect-ratio:1}
+#studio .controls{max-width:460px;gap:16px}
+#studio .controlgroup{gap:9px}
+#studio .studiofoot{width:100%;max-width:1320px;margin:0 auto;flex-shrink:0}
+#studio #designStep .visual{min-height:300px}
+@media(max-width:760px){
+ #studio{overflow-y:auto}
+ #studio .studio{min-height:100dvh;height:auto;padding:16px 18px 22px;gap:12px}
+ #studio .studiohead{flex-shrink:0}
+ #studio .studioarea{display:flex;flex-direction:column;align-items:stretch;gap:18px;min-height:0}
+ #studio .visual{width:min(76vw,330px);height:auto;aspect-ratio:1;align-self:center;flex:none}
+ #studio .controls{width:100%;max-width:520px;align-self:center;gap:15px}
+ #studio .controlgroup{gap:8px}
+ #studio .field{min-height:42px;padding:11px 12px}
+ #studio .studiofoot{position:sticky;bottom:0;background:#fff;padding:10px 0 max(4px,env(safe-area-inset-bottom));z-index:4}
+ #studio #designStep .visual{min-height:0}
+}
+@media(max-width:390px){
+ #studio .studio{padding-left:14px;padding-right:14px}
+ #studio .visual{width:min(72vw,280px)}
+ #studio .controls{gap:12px}
+}
+
+</style></head>
 <body class="menu-closed"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" title="Open menu">☰</button><div id="app">
 <aside class="sidebar" id="sidebar">
 <button class="nav active" data-view="home" data-icon="home">Home</button>
