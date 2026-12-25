@@ -36,7 +36,8 @@ button{font:inherit}
 .hint{min-height:20px;margin:5px 0 0;color:#777;font-size:12px;line-height:1.5}
 .progress{width:min(220px,55vw);height:2px;margin:12px auto 0;background:#e4e4e4;overflow:hidden;opacity:1;transition:opacity .35s ease}
 .progress span{display:block;width:0;height:100%;background:#252525;transition:width .12s linear}
-.status{min-height:16px;margin:20px 0 0;color:#aaa;font-size:10px;letter-spacing:.015em}
+.status{min-height:16px;margin:0;color:#888;font-size:10px;letter-spacing:.015em;opacity:0;transform:translateY(6px);transition:opacity .5s ease .3s,transform .6s var(--ease)}
+.final.is-visible .status{opacity:1;transform:translateY(0)}
 .final{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;padding:12px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility 0s linear .55s}
 .final.is-visible{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .55s ease}
 .reveal{position:relative;width:var(--size);height:var(--size);flex:none;opacity:0;transform:translateY(10px) scale(.985);transition:opacity .7s ease,transform .85s var(--ease);filter:drop-shadow(0 18px 22px #00000012)}
@@ -69,11 +70,11 @@ button{font:inherit}
 <div class="cover" id="cover"><div class="handwritten" id="handwritten"></div></div>
 </div>
 <button class="listen" id="listen" type="button">listen to it</button>
+<p class="status" id="status" aria-live="polite"></p>
 </div>
 </section>
 <p class="hint" id="hint">drag the paper sleeve to the right</p>
 <div class="progress" id="progress" aria-hidden="true"><span id="progressBar"></span></div>
-<p class="status" id="status" aria-live="polite"></p>
 </main>
 <script>
 (()=>{
@@ -99,7 +100,9 @@ const readSharedRecord=()=>{
 let record;
 try{record=readSharedRecord()}catch(error){showError('this record link could not be opened. ask the sender to share the vinyl again.');return}
 const encoded=(location.hash.match(/(?:^|&)vinyl=([^&]+)/)||[])[1]||'';
-const id='gift-'+encoded.replace(/[^a-z0-9]/gi,'').slice(0,32);
+let hashA=2166136261,hashB=0x9e3779b9;
+for(let i=0;i<encoded.length;i++){const code=encoded.charCodeAt(i);hashA=Math.imul(hashA^code,16777619)>>>0;hashB=Math.imul(hashB^(code+i),2246822519)>>>0}
+const id='gift-'+hashA.toString(36)+hashB.toString(36);
 record.id=id;
 record.visibility='private';
 let records=[];
@@ -124,7 +127,7 @@ if(labelImage)disc.style.setProperty('--label-image','url("'+String(labelImage).
 const note=String(record.note||'').trim();
 $('handwritten').textContent=note;
 if(!note)$('handwritten').hidden=true;
-$('status').textContent=saved?(existing>=0?'added to your library':'added to your library'):'your record is ready to open; browser storage is unavailable';
+$('status').textContent=saved?'added to your library':'your record is ready to open; browser storage is unavailable';
 const listen=()=>{
  const target=new URL('../listeningroom/',location.href);
  target.searchParams.set('record',id);
