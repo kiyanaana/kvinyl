@@ -34,6 +34,7 @@ h1{font-size:clamp(25px,5vw,36px);font-weight:500;letter-spacing:-.055em;margin:
 .progress{width:min(220px,55vw);height:2px;background:#e2e2e2;margin:13px auto 0;overflow:hidden}
 .progress span{display:block;width:0;height:100%;background:#333;transition:width .28s cubic-bezier(.22,.61,.36,1)}
 .note-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:transparent;opacity:0;visibility:hidden;transform:translateY(8px) scale(.99);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .95s cubic-bezier(.22,.61,.36,1),visibility 0s linear .95s;padding:12px;z-index:6;pointer-events:none}
+.note-stage #listenButton{transform:translateY(34px)}
 .note-stage.visible{opacity:1;visibility:visible;transform:translateY(0) scale(1);transition-delay:0s;pointer-events:auto}
 .gift-reveal{position:relative;width:min(88vw,430px);height:min(72vw,330px);max-height:330px;display:block;margin:0 auto;--reveal-size:min(68vw,300px)}
 .gift-cover{position:absolute;display:block;left:50%;top:50%;width:var(--reveal-size);height:var(--reveal-size);min-width:var(--reveal-size);min-height:var(--reveal-size);max-width:none;max-height:none;aspect-ratio:1/1;flex:none;box-sizing:border-box;transform:translate(-50%,-50%);background-color:var(--sleeve,#f1f2f4);background-size:cover;background-position:center;background-repeat:no-repeat;box-shadow:0 16px 30px #0003,0 2px 5px #0002;z-index:2;border:1px solid #00000018}
