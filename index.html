@@ -251,6 +251,73 @@ body.menu-open .menu-toggle{left:220px}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Visibility question: explicit Public / Private choice */
+.privacy-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 2px}
+.privacy-option{min-height:48px;border:1px solid #d9dde1;border-radius:12px;background:#f7f8f9;color:#24282d;font-size:14px;font-weight:600;transition:background .16s,border-color .16s,box-shadow .16s}
+.privacy-option.active{background:#20252b;color:#fff;border-color:#20252b;box-shadow:0 3px 10px #00000018}
+.privacy-option:focus-visible{outline:3px solid #8ab9e8;outline-offset:3px}
+.privacy-card .primary{margin-top:20px}
+/* Mac / laptop desktop sizing corrections */
+@media (min-width:761px){
+ html,body{width:100%;height:100%;overflow:hidden}
+ #app{width:100%;height:100vh;height:100dvh;min-height:560px;display:flex}
+ .sidebar{width:205px;flex:0 0 205px}
+ .main{width:calc(100% - 205px);min-width:0;height:100%;min-height:0}
+ .view{width:100%;height:100%;min-height:0}
+ .studio{height:100%;min-height:0;padding:clamp(18px,3.2vh,34px) clamp(24px,4vw,64px) clamp(16px,2.5vh,26px);gap:clamp(10px,1.8vh,18px)}
+ .studiohead{flex:0 0 auto}
+ .studioarea{width:100%;min-height:0;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:clamp(24px,4vw,68px);align-items:center}
+ .visual{width:min(100%,min(62vh, min(43vw, 600px)));height:auto;aspect-ratio:1;max-height:calc(100% - 12px)}
+ .vinyl{width:88%;max-width:100%}
+ .controls{width:100%;max-width:460px;max-height:100%;overflow-y:auto;overscroll-behavior:contain;padding:2px 6px 8px 0}
+ .results{max-height:clamp(90px,17vh,175px)}
+ .selectedtracks{max-height:clamp(80px,15vh,155px)}
+ .studiofoot{flex:0 0 auto}
+ .library{height:100%;min-height:0;padding:clamp(22px,3vh,38px) clamp(24px,4vw,64px) 24px}
+ .albumgrid{grid-template-columns:repeat(4,minmax(0,1fr));min-height:0}
+ .listening{height:100%;min-height:0;grid-template-columns:clamp(160px,17vw,220px) minmax(0,1fr);gap:clamp(20px,3vw,42px);padding:clamp(22px,3vh,36px) clamp(24px,4vw,64px)}
+ .gramophone{width:min(52vh, min(38vw, 470px));max-width:100%}
+ .gramstage{min-height:0;overflow:hidden}
+ .process,.ready{min-height:0;overflow:auto}
+ .readyvinyl{width:clamp(170px,min(27vh,260px),260px)}
+ .readyactions{width:min(360px,90%)}
+ .privacy-modal{position:fixed;inset:0;overflow:auto}
+}
+@media (min-width:761px) and (max-width:1100px){
+ .sidebar{width:176px;flex-basis:176px;padding-left:14px;padding-right:14px}
+ .main{width:calc(100% - 176px)}
+ .studio{padding-left:22px;padding-right:22px}
+ .studioarea{grid-template-columns:minmax(0,1fr) minmax(280px,.95fr);gap:20px}
+ .visual{width:min(100%,48vh,420px)}
+ .controls{max-width:none}
+ .listening{grid-template-columns:150px minmax(0,1fr);padding-left:20px;padding-right:20px}
+}
+@media (min-width:1101px) and (max-height:760px){
+ .studio{padding-top:12px;padding-bottom:12px;gap:8px}
+ .studioarea{gap:26px}
+ .visual{width:min(100%,54vh,460px)}
+ .controls{gap:8px}
+ .controlgroup{gap:6px}
+ .field{padding:9px 11px}
+ .fieldarea{height:56px}
+ .results{max-height:105px}
+ .selectedtracks{max-height:90px}
+ .studiofoot{min-height:38px}
+ .library{padding-top:18px;padding-bottom:16px;gap:12px}
+ .shelf{height:88px}
+ .shelf .spine{height:65px}
+ .albumgrid{gap:14px}
+ .listening{padding-top:16px;padding-bottom:14px}
+ .gramophone{width:min(44vh,360px)}
+}
+@media (min-width:761px) and (max-width:900px){
+ .studioarea{grid-template-columns:minmax(0,.9fr) minmax(270px,1.1fr)}
+ .visual{width:min(100%,40vh,330px)}
+ .studio{padding-left:18px;padding-right:18px}
+ .controls{font-size:12px}
+ .controltitle{font-size:9px}
+}
 </style></head>
 <body class="menu-closed"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" title="Open menu">☰</button><div id="app">
 <aside class="sidebar" id="sidebar"><div class="brand">THE VINYL ROOM</div>
@@ -285,7 +352,7 @@ body.menu-open .menu-toggle{left:220px}
 <div class="studiofoot"><button class="secondary" id="studioPrev" style="display:none">Back</button><button class="primary" id="studioNext">Next →</button><button class="primary" id="makeVinyl" style="display:none">Make my vinyl</button></div>
 </div>
 <div class="process" id="process"><div class="factory-scene" id="factoryScene"><div class="press-machine spin"><div class="press-plate"></div><div class="press-platter"></div><div class="press-disc"></div><div class="press-arm"></div><div class="press-hub"></div></div><div class="process-detail" id="processDetail">Preparing the audio master</div></div><div class="processline" id="processLine">Mastering</div><div class="progress"><i id="progressBar"></i></div><div class="process-count" id="processCount">STEP 1 OF 7</div></div>
-<div class="ready" id="ready"><div class="readyvinyl" id="finalVinyl"></div><h2>Your vinyl is ready.</h2><div class="readyactions"><div class="shareline"><button class="primary" id="shareBtn">Share it to a loved one ↗</button><button class="secondary" id="copyBtn">Copy link</button></div><button class="secondary" id="readyLibrary">Go to library</button><button class="secondary" id="readyListen">Go to listening room</button><button class="backtoedit" id="backToEdit">← Back to editing</button></div></div><div class="privacy-modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle"><div class="privacy-card"><span class="eyebrow">YOUR NEW RECORD</span><h2 id="privacyTitle">Your vinyl is ready to be shared.</h2><p>It will be public by default. Would you like to keep it private?</p><label class="privacy-check"><input id="keepPrivate" type="checkbox"> <span>Keep this record private</span></label><button class="primary" id="privacyDone">Done</button></div></div>
+<div class="ready" id="ready"><div class="readyvinyl" id="finalVinyl"></div><h2>Your vinyl is ready.</h2><div class="readyactions"><div class="shareline"><button class="primary" id="shareBtn">Share it to a loved one ↗</button><button class="secondary" id="copyBtn">Copy link</button></div><button class="secondary" id="readyLibrary">Go to library</button><button class="secondary" id="readyListen">Go to listening room</button><button class="backtoedit" id="backToEdit">← Back to editing</button></div></div><div class="privacy-modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle"><div class="privacy-card"><span class="eyebrow">YOUR NEW RECORD</span><h2 id="privacyTitle">Your vinyl is ready to be shared.</h2><p>It will be public by default. Would you like to keep it private?</p><div class="privacy-choice" role="group" aria-label="Record visibility"><button type="button" class="privacy-option active" data-privacy="public" aria-pressed="true">Public</button><button type="button" class="privacy-option" data-privacy="private" aria-pressed="false">Private</button></div><button class="primary" id="privacyDone">Done</button></div></div>
 </section>
 <section class="view" id="library"><div class="library"><div class="viewhead"><h1>Library</h1><button class="primary" data-go="studio">＋ Create</button></div><div class="shelf" id="shelf"></div><div class="albumgrid" id="albumGrid"></div></div>
 <div class="editor" id="editor"><div class="viewhead"><button class="back" id="closeEditor">← Back</button><button class="plain" id="deleteRecord">Delete record</button></div><div class="editorgrid"><div class="editpreview"><div class="vinyl" id="editDisc"></div></div><div class="editfields"><input class="field" id="editName" placeholder="Record name"><textarea class="field fieldarea" id="editNote" placeholder="Note"></textarea><div class="swatches" id="editColors"></div><div class="visibility"><button data-editvis="private">Private</button><button data-editvis="public">Public</button></div><button class="secondary" id="editCover">Change cover image</button><input id="editCoverFile" type="file" accept="image/*" hidden><button class="primary" id="saveEdit">Save changes</button></div></div></div>
@@ -350,10 +417,10 @@ $('#makeVinyl').onclick=()=>{
   $('#finalVinyl').style.setProperty('--final-cover',draft.labelImage?'url('+draft.labelImage+')':'none');
   $('#finalVinyl').style.setProperty('--final-label',draft.label);
   $('#process').classList.remove('active');$('#ready').classList.add('active');
-  $('#keepPrivate').checked=false;$('#privacyModal').classList.add('show');
+  draft.visibility='public';$('[data-privacy]').forEach(b=>{b.classList.toggle('active',b.dataset.privacy==='public');b.setAttribute('aria-pressed',String(b.dataset.privacy==='public'))});$('#privacyModal').classList.add('show');
  }},1650);
 };
-$('#privacyDone').onclick=()=>{draft.visibility=$('#keepPrivate').checked?'private':'public';const saved=records.find(r=>r.id===draft.id);if(saved){saved.visibility=draft.visibility;persist()}$('#privacyModal').classList.remove('show')};
+$('[data-privacy]').forEach(b=>b.onclick=()=>{draft.visibility=b.dataset.privacy;$('[data-privacy]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))})});$('#privacyDone').onclick=()=>{const saved=records.find(r=>r.id===draft.id);if(saved){saved.visibility=draft.visibility;persist()}$('#privacyModal').classList.remove('show')};
 
 
 function shareURL(){if(draft.visibility!=='public'){alert('Make this record public before sharing it.');return ''}const payload=btoa(unescape(encodeURIComponent(JSON.stringify({...draft,tracks:draft.tracks.map(t=>typeof t==='string'?{title:t}:t)}))));return location.origin+location.pathname+'#shared='+encodeURIComponent(payload)}
