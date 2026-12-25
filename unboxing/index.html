@@ -32,11 +32,15 @@ h1{font-size:clamp(25px,5vw,36px);font-weight:500;letter-spacing:-.055em;margin:
 .hint strong{font-weight:600;color:#444}
 .progress{width:min(220px,55vw);height:2px;background:#e2e2e2;margin:13px auto 0;overflow:hidden}
 .progress span{display:block;width:0;height:100%;background:#333;transition:width .12s}
-.note-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f5f5f5;opacity:0;visibility:hidden;transform:scale(.94);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1),visibility .8s;padding:25px;z-index:3}
+.note-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:transparent;opacity:0;visibility:hidden;transform:scale(.94);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1),visibility .8s;padding:12px;z-index:3}
 .note-stage.visible{opacity:1;visibility:visible;transform:scale(1)}
-.note-label{font-size:10px;letter-spacing:.18em;color:#999;margin-bottom:22px}
-.note-text{font-family:Georgia,serif;font-size:clamp(23px,5vw,38px);line-height:1.45;max-width:520px;white-space:pre-wrap;overflow-wrap:anywhere}
-.note-sub{font-size:12px;color:#888;margin:20px 0 28px}
+.gift-reveal{position:relative;width:min(78vw,470px);aspect-ratio:1.65;display:flex;align-items:center;justify-content:center}
+.gift-disc{position:absolute;right:2%;top:5%;width:58%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at center,#111 0 8%,var(--label,#eee) 8.5% 23%,#171717 23.5% 100%);box-shadow:0 18px 34px #0003;z-index:1}
+.gift-disc:after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#ffffff0b 0 1px,#0000 1px 4px);pointer-events:none}
+.gift-cover{position:absolute;left:2%;top:5%;height:90%;aspect-ratio:1;background-color:var(--sleeve,#f1f2f4);background-size:cover;background-position:center;background-repeat:no-repeat;box-shadow:0 14px 28px #0003;z-index:2;border:1px solid #00000018}
+.gift-note{position:absolute;left:5%;top:16%;width:43%;height:65%;z-index:3;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;color:#28231f;font-family:"Bradley Hand","Segoe Print","Snell Roundhand",cursive;font-size:clamp(11px,1.8vw,18px);line-height:1.35;transform:rotate(-5deg);pointer-events:none}
+.note-stage button{z-index:4}
+@media(max-width:520px){.gift-reveal{width:min(88vw,390px)}.gift-note{font-size:clamp(10px,2.7vw,15px)}}
 button,.listen{font:inherit;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:14px 25px;font-size:12px;letter-spacing:.02em;cursor:pointer;transition:transform .2s,background .2s}
 button:hover,.listen:hover{transform:translateY(-2px);background:#333}
 .status{font-size:10px;color:#aaa;margin-top:22px;min-height:14px}
@@ -54,9 +58,11 @@ button:hover,.listen:hover{transform:translateY(-2px);background:#333}
 <div class="disc" id="disc"></div>
 <div class="sleeve" id="sleeve" aria-label="swipe or drag the paper sleeve away to reveal the vinyl" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
 <div class="note-stage" id="noteStage">
-<div class="note-label" id="noteLabel">a little message for you</div>
-<div class="note-text" id="noteText"></div>
-<div class="note-sub" id="noteSub">would you like to listen to this record?</div>
+<div class="gift-reveal">
+<div class="gift-disc" id="giftDisc"></div>
+<div class="gift-cover" id="giftCover"></div>
+<div class="gift-note" id="noteText"></div>
+</div>
 <button id="listenButton">listen to it</button>
 </div>
 </div>
@@ -97,7 +103,7 @@ button:hover,.listen:hover{transform:translateY(-2px);background:#333}
  const setOffset=x=>{offset=Math.max(0,Math.min(maxPull(),x));sleeve.style.transform='translate(calc(-50% + '+offset+'px),-50%) rotate('+Math.min(13,offset/24)+'deg) scale(.985)';bar.style.width=(offset/maxPull()*100)+'%';sleeve.setAttribute('aria-valuenow',String(Math.round(offset/maxPull()*100)))};
  const finish=()=>{
   if(done)return;done=true;offset=maxPull();sleeve.style.transition='transform .9s cubic-bezier(.2,.8,.2,1),opacity .7s .2s';sleeve.style.transform='translate(calc(-50% + '+(scene.clientWidth*1.15)+'px),-50%) rotate(18deg) scale(.96)';sleeve.style.opacity='0';$('disc').style.filter='drop-shadow(0 28px 30px #0002)';hint.textContent='';$('progress').style.opacity='0';
-  setTimeout(()=>{sleeve.hidden=true;noteStage.classList.add('visible');$('heading').textContent=hasNote?'a note for you':'';$('subtitle').textContent=hasNote?'a little message, just for you.':'the sleeve is off. the record is yours.';hint.textContent='';},720);
+  setTimeout(()=>{sleeve.hidden=true;noteStage.classList.add('visible');$('heading').textContent='';$('subtitle').textContent='';hint.textContent='';},720);
  };
  sleeve.addEventListener('pointerdown',e=>{if(done)return;dragging=true;startX=e.clientX-offset;startY=e.clientY;sleeve.setPointerCapture(e.pointerId);sleeve.style.transition='none';sleeve.style.cursor='grabbing'});
  sleeve.addEventListener('pointermove',e=>{if(!dragging||done)return;const dx=e.clientX-startX,dy=e.clientY-startY;setOffset(Math.max(0,dx-Math.max(0,Math.abs(dy)-70)*.2));if(offset>maxPull()*.12)hint.innerHTML='<strong>keep sliding…</strong> the paper is coming away';});
