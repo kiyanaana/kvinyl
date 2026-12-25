@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff">
+<title>the vinyl room</title>
+</head>
+<body>
+<script>
+fetch('../index.html')
+  .then(response => {
+    if (!response.ok) throw new Error('could not load the vinyl room');
+    return response.text();
+  })
+  .then(page => {
+    document.open();
+    document.write(page);
+    document.close();
+  })
+  .catch(() => {
+    document.body.textContent = 'the vinyl room could not be loaded. please return to the home page.';
+  });
+</script>
+</body>
+</html>
