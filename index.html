@@ -134,6 +134,10 @@ button,input,textarea{font-family:inherit}
 #songSearch{transition:border-color .15s,box-shadow .15s}
 #songSearch:focus{border-color:#9ca3aa;box-shadow:0 0 0 4px #1111110a}
 @media(max-width:760px){.readyvinyl{width:min(58vw,280px)}.privacy-card{padding:25px}.factory-scene{width:85vw;height:34vh}}
+
+/* The finished record keeps its real centre-label artwork */
+.readyvinyl:before{content:"";position:absolute;inset:34%;z-index:2;border-radius:50%;background:var(--final-label,#e5dfd1);background-image:var(--final-cover);background-size:cover;background-position:center;box-shadow:0 0 0 5px #17191c,inset 0 0 0 1px #ffffff90}
+.readyvinyl:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(125deg,#ffffff38 0%,transparent 20%,transparent 52%,#ffffff12 65%,transparent 76%);pointer-events:none}
 </style></head>
 <body class="menu-closed"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" title="Open menu">☰</button><div id="app">
 <aside class="sidebar" id="sidebar"><div class="brand">THE VINYL ROOM</div>
