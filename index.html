@@ -577,7 +577,8 @@ button.primary,button.secondary,.smallbtn,.upload,.visibility button{border-radi
 .studiohead{position:relative}
 .studiohead .steps{position:absolute;left:50%;transform:translateX(-50%)}
 </style></head>
-<body class="menu-closed"><div id="app">
+<body class="menu-closed"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" title="Open menu">☰</button><div id="app">
+<aside class="sidebar" id="sidebar" aria-label="main navigation"><div class="brand">the vinyl room</div><button class="nav" type="button" data-go="home">home</button><button class="nav" type="button" data-go="studio">vinyl studio</button><button class="nav" type="button" data-go="library">library</button><a class="nav" href="/kvinyl/listeningroom/">listening room</a></aside>
 <div class="main">
 <section class="view home active" id="home"><button data-go="studio">vinyl studio</button><button data-go="library">library</button><button data-go="listening">listening room</button></section>
 <section class="view" id="studio"><div class="studio">
