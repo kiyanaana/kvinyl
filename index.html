@@ -77,9 +77,18 @@ body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#252a30;backg
 .nowplaying{color:#52606b;text-shadow:0 1px #fff}
 @media(max-width:760px){.sidebar{background:linear-gradient(90deg,#f8f9fa,#e3e8ec);border-right:1px solid #adb6bf}.nav.active,.nav:hover{background:linear-gradient(#64b4ef,#1685d5 48%,#0870bc 50%,#268ed8);border:1px solid #0865a8}}
 
+
+/* Collapsible navigation — minimized by default */
+.menu-toggle{position:fixed;z-index:30;top:15px;left:15px;width:38px;height:34px;border:1px solid #aeb7c0;border-radius:7px;background:linear-gradient(#fff 0%,#f3f5f7 48%,#e2e6e9 50%,#f8f9fa 100%);box-shadow:inset 0 1px #fff,0 1px 3px #0002;color:#252a30;font:18px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer;transition:left .22s ease}
+.sidebar{position:fixed;z-index:25;inset:0 auto 0 0;width:205px;transform:translateX(0);transition:transform .24s ease;box-shadow:4px 0 18px #0002;padding-top:62px}
+body.menu-closed .sidebar{transform:translateX(-105%);box-shadow:none}
+body.menu-open .menu-toggle{left:218px}
+#app{min-height:100%;width:100%}
+.main{width:100%}
+@media(max-width:760px){.sidebar{width:min(245px,82vw)}body.menu-open .menu-toggle{left:min(258px,calc(82vw + 13px))}}
 </style></head>
-<body><div id="app">
-<aside class="sidebar"><div class="brand">THE VINYL ROOM</div>
+<body class="menu-closed"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" title="Open menu">☰</button><div id="app">
+<aside class="sidebar" id="sidebar"><div class="brand">THE VINYL ROOM</div>
 <button class="nav active" data-view="home" data-icon="home">Home</button>
 <button class="nav" data-view="studio" data-icon="studio">Vinyl studio</button>
 <button class="nav" data-view="library" data-icon="library">My records</button>
