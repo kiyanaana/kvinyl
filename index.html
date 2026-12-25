@@ -327,6 +327,63 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#a
 .swatch.active{outline-color:#a4473b}
 .privacy-option.active{background:#a4473b;border-color:#a4473b;color:#fff}
 .songresult button.added{background:#f1e9e5;color:#8f3d34;border-color:#e5d0c9}
+
+/* Live disc colour, square artwork, and a quieter record-making interlude. */
+.vinyl,.readyvinyl{
+ background:
+  radial-gradient(circle at 50% 50%,transparent 0 31.5%,#080808 31.8% 32.2%,transparent 32.5% 33.2%,#ffffff20 33.4%,transparent 33.8%),
+  repeating-radial-gradient(circle at 48% 45%,color-mix(in srgb,var(--disc-color,#171717),white 9%) 0 1px,var(--disc-color,#171717) 1.5px 2.5px,color-mix(in srgb,var(--disc-color,#171717),black 35%) 3px 4px),
+  radial-gradient(circle at 35% 28%,color-mix(in srgb,var(--disc-color,#171717),white 30%),var(--disc-color,#171717) 60%,#080808 100%)!important;
+ transition:background-color .22s ease,filter .22s ease;
+}
+.album .cover{
+ aspect-ratio:1!important;
+ width:100%;
+ background-size:cover!important;
+ background-position:center!important;
+ background-repeat:no-repeat!important;
+ background-color:#e8e1d7!important;
+ box-shadow:0 5px 16px #00000012!important;
+}
+.album .cover .mini-disc{display:none!important}
+.factory-scene{
+ position:relative!important;
+ width:min(64vw,700px)!important;
+ height:clamp(230px,42vh,430px)!important;
+ border:1px solid #e6dfd4!important;
+ border-radius:4px!important;
+ background:radial-gradient(ellipse at 50% 62%,#f4eee4 0%,#f8f5ef 62%,#fbfaf7 100%)!important;
+ box-shadow:0 18px 44px #0000000a!important;
+ perspective:none!important;
+}
+.factory-scene .process-visual{display:none!important}
+.factory-scene:before{
+ content:"";position:absolute;left:50%;top:50%;width:min(48%,260px);aspect-ratio:1;border-radius:50%;
+ transform:translate(-50%,-50%);
+ background:
+  radial-gradient(circle at 50% 50%,transparent 0 31%,#090909 31.5% 32%,transparent 32.5% 34%,#ffffff24 34.2%,transparent 34.8%),
+  repeating-radial-gradient(circle at 48% 45%,color-mix(in srgb,var(--process-disc,#171717),white 8%) 0 1px,var(--process-disc,#171717) 1.5px 2.5px,color-mix(in srgb,var(--process-disc,#171717),black 35%) 3px 4px),
+  radial-gradient(circle at 35% 28%,color-mix(in srgb,var(--process-disc,#171717),white 25%),var(--process-disc,#171717) 62%,#080808);
+ box-shadow:inset 0 2px 5px #ffffff45,0 22px 34px #0002;
+ animation:vinylProcessTurn 12s linear infinite;
+}
+.factory-scene:after{
+ content:"";position:absolute;left:50%;top:50%;width:min(15%,78px);aspect-ratio:1;border-radius:50%;
+ transform:translate(-50%,-50%);
+ background:var(--process-label-image,none) center/cover no-repeat,var(--process-label,#e7e0d2);
+ border:3px solid #181716;box-shadow:0 0 0 1px #ffffff80;
+}
+@keyframes vinylProcessTurn{to{rotate:360deg}}
+.process .process-kicker{letter-spacing:.18em;color:#91877a!important}
+.process .processline{font-weight:500;letter-spacing:-.035em}
+.process .process-detail{color:#827b72}
+.process .progress{background:#e9e2d8}
+.process .progress i{background:#a4473b}
+@media(max-width:760px){
+ .factory-scene{width:90vw!important;height:clamp(210px,38dvh,320px)!important}
+ .factory-scene:before{width:min(58%,220px)}
+ .factory-scene:after{width:min(18%,68px)}
+}
 </style></head>
 <body class="menu-closed"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" title="Open menu">☰</button><div id="app">
 <aside class="sidebar" id="sidebar"><div class="brand">THE VINYL ROOM</div>
@@ -403,7 +460,7 @@ function swatches(target,selected,fn){
   host.append(button);
  });
 }
-function paintDisc(el,color,label,cover){el.style.background='repeating-radial-gradient(circle,'+color+' 0 1px,'+color+' 1.5px 2.4px,#111 3px 4px)';el.style.setProperty('--label',label||'#e7e0d2');el.style.setProperty('--cover',cover?'url('+cover+')':'none');el.classList.toggle('has-cover',!!cover)}
+function paintDisc(el,color,label,cover){if(!el)return;el.style.setProperty('--disc-color',color||'#171717');el.style.setProperty('--label',label||'#e7e0d2');el.style.setProperty('--cover',cover?'url('+cover+')':'none');el.classList.toggle('has-cover',!!cover)}
 function syncDraft(){draft.name=$('#recordName').value;draft.artist=$('#artist').value;draft.note=$('#note').value;paintDisc($('#designDisc'),draft.disc,draft.label,draft.labelImage);$('#sleevePreview').style.backgroundColor=draft.sleeve;$('#sleevePreview').style.setProperty('--sleeve-color',draft.sleeve);$('#sleevePreview').style.backgroundImage=draft.cover?'url('+draft.cover+')':'none';$('#sleeveText').textContent=draft.name||'Album cover';renderHandwrittenNote()}
 function startStudio(){draft={name:'',artist:'',tracks:[],disc:'#171717',sleeve:'#e7e0d2',label:'#e7e0d2',cover:'',labelImage:'',note:'',visibility:'private'};$('#recordName').value='';$('#artist').value='';$('#note').value='';$('#note').style.display='none';$('#noteToggle').style.display='block';$('#noteToggle').innerHTML='＋ Add a personal note <span>Optional</span>';$('#sleevePreview').querySelector('.handwritten-note')?.remove();$('#musicLink').value='';$('#songSearch').value='';$('#songResults').innerHTML='';renderSelected();$('#musicStep').style.display='grid';$('#designStep').style.display='none';$('#studioNext').style.display='inline-block';$('#makeVinyl').style.display='none';$('#studioPrev').style.display='none';$('#process').classList.remove('active');$('#ready').classList.remove('active');swatches('#discColors',draft.disc,c=>{draft.disc=c;paintDisc($('#designDisc'),c,draft.label,draft.labelImage);paintDisc($('#studioDisc'),c,draft.label,'')});swatches('#sleeveColors',draft.sleeve,c=>{draft.sleeve=c;$('#sleevePreview').style.backgroundColor=c;$('#sleevePreview').style.setProperty('--sleeve-color',c);$('#sleevePreview').dataset.sleeveColor=c});paintDisc($('#studioDisc'),draft.disc,draft.label,'')}
 $('#studioReset').onclick=startStudio;
@@ -461,11 +518,11 @@ const manufacturingStages=[
 ];
 $('#makeVinyl').onclick=()=>{
  syncDraft();draft.name=draft.name||'Untitled record';draft.id='v'+Date.now();
- $('#process').classList.add('active');$('#process').dataset.stage='0';let i=0;
+ $('#process').classList.add('active');$('#process').dataset.stage='0';$('#factoryScene').style.setProperty('--process-disc',draft.disc);$('#factoryScene').style.setProperty('--process-label',draft.label);$('#factoryScene').style.setProperty('--process-label-image',draft.labelImage?'url('+draft.labelImage+')':'none');let i=0;
  const paintStage=()=>{$('#factoryScene').dataset.stage=String(i);$('#processLine').textContent=manufacturingStages[i][0];$('#processDetail').textContent=manufacturingStages[i][1];$('#processCount').textContent='STEP '+(i+1)+' OF '+manufacturingStages.length;$('#progressBar').style.width=((i+1)/manufacturingStages.length*100)+'%';$('#process').dataset.stage=String(i)};
  paintStage();const timer=setInterval(()=>{i++;if(i<manufacturingStages.length)paintStage();else{clearInterval(timer);
   draft.visibility='public';records.unshift({...draft,tracks:draft.tracks.map(t=>typeof t==='string'?{title:t,artist:''}:t)});persist();
-  $('#finalVinyl').style.background=$('#designDisc').style.background;
+  $('#finalVinyl').style.setProperty('--disc-color',draft.disc);
   $('#finalVinyl').style.setProperty('--final-cover',draft.labelImage?'url('+draft.labelImage+')':'none');
   $('#finalVinyl').style.setProperty('--final-label',draft.label);
   $('#readySleeveArt').style.backgroundColor=draft.sleeve;$('#readySleeveArt').style.backgroundImage=draft.cover?'url('+draft.cover+')':'none';
