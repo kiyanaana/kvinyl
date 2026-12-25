@@ -201,6 +201,24 @@ body.menu-open .menu-toggle{left:260px}
  .readyvinyl{width:min(29vh,210px)}
 }
 
+/* keep the ready-screen album label circular and above the vinyl texture */
+#finalVinyl{overflow:hidden}
+#finalVinyl:after{
+ content:"";
+ position:absolute;
+ width:30%;
+ height:30%;
+ inset:35%;
+ z-index:4;
+ display:block;
+ border-radius:50%;
+ background-color:var(--final-label,#f1f2f4)!important;
+ background-image:var(--final-cover,none)!important;
+ background-size:cover!important;
+ background-position:center!important;
+ clip-path:circle(50% at 50% 50%);
+ box-shadow:0 0 0 5px #181818,inset 0 0 0 1px #ffffff90;
+}
 /* Physical record details and responsive production scene */
 .readyvinyl:after{content:"";position:absolute;inset:35%;z-index:2;border-radius:50%;background:var(--final-label,#f1f2f4);background-image:var(--final-cover,none);background-size:cover;background-position:center;box-shadow:0 0 0 5px #181818,inset 0 0 0 1px #ffffff90}
 .readyvinyl:before{content:"";position:absolute;inset:0;z-index:3;border-radius:50%;background:linear-gradient(125deg,#ffffff32 0%,transparent 19%,transparent 55%,#ffffff12 67%,transparent 78%);pointer-events:none}
