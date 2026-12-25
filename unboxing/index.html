@@ -34,13 +34,14 @@ h1{font-size:clamp(25px,5vw,36px);font-weight:500;letter-spacing:-.055em;margin:
 .progress span{display:block;width:0;height:100%;background:#333;transition:width .28s cubic-bezier(.22,.61,.36,1)}
 .note-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:transparent;opacity:0;visibility:hidden;transform:translateY(12px) scale(.985);transition:opacity .65s cubic-bezier(.22,.61,.36,1),transform .75s cubic-bezier(.22,.61,.36,1),visibility .65s;padding:12px;z-index:3}
 .note-stage.visible{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
-.gift-reveal{position:relative;width:min(78vw,470px);aspect-ratio:1.65;display:flex;align-items:center;justify-content:center}
-.gift-disc{position:absolute;right:2%;top:5%;width:58%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at center,#111 0 8%,var(--label,#eee) 8.5% 23%,#171717 23.5% 100%);box-shadow:0 18px 34px #0003;z-index:1}
-.gift-disc:after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#ffffff0b 0 1px,#0000 1px 4px);pointer-events:none}
-.gift-cover{position:absolute;left:2%;top:5%;height:90%;aspect-ratio:1;background-color:var(--sleeve,#f1f2f4);background-size:cover;background-position:center;background-repeat:no-repeat;box-shadow:0 14px 28px #0003;z-index:2;border:1px solid #00000018}
-.gift-note{position:absolute;left:5%;top:16%;width:43%;height:65%;z-index:3;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;color:#fff;mix-blend-mode:difference;font-family:"Bradley Hand","Segoe Print","Snell Roundhand",cursive;font-size:clamp(11px,1.8vw,18px);line-height:1.35;transform:rotate(-5deg);pointer-events:none}
+.gift-reveal{position:relative;width:min(82vw,430px);height:min(76vw,350px);max-height:350px;display:block;margin:0 auto}
+.gift-disc{position:absolute;left:34%;top:50%;width:min(76%,300px);aspect-ratio:1;border-radius:50%;transform:translateY(-50%);background:repeating-radial-gradient(circle,#111 0 1px,#292929 1.5px 2px,#111 2.5px 3.5px);box-shadow:0 20px 34px #0004;z-index:1}
+.gift-disc:before{content:"";position:absolute;inset:8%;border:1px solid #ffffff20;border-radius:50%}
+.gift-disc:after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--label,#eee) var(--label-image,none) center/cover no-repeat;border:5px solid #202020;box-shadow:0 0 0 1px #ffffff50}
+.gift-cover{position:absolute;left:5%;top:50%;height:min(76%,300px);aspect-ratio:1;transform:translateY(-50%);background-color:var(--sleeve,#f1f2f4);background-size:cover;background-position:center;background-repeat:no-repeat;box-shadow:0 16px 30px #0003,0 2px 5px #0002;z-index:2;border:1px solid #00000018}
+.gift-note{position:absolute;left:9%;top:18%;width:82%;height:64%;z-index:3;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;color:#fff;mix-blend-mode:difference;font-family:"Bradley Hand","Segoe Print","Snell Roundhand",cursive;font-size:clamp(13px,2vw,20px);line-height:1.35;transform:rotate(-5deg);pointer-events:none;padding:8px}
 .note-stage button{z-index:4}
-@media(max-width:520px){.gift-reveal{width:min(88vw,390px)}.gift-note{font-size:clamp(10px,2.7vw,15px)}}
+@media(max-width:520px){.gift-reveal{width:min(88vw,390px);height:min(78vw,320px)}.gift-note{font-size:clamp(12px,3vw,16px)}}
 button,.listen{font:inherit;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:14px 25px;font-size:12px;font-weight:500;letter-spacing:.01em;border-radius:8px;cursor:pointer;transition:transform .2s,background .2s,border-radius .2s}
 button:hover,.listen:hover{transform:translateY(-2px);background:#333}
 .status{font-size:10px;color:#aaa;margin-top:22px;min-height:14px}
@@ -97,7 +98,7 @@ button:hover,.listen:hover{transform:translateY(-2px);background:#333}
  $('status').textContent=saved?(existing>=0?'this record is in your library':'added to your library'):'your browser could not save this record, but you can still open it';
  const hasNote=String(record.note||'').trim().length>0;
  $('noteText').textContent=record.note||'';if(!hasNote)$('noteText').hidden=true;
- const giftCover=$('giftCover');giftCover.style.backgroundColor=sleeveColour;giftCover.style.backgroundImage=record.cover?'url("'+String(record.cover).replace(/"/g,'')+'")':'none';$('giftDisc').style.setProperty('--label',record.label||'#eee');
+ const giftCover=$('giftCover');giftCover.style.backgroundColor=sleeveColour;giftCover.style.backgroundImage=record.cover?'url("'+String(record.cover).replace(/"/g,'')+'")':'none';const giftDisc=$('giftDisc');giftDisc.style.setProperty('--label',record.label||'#eee');giftDisc.style.setProperty('--label-image',record.labelImage||record.cover?'url("'+String(record.labelImage||record.cover).replace(/"/g,'')+'")':'none');giftDisc.style.backgroundColor=record.disc||'#171717';
  const listen=()=>{location.href='../listeningroom/?record='+encodeURIComponent(id)+'&autoplay=1'};
  $('listenButton').addEventListener('click',listen);
  let startX=0,startY=0,offset=0,dragging=false,done=false;
