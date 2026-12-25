@@ -734,9 +734,9 @@ async function searchSongs(){
  const seq=++searchSequence;updateProviderLinks(raw);
  $('#searchHint').textContent='searching apple music…';
  $('#songResults').replaceChildren();
- const parts=raw.split(/\\s+[-–—]\\s+/),plain=parts.join(' ');
- const norm=x=>String(x||'').toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'');
- const words=norm(plain).split(/\\s+/).filter(Boolean),seen=new Set(),all=[];
+ const parts=raw.split(/\s+[-–—]\s+/),plain=parts.join(' ');
+ const norm=x=>String(x||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'');
+ const words=norm(plain).split(/\s+/).filter(Boolean),seen=new Set(),all=[];
  const score=x=>{const t=norm(x.trackName),a=norm(x.artistName),h=t+' '+a+' '+norm(x.collectionName);return words.reduce((n,w)=>n+(h.includes(w)?1:0),0)};
  const merge=items=>{if(seq!==searchSequence)return;for(const x of items||[]){const k=norm(x.trackName+'|'+x.artistName);if(!seen.has(k)&&score(x)>0){seen.add(k);all.push(x)}}all.sort((a,b)=>score(b)-score(a));searchResults=all.slice(0,60);renderSearchResults();if(searchResults.length)$('#searchHint').textContent=searchResults.length+' results · apple music'};
  const jobs=[itunes(plain,'gb'),itunes(plain,'us')];
