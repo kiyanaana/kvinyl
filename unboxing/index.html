@@ -148,7 +148,7 @@ const renderDrag=(distance,vertical=0)=>{
  jacket.setAttribute('aria-valuenow',String(Math.round(progressValue*100)));
 };
 const showFinal=()=>{
- jacket.classList.add('is-hidden');
+ jacket.remove();
  $('heading').textContent='the sleeve is off. the record is yours.';
  $('subtitle').textContent='would you like to listen to it?';
  finalStage.classList.add('is-visible');
