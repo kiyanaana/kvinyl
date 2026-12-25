@@ -20,9 +20,9 @@ h1{font-size:clamp(25px,5vw,36px);font-weight:500;letter-spacing:-.055em;margin:
 .disc{width:min(65vw,340px);aspect-ratio:1;border-radius:50%;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.98);background:repeating-radial-gradient(circle,#111 0 1px,#292929 1.5px 2px,#111 2.5px 3.5px);box-shadow:0 24px 48px #0003;transition:filter .5s}
 .disc:before{content:"";position:absolute;inset:8%;border:1px solid #ffffff20;border-radius:50%}
 .disc:after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--label,#eee) var(--label-image,none) center/cover no-repeat;border:5px solid #202020;box-shadow:0 0 0 1px #ffffff50}
-.sleeve{width:min(68vw,355px);aspect-ratio:1;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--sleeve-colour,#f1f2f4);box-shadow:0 28px 42px #0003,0 5px 12px #0002;z-index:3;cursor:grab;touch-action:none;user-select:none;will-change:transform;overflow:hidden;transform-origin:8% 50%;border:1px solid #c9c9c9;opacity:1;isolation:isolate;backface-visibility:hidden}
-.sleeve:before{content:"";position:absolute;inset:0;z-index:0;background-color:var(--sleeve-colour,#f1f2f4);background-image:var(--sleeve-art,none);background-size:cover;background-position:center;background-repeat:no-repeat;opacity:1}
-.sleeve:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(110deg,#ffffff55 0%,transparent 18%,transparent 82%,#00000022 100%),repeating-linear-gradient(0deg,#0000000a 0 1px,transparent 1px 3px);border:1px solid #00000018;box-shadow:inset 0 0 18px #0000000c, inset -5px 0 8px #0000000b;pointer-events:none}
+.sleeve{width:min(68vw,355px);aspect-ratio:1;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--sleeve-colour,#f1f2f4);box-shadow:0 24px 36px #0003,0 4px 10px #0002;z-index:3;cursor:grab;touch-action:none;user-select:none;will-change:transform;overflow:hidden;transform-origin:8% 50%;border:1px solid #c9c9c9;opacity:1;isolation:isolate;backface-visibility:hidden;-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 0 14.5%,#000 15.2%);mask-image:radial-gradient(circle at 50% 50%,transparent 0 14.5%,#000 15.2%)}
+.sleeve:before{content:"";position:absolute;inset:0;z-index:0;background-color:var(--sleeve-colour,#f1f2f4);background-image:linear-gradient(135deg,#ffffff32,transparent 35%,#0000000c 100%),repeating-linear-gradient(0deg,#00000008 0 1px,transparent 1px 3px);opacity:1}
+.sleeve:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,transparent 0 4%,#00000008 4.2%,transparent 4.6% 95%,#ffffff45 95.2%,transparent 96%),linear-gradient(180deg,#ffffff65 0 1px,transparent 2px);border:1px solid #00000016;box-shadow:inset 0 0 16px #0000000b,inset -5px 0 8px #0000000a;pointer-events:none}
 .sleeve:active{cursor:grabbing}
 .scene.ready .disc{animation:disc-arrive .9s .15s both}
 @keyframes disc-arrive{from{opacity:.55;transform:translate(-50%,-50%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(.98)}}
@@ -88,7 +88,6 @@ button:hover,.listen:hover{transform:translateY(-2px);background:#333}
  const sleeve=$('sleeve'),scene=$('scene'),hint=$('hint'),bar=$('progressBar'),noteStage=$('noteStage');
  const sleeveColour=record.sleeve||record.sleeveColor||'#f1f2f4';
  sleeve.style.setProperty('--sleeve-colour',sleeveColour);
- sleeve.style.setProperty('--sleeve-art',record.cover?'url("'+String(record.cover).replace(/"/g,'')+'")':'none');
  sleeve.style.backgroundColor=sleeveColour;
  sleeve.style.backgroundImage='none';
  sleeve.style.opacity='1';
