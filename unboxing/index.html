@@ -46,12 +46,11 @@ button:hover,.listen:hover{transform:translateY(-2px);background:#333}
 <body>
 <main id="experience">
 <div class="intro" id="intro"><span>this is for you..</span></div>
-<div class="eyebrow">the vinyl room · a little something for you</div>
-<h1 id="heading">a record, made for you.</h1>
-<p class="subtitle" id="subtitle">there's something waiting inside.</p>
+<h1 id="heading" aria-label="a gift for you"></h1>
+<p class="subtitle" id="subtitle"></p>
 <div class="scene" id="scene">
 <div class="disc" id="disc"></div>
-<div class="sleeve" id="sleeve" aria-label="pull the sleeve to the right to reveal the vinyl" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="sleeveTitle"></span></div>
+<div class="sleeve" id="sleeve" aria-label="pull the sleeve to the right to reveal the vinyl" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
 <div class="note-stage" id="noteStage">
 <div class="note-label">a little message for you</div>
 <div class="note-text" id="noteText"></div>
@@ -81,7 +80,7 @@ button:hover,.listen:hover{transform:translateY(-2px);background:#333}
  const sleeve=$('sleeve'),scene=$('scene'),hint=$('hint'),bar=$('progressBar'),noteStage=$('noteStage');
  sleeve.style.backgroundColor=record.sleeve||'#e8e8e8';
  if(record.cover)sleeve.style.backgroundImage='url("'+String(record.cover).replace(/"/g,'')+'")';
- $('sleeveTitle').textContent=record.name||'a record for you';
+
  $('disc').style.setProperty('--label',record.label||'#eee');
  const label=record.labelImage||record.cover;if(label)$('disc').style.setProperty('--label-image','url("'+String(label).replace(/"/g,'')+'")');
  $('status').textContent=saved?(existing>=0?'this record is in your library':'added to your library'):'your browser could not save this record, but you can still open it';
