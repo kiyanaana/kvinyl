@@ -747,6 +747,7 @@ function updateProviderLinks(query){
  Object.entries(urls).forEach(([key,url])=>{const link=$('#providerLinks [data-provider="'+key+'"]');if(link)link.href=url});
 }
 async function searchSongs(){
+ clearTimeout(songSearchTimer);
  const raw=$('#songSearch').value.trim();if(raw.length<2){$('#searchHint').textContent='type at least two characters to search.';return}
  const seq=++searchSequence;updateProviderLinks(raw);
  $('#searchHint').textContent='searching apple music across '+musicStorefronts.length+' countries + deezer…';
