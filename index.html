@@ -248,6 +248,71 @@ body,button,input,textarea{font-family:-apple-system,BlinkMacSystemFont,"SF Pro 
 .deck .needle{position:absolute;width:24%;height:auto;aspect-ratio:.5;right:3%;top:6%;left:auto;background:none;box-shadow:none;transform-origin:70% 15%;transform:rotate(-6deg);transition:transform 1s}
 .deck .needle:after{display:none}.deck .needle.on{transform:rotate(19deg)}
 .led{position:absolute;left:6%;bottom:6%;width:9px;height:9px;border-radius:50%;background:#999}.platter.playing~.led{background:#ff3b30;box-shadow:0 0 8px #ff3b30}
+
+/* Physical LP rendering: pressed black PVC, microgrooves, lead-in and paper label. */
+.vinyl,.readyvinyl{
+ background:
+ radial-gradient(circle at 50% 50%,transparent 0 31.5%,#080808 31.7% 32.1%,transparent 32.3% 33.2%,#444 33.35%,transparent 33.55%),
+ repeating-radial-gradient(circle at 48% 45%,#111 0px,#242424 1px,#080808 2px,#1a1a1a 3px,#080808 4px),
+ radial-gradient(circle at 35% 28%,#555,#080808 60%,#000 100%) !important;
+ border:1px solid #050505;
+ box-shadow:inset 0 1px 1px #ffffff80,inset 0 -4px 10px #000,0 26px 44px #0005,0 5px 9px #0004!important;
+ transform:perspective(900px) rotateX(7deg);
+}
+.vinyl:before,.readyvinyl:after{
+ border:1px solid #b9ad91;
+ box-shadow:0 0 0 3px #151515,0 0 0 4px #555,inset 0 1px 2px #fff8,0 2px 4px #0008!important;
+}
+.vinyl:after{width:7px;height:7px;background:#090909;box-shadow:0 0 0 1px #aaa,0 1px 2px #000!important}
+.readyvinyl{background-color:#111}
+.readyvinyl:after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--final-label,#e5dfd1);background-image:var(--final-cover);background-size:cover;background-position:center}
+.private-toggle{display:flex;align-items:center;gap:13px;padding:14px 0 20px;cursor:pointer;text-align:left}
+.private-toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.private-toggle strong{display:block;font-size:13px;font-weight:600}
+.private-toggle small{display:block;margin-top:4px;font-size:11px;color:#777}
+.toggle-track{width:42px;height:24px;flex:none;border-radius:20px;background:#b8b8b8;position:relative;transition:background .2s}
+.toggle-track:after{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}
+.private-toggle input:checked+.toggle-track{background:#333}
+.private-toggle input:checked+.toggle-track:after{transform:translateX(18px)}
+.private-toggle input:focus-visible+.toggle-track{outline:2px solid #777;outline-offset:3px}
+.privacy-choice{display:none}
+.privacy-card .primary{width:100%;background:#222;border-color:#222}
+.factory-scene{width:min(64vw,700px);height:clamp(230px,42vh,430px);overflow:hidden;background:radial-gradient(ellipse at 50% 80%,#d7d2c7,#eeeae2 65%,#f8f6f1)!important;border:1px solid #d8d1c5!important;border-radius:3px!important;box-shadow:0 18px 44px #0002!important;perspective:1000px}
+.process-visual{position:relative;width:100%;height:100%;display:grid;place-items:center;perspective:900px}
+.pv-stage{position:absolute;inset:0;display:none;align-items:center;justify-content:center;transform-style:preserve-3d}
+#factoryScene[data-stage="0"] .pv-master,#factoryScene[data-stage="1"] .pv-lacquer,#factoryScene[data-stage="2"] .pv-plating,#factoryScene[data-stage="3"] .pv-stamper,#factoryScene[data-stage="4"] .pv-press,#factoryScene[data-stage="5"] .pv-trim,#factoryScene[data-stage="6"] .pv-qc{display:flex}
+.pv-reel{position:absolute;width:112px;height:112px;border-radius:50%;border:12px solid #a8a39a;background:repeating-radial-gradient(circle,#4a4945 0 2px,#242321 3px 5px);box-shadow:0 8px 12px #0004;top:34%}
+.reel-a{left:22%;animation:reelSpin 3s linear infinite}.reel-b{right:22%;animation:reelSpin 3s linear infinite reverse}
+.pv-tape{position:absolute;left:32%;right:32%;height:5px;top:49%;background:#c5bba7;box-shadow:0 1px 2px #0004}
+.pv-wave{position:absolute;bottom:20%;width:42%;height:30px;border-top:2px solid #a4473b;border-bottom:2px solid #a4473b;clip-path:polygon(0 45%,5% 20%,10% 70%,15% 10%,20% 80%,25% 25%,30% 60%,35% 15%,40% 75%,45% 30%,50% 60%,55% 15%,60% 75%,65% 25%,70% 65%,75% 15%,80% 75%,85% 30%,90% 60%,95% 20%,100% 50%,100% 55%,95% 25%,90% 65%,85% 35%,80% 80%,75% 20%,70% 70%,65% 30%,60% 80%,55% 20%,50% 65%,45% 35%,40% 80%,35% 20%,30% 65%,25% 30%,20% 85%,15% 15%,10% 75%,5% 25%,0 55%)}
+.pv-lathe{position:relative;width:230px;height:230px;border-radius:50%;background:linear-gradient(145deg,#d5d1c8,#7e7b74);box-shadow:0 16px 24px #0004;display:grid;place-items:center;transform:rotateX(12deg)}
+.pv-disc,.pv-metal-disc,.pv-stamper-disc,.pv-record-turn,.pv-record-qc{width:78%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#0b0b0b 0 1px,#343434 1.6px 2.8px,#101010 3px 4px);box-shadow:0 7px 12px #0006,inset 0 1px 3px #fff6;animation:reelSpin 5s linear infinite}
+.pv-label{position:absolute;width:23%;aspect-ratio:1;border-radius:50%;background:#b7a98d;border:3px solid #222}
+.pv-cutter{position:absolute;z-index:2;width:7px;height:90px;right:12%;top:0;background:linear-gradient(90deg,#ddd,#555);transform:rotate(24deg);transform-origin:top;animation:cutterMove 2.2s ease-in-out infinite}
+.pv-arm{position:absolute;z-index:3;width:45%;height:8px;right:3%;top:18%;background:#777;border:2px solid #ddd;border-radius:9px;transform:rotate(28deg)}
+.pv-shavings{position:absolute;width:24%;height:16%;right:17%;top:25%;border-top:2px dotted #b9a77d;animation:shave 2s linear infinite}
+.pv-tank{position:relative;width:220px;height:220px;border:12px solid #817d74;border-top-width:18px;border-radius:8px 8px 30px 30px;background:linear-gradient(#aaa69c,#77736c);overflow:hidden;box-shadow:0 15px 25px #0004}
+.pv-liquid{position:absolute;inset:35% 0 0;background:linear-gradient(#9caaa8,#586a68);animation:liquid 2s ease-in-out infinite}
+.pv-metal-disc{position:absolute;width:65%;left:17%;top:10%;background:radial-gradient(circle,#b7b7b4 0 5%,#555 6% 7%,#d8d8d5 8% 70%,#777 72%);animation:dip 2.4s ease-in-out infinite}
+.pv-electrode{position:absolute;left:50%;top:0;width:5px;height:72%;background:#c3b9a5;box-shadow:0 0 9px #e8d8a8;animation:dip 2.4s ease-in-out infinite}
+.pv-stack{position:absolute;left:24%;top:32%;width:100px;height:110px}.pv-stack i{position:absolute;width:100px;height:100px;border-radius:50%;border:7px solid #aaa;background:radial-gradient(circle,#222 0 5%,#666 6% 7%,#333 8% 70%,#aaa 72%);box-shadow:0 4px 8px #0005}.pv-stack i:nth-child(2){top:12px;transform:translateX(35px)}.pv-stack i:nth-child(3){top:24px;transform:translateX(70px)}
+.pv-stamper-disc{position:absolute;width:155px;right:24%;top:29%;background:radial-gradient(circle,#c9c9c5 0 5%,#777 6% 7%,#a5a5a1 8% 70%,#555 72%);box-shadow:0 12px 18px #0005}
+.pv-check{position:absolute;right:20%;bottom:22%;width:54px;height:54px;border:2px solid #8b9b7b;border-radius:50%}
+.pv-press-frame{position:relative;width:240px;height:250px;border:14px solid #6e6a63;border-bottom-width:20px;border-radius:8px;background:linear-gradient(90deg,#99958b,#d3cfc5,#858178);box-shadow:0 16px 25px #0004}
+.pv-press-top,.pv-press-bottom{position:absolute;left:12%;right:12%;height:22px;background:linear-gradient(#e8e5dc,#66635d);box-shadow:0 4px 6px #0004}
+.pv-press-top{top:8%;animation:pressCycle 3s ease-in-out infinite}.pv-press-bottom{bottom:10%}
+.pv-biscuit{position:absolute;z-index:2;left:36%;top:46%;width:28%;height:14px;border-radius:50%;background:#d0bba0;box-shadow:0 0 0 2px #9b876e;animation:biscuit 3s ease-in-out infinite}
+.pv-pressed-record{position:absolute;z-index:3;left:23%;top:58%;width:54%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 1px,#333 2px,#111 4px);opacity:0;animation:recordOut 3s ease-in-out infinite}
+.pv-record-turn{position:absolute;width:190px;background:repeating-radial-gradient(circle,#111 0 1px,#333 2px,#111 4px)}
+.pv-trim-arm{position:absolute;width:145px;height:8px;right:23%;top:30%;background:linear-gradient(#ddd,#555);transform:rotate(25deg);transform-origin:right;animation:trim 2s ease-in-out infinite}
+.pv-trim-waste{position:absolute;width:210px;height:210px;border:5px dashed #c8b99d;border-radius:50%;animation:reelSpin 8s linear infinite}
+.pv-record-qc{position:absolute;width:190px;background:repeating-radial-gradient(circle,#111 0 1px,#333 2px,#111 4px)}
+.pv-light{position:absolute;width:270px;height:90px;top:15%;background:linear-gradient(180deg,#fff9c9,transparent);filter:blur(12px);animation:inspection 2s ease-in-out infinite}
+.pv-checkmark{position:absolute;right:23%;bottom:24%;font-size:48px;color:#617a52;opacity:.8}
+@keyframes reelSpin{to{transform:rotate(360deg)}}@keyframes cutterMove{0%,100%{transform:rotate(20deg)}50%{transform:rotate(31deg)}}@keyframes shave{to{transform:translateX(-16px) rotate(12deg)}}@keyframes liquid{50%{transform:translateY(-8px)}}@keyframes dip{50%{transform:translateY(65px)}}@keyframes pressCycle{0%,100%{transform:translateY(0)}45%,60%{transform:translateY(70px)}}@keyframes biscuit{0%,35%,75%,100%{transform:scale(1);opacity:1}55%{transform:scale(.8);opacity:.3}}@keyframes recordOut{0%,55%{opacity:0;transform:translateY(0)}80%,100%{opacity:1;transform:translateY(38px)}}@keyframes trim{50%{transform:rotate(34deg)}}@keyframes inspection{50%{opacity:.35;transform:translateX(30px)}}
+@media(max-width:760px){.factory-scene{width:90vw;height:260px}.pv-lathe{width:180px;height:180px}.pv-press-frame{transform:scale(.8)}.pv-record-turn,.pv-record-qc{width:150px}}
+@media(prefers-reduced-motion:reduce){.pv-stage *{animation-duration:8s!important}}
+
 </style></head>
 <body class="menu-closed"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" title="Open menu">☰</button><div id="app">
 <aside class="sidebar" id="sidebar"><div class="brand">THE VINYL ROOM</div>
@@ -281,8 +346,17 @@ body,button,input,textarea{font-family:-apple-system,BlinkMacSystemFont,"SF Pro 
 </div></div>
 <div class="studiofoot"><button class="secondary" id="studioPrev" style="display:none">Back</button><button class="primary" id="studioNext">Next →</button><button class="primary" id="makeVinyl" style="display:none">Make my vinyl</button></div>
 </div>
-<div class="process" id="process"><div class="process-kicker">THE RECORDING PROCESS</div><div class="factory-scene" id="factoryScene"><div class="press-machine spin"><div class="press-plate"></div><div class="press-platter"></div><div class="press-disc"></div><div class="press-arm"></div><div class="press-hub"></div><div class="machine-light"></div></div><div class="process-material" id="processMaterial" aria-hidden="true"><span></span><i></i><b></b></div></div><div class="process-copy"><div class="process-count" id="processCount">STEP 1 OF 7</div><h2 class="processline" id="processLine">Audio mastering</h2><p class="process-detail" id="processDetail">Preparing the audio master.</p><div class="progress"><i id="progressBar"></i></div></div></div>
-<div class="ready" id="ready"><div class="ready-sleeve"><div class="ready-sleeve-art" id="readySleeveArt"></div><div class="readyvinyl" id="finalVinyl"></div><div class="handwritten-note" id="finalNote" style="display:none"></div></div><h2>Your vinyl is ready.</h2><div class="readyactions"><div class="shareline"><button class="primary" id="shareBtn">Share it to a loved one ↗</button><button class="secondary" id="copyBtn">Copy link</button></div><button class="secondary" id="readyLibrary">Go to library</button><button class="secondary" id="readyListen">Go to listening room</button><button class="backtoedit" id="backToEdit">← Back to editing</button></div></div><div class="privacy-modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle"><div class="privacy-card"><span class="eyebrow">YOUR NEW RECORD</span><h2 id="privacyTitle">Your vinyl is ready to be shared.</h2><p>It will be public by default. Would you like to keep it private?</p><div class="privacy-choice" role="group" aria-label="Record visibility"><button type="button" class="privacy-option active" data-privacy="public" aria-pressed="true">Public</button><button type="button" class="privacy-option" data-privacy="private" aria-pressed="false">Private</button></div><button class="primary" id="privacyDone">Done</button></div></div>
+<div class="process" id="process"><div class="process-kicker">THE RECORDING PROCESS</div><div class="factory-scene" id="factoryScene">
+<div class="process-visual" id="processVisual" aria-hidden="true">
+ <div class="pv-stage pv-master"><div class="pv-reel reel-a"></div><div class="pv-tape"></div><div class="pv-reel reel-b"></div><div class="pv-wave"></div></div>
+ <div class="pv-stage pv-lacquer"><div class="pv-lathe"><div class="pv-disc"></div><div class="pv-label"></div><div class="pv-cutter"></div><div class="pv-arm"></div></div><div class="pv-shavings"></div></div>
+ <div class="pv-stage pv-plating"><div class="pv-tank"><div class="pv-liquid"></div><div class="pv-metal-disc"></div><div class="pv-electrode"></div></div><div class="pv-spark"></div></div>
+ <div class="pv-stage pv-stamper"><div class="pv-stack"><i></i><i></i><i></i></div><div class="pv-stamper-disc"></div><div class="pv-check"></div></div>
+ <div class="pv-stage pv-press"><div class="pv-press-frame"><div class="pv-press-top"></div><div class="pv-biscuit"></div><div class="pv-press-bottom"></div><div class="pv-pressed-record"></div></div></div>
+ <div class="pv-stage pv-trim"><div class="pv-record-turn"></div><div class="pv-trim-arm"></div><div class="pv-trim-waste"></div></div>
+ <div class="pv-stage pv-qc"><div class="pv-record-qc"></div><div class="pv-light"></div><div class="pv-checkmark">✓</div></div>
+</div></div><div class="process-copy"><div class="process-count" id="processCount">STEP 1 OF 7</div><h2 class="processline" id="processLine">Audio mastering</h2><p class="process-detail" id="processDetail">Preparing the audio master.</p><div class="progress"><i id="progressBar"></i></div></div></div>
+<div class="ready" id="ready"><div class="ready-sleeve"><div class="ready-sleeve-art" id="readySleeveArt"></div><div class="readyvinyl" id="finalVinyl"></div><div class="handwritten-note" id="finalNote" style="display:none"></div></div><h2>Your vinyl is ready.</h2><div class="readyactions"><div class="shareline"><button class="primary" id="shareBtn">Share it to a loved one ↗</button><button class="secondary" id="copyBtn">Copy link</button></div><button class="secondary" id="readyLibrary">Go to library</button><button class="secondary" id="readyListen">Go to listening room</button><button class="backtoedit" id="backToEdit">← Back to editing</button></div></div><div class="privacy-modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle"><div class="privacy-card"><span class="eyebrow">YOUR NEW RECORD</span><h2 id="privacyTitle">Your vinyl is ready to be shared.</h2><p>It will be public by default. Would you like to keep it private?</p><label class="private-toggle"><input type="checkbox" id="keepPrivate"><span class="toggle-track" aria-hidden="true"></span><span><strong>Keep this record private</strong><small>Only you can see it in your library.</small></span></label><button class="primary" id="privacyDone">Done</button></div></div>
 </section>
 <section class="view" id="library"><div class="library"><div class="viewhead"><h1>Library</h1><button class="primary" data-go="studio">＋ Create</button></div><div class="shelf" id="shelf"></div><div class="albumgrid" id="albumGrid"></div></div>
 <div class="editor" id="editor"><div class="viewhead"><button class="back" id="closeEditor">← Back</button><button class="plain" id="deleteRecord">Delete record</button></div><div class="editorgrid"><div class="editpreview"><div class="vinyl" id="editDisc"></div></div><div class="editfields"><input class="field" id="editName" placeholder="Record name"><textarea class="field fieldarea" id="editNote" placeholder="Note"></textarea><div class="swatches" id="editColors"></div><div class="visibility"><button data-editvis="private">Private</button><button data-editvis="public">Public</button></div><button class="secondary" id="editCover">Change cover image</button><input id="editCoverFile" type="file" accept="image/*" hidden><button class="primary" id="saveEdit">Save changes</button></div></div></div>
@@ -344,18 +418,21 @@ function jsonp(url){return new Promise(res=>{const n='cb'+Math.random().toString
 const itunes=(q,c)=>jsonp('https://itunes.apple.com/search?media=music&entity=song&limit=100&country='+c+'&term='+encodeURIComponent(q)).then(d=>(d&&d.results)||[]);
 const deezer=q=>jsonp('https://api.deezer.com/search?output=jsonp&limit=60&q='+encodeURIComponent(q)).then(d=>((d&&d.data)||[]).map(x=>({trackId:'dz'+x.id,trackName:x.title,artistName:x.artist.name,collectionName:x.album.title,artworkUrl100:x.album.cover_big,previewUrl:x.preview})));
 async function searchSongs(){
- const raw=$('#songSearch').value.trim();if(!raw)return;const seq=++searchSequence;$('#searchHint').textContent='Searching…';
- const parts=raw.split(/\s+[-–—]\s+/),plain=parts.join(' ');
- const jobs=[itunes(plain,'gb'),itunes(plain,'us'),deezer(plain)];
- if(parts.length===2)jobs.push(deezer('artist:"'+parts[1]+'" track:"'+parts[0]+'"'),deezer('artist:"'+parts[0]+'" track:"'+parts[1]+'"'),itunes(parts[1],'gb'),itunes(parts[0],'gb'));
- const all=(await Promise.all(jobs)).flat();if(seq!==searchSequence)return;
- const norm=x=>String(x||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,''),words=norm(plain).split(/\s+/),seen=new Set();
+ const raw=$('#songSearch').value.trim();if(raw.length<2)return;
+ const seq=++searchSequence;$('#searchHint').textContent='Searching Apple Music and Deezer…';
+ const parts=raw.split(/\\s+[-–—]\\s+/),plain=parts.join(' ');
+ const norm=x=>String(x||'').toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'');
+ const words=norm(plain).split(/\\s+/),seen=new Set(),all=[];
  const score=x=>{const t=norm(x.trackName),a=norm(x.artistName),h=t+' '+a+' '+norm(x.collectionName);return words.filter(w=>h.includes(w)).length*4+parts.filter(p=>t===norm(p)).length*6+parts.filter(p=>a===norm(p)).length*6};
- searchResults=all.filter(x=>{const k=norm(x.trackName+'|'+x.artistName);if(seen.has(k)||!score(x))return false;seen.add(k);return true}).sort((x,y)=>score(y)-score(x)).slice(0,60);
- renderSearchResults();$('#searchHint').textContent=searchResults.length?searchResults.length+' results from Apple Music and Deezer':'No match found.';
+ const merge=items=>{if(seq!==searchSequence)return;for(const x of items||[]){const k=norm(x.trackName+'|'+x.artistName);if(!seen.has(k)&&score(x)){seen.add(k);all.push(x)}}all.sort((a,b)=>score(b)-score(a));searchResults=all.slice(0,60);renderSearchResults();$('#searchHint').textContent=searchResults.length?searchResults.length+' results · Apple Music + Deezer':'Searching catalogue…'};
+ const jobs=[itunes(plain,'gb'),itunes(plain,'us'),deezer(plain)];
+ if(parts.length===2)jobs.push(deezer('artist:"'+parts[1]+'" track:"'+parts[0]+'"'),deezer('artist:"'+parts[0]+'" track:"'+parts[1]+'"'));
+ await Promise.all(jobs.map(p=>p.then(merge).catch(()=>{})));
+ if(seq!==searchSequence)return;
+ $('#searchHint').textContent=searchResults.length?searchResults.length+' results · Apple Music + Deezer':'No match found.';
  const own=document.createElement('button');own.className='secondary';own.textContent='Add “'+raw+'” myself';own.onclick=()=>{draft.tracks.push({trackId:'own'+Date.now(),title:parts[0],artist:parts[1]||''});renderSelected();own.textContent='Added ✓';own.disabled=true};$('#songResults').append(own)
 }
-function scheduleSearch(){clearTimeout(searchTimer);const q=$('#songSearch').value.trim();if(q.length<2){if(searchController)searchController.abort();searchResults=[];renderSearchResults();$('#searchHint').textContent='Type at least two characters to search.';return}searchTimer=setTimeout(searchSongs,600)}
+function scheduleSearch(){clearTimeout(searchTimer);const q=$('#songSearch').value.trim();if(q.length<2){if(searchController)searchController.abort();searchResults=[];renderSearchResults();$('#searchHint').textContent='Type at least two characters to search.';return}searchTimer=setTimeout(searchSongs,220)}
 $('#searchSongs').onclick=()=>{clearTimeout(searchTimer);searchSongs()};
 $('#songSearch').addEventListener('input',scheduleSearch);
 $('#songSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(searchTimer);searchSongs()}});
@@ -371,7 +448,7 @@ const manufacturingStages=[
 $('#makeVinyl').onclick=()=>{
  syncDraft();draft.name=draft.name||'Untitled record';draft.id='v'+Date.now();
  $('#process').classList.add('active');$('#process').dataset.stage='0';let i=0;
- const paintStage=()=>{$('#processLine').textContent=manufacturingStages[i][0];$('#processDetail').textContent=manufacturingStages[i][1];$('#processCount').textContent='STEP '+(i+1)+' OF '+manufacturingStages.length;$('#progressBar').style.width=((i+1)/manufacturingStages.length*100)+'%';$('#process').dataset.stage=String(i)};
+ const paintStage=()=>{$('#factoryScene').dataset.stage=String(i);$('#processLine').textContent=manufacturingStages[i][0];$('#processDetail').textContent=manufacturingStages[i][1];$('#processCount').textContent='STEP '+(i+1)+' OF '+manufacturingStages.length;$('#progressBar').style.width=((i+1)/manufacturingStages.length*100)+'%';$('#process').dataset.stage=String(i)};
  paintStage();const timer=setInterval(()=>{i++;if(i<manufacturingStages.length)paintStage();else{clearInterval(timer);
   draft.visibility='public';records.unshift({...draft,tracks:draft.tracks.map(t=>typeof t==='string'?{title:t,artist:''}:t)});persist();
   $('#finalVinyl').style.background=$('#designDisc').style.background;
@@ -380,10 +457,10 @@ $('#makeVinyl').onclick=()=>{
   $('#readySleeveArt').style.backgroundColor=draft.sleeve;$('#readySleeveArt').style.backgroundImage=draft.cover?'url('+draft.cover+')':'none';
   $('#finalNote').textContent=draft.note||'';$('#finalNote').style.display=draft.note?'block':'none';$('#readySleeveArt').append($('#finalNote'));$('#readySleeveArt').style.position='relative';
   $('#process').classList.remove('active');$('#ready').classList.add('active');
-  draft.visibility='public';$$('[data-privacy]').forEach(b=>{b.classList.toggle('active',b.dataset.privacy==='public');b.setAttribute('aria-pressed',String(b.dataset.privacy==='public'))});$('#privacyModal').classList.add('show');prepareShare();
+  draft.visibility='public';$('#keepPrivate').checked=false;$('#privacyModal').classList.add('show');prepareShare();
  }},1650);
 };
-$$('[data-privacy]').forEach(b=>b.onclick=()=>{draft.visibility=b.dataset.privacy;prepareShare();$$('[data-privacy]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))})});$('#privacyDone').onclick=()=>{const saved=records.find(r=>r.id===draft.id);if(saved){saved.visibility=draft.visibility;persist()}$('#privacyModal').classList.remove('show')};
+$('#keepPrivate').onchange=()=>{draft.visibility=$('#keepPrivate').checked?'private':'public';prepareShare()};$('#privacyDone').onclick=()=>{draft.visibility=$('#keepPrivate').checked?'private':'public';const saved=records.find(r=>r.id===draft.id);if(saved){saved.visibility=draft.visibility;persist()}$('#privacyModal').classList.remove('show')};
 
 
 
