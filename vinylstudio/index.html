@@ -579,12 +579,10 @@ button.primary,button.secondary,.smallbtn,.upload,.visibility button{border-radi
 }
 .edit-visibility-toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;width:max-content;min-width:110px;cursor:pointer;font-size:12px;color:#333;text-transform:lowercase}.edit-visibility-toggle input{position:absolute;opacity:0;width:1px;height:1px}.edit-toggle-track{position:relative;width:42px;height:24px;flex:none;border-radius:20px;background:#d1d1d6;transition:background .2s}.edit-toggle-track:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}.edit-visibility-toggle input:checked+.edit-toggle-track{background:#242426}.edit-visibility-toggle input:checked+.edit-toggle-track:after{transform:translateX(18px)}.edit-visibility-toggle input:focus-visible+.edit-toggle-track{outline:2px solid #777;outline-offset:3px}
 
-/* standalone studio: use the same visible sidebar and menu behavior as the other sections */
-body:has(#studio.active) .menu-toggle{display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
-/* keep the progress dots fixed at the top-center of the viewport */
+/* center the studio progress dots at the top of the viewport */
 #studio .studiohead .steps{position:fixed;top:32px;left:50%;transform:translateX(-50%);z-index:1001}
-
-body:has(#studio.active) .menu-toggle{display:grid!important;place-items:center;padding:0;line-height:1;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+/* keep the hamburger glyph geometrically centered inside its button */
+.menu-toggle .menu-icon{position:absolute;left:50%;top:50%;display:block;width:18px;height:18px;line-height:18px;text-align:center;font-size:17px;letter-spacing:0;transform:translate(-50%,-50%);}
 #studio .studiohead .back{display:none!important}
 #studio .studiohead{justify-content:flex-end}
 /* vinyl studio page layout */
@@ -621,7 +619,7 @@ body:has(#studio.active) .menu-toggle{display:grid!important;place-items:center;
 
 .provider-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.provider-links a{display:inline-flex;align-items:center;border:1px solid #e5e5e5;border-radius:2px;padding:7px 9px;color:#555;text-decoration:none;font-size:10px;transition:background .15s,border-color .15s}.provider-links a:hover{background:#f5f5f5;border-color:#bbb}
 </style></head>
-<body class="menu-closed"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" title="Open menu">☰</button><div id="app">
+<body class="menu-closed"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" title="Open menu"><span class="menu-icon" aria-hidden="true">☰</span></button><div id="app">
 <aside class="sidebar" id="sidebar">
 <button class="nav active" data-view="home" data-icon="home">Home</button>
 <button class="nav" data-view="studio" data-icon="studio">vinyl studio</button>
@@ -845,7 +843,8 @@ window.addEventListener('hashchange',()=>{const legacy=new URLSearchParams(locat
   button.setAttribute('aria-expanded',String(open));
   button.setAttribute('aria-label',open?'Close menu':'Open menu');
   button.title=open?'Close menu':'Open menu';
-  button.textContent=open?'×':'☰';
+  const icon=button.querySelector('.menu-icon');
+  if(icon) icon.textContent=open?'×':'☰';
  };
  button.addEventListener('click',()=>setOpen(!document.body.classList.contains('menu-open')));
  document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
