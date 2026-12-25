@@ -22,7 +22,7 @@ button{font:inherit}
 .record{position:absolute;left:50%;top:50%;width:var(--size);height:var(--size);border-radius:50%;transform:translate(-50%,-50%);z-index:1;opacity:1;background:repeating-radial-gradient(circle,color-mix(in srgb,var(--disc-colour,#242424) 82%,#fff) 0 1px,var(--disc-colour,#242424) 1.5px 2px,color-mix(in srgb,var(--disc-colour,#242424) 88%,#000) 2.5px 3.5px);box-shadow:0 22px 42px #0003;will-change:transform,opacity}
 .record:before{content:"";position:absolute;inset:8%;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 1px #00000012}
 .record:after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--label-colour,#eee) var(--label-image,none) center/cover no-repeat;border:5px solid #202020;box-shadow:0 0 0 1px #ffffff55}
-.jacket{position:absolute;left:50%;top:50%;width:var(--size);height:var(--size);transform:translate3d(-50%,-50%,0);z-index:5;overflow:hidden;isolation:isolate;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline:none;border:1px solid #00000022;box-shadow:0 24px 44px #00000022,0 4px 10px #00000012;will-change:transform,opacity;backface-visibility:hidden}
+.jacket{position:absolute;left:50%;top:50%;width:var(--size);height:var(--size);transform:translate3d(-50%,-50%,0);z-index:5;overflow:hidden;isolation:isolate;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;cursor:grab;outline:none;border:1px solid #00000022;box-shadow:0 24px 44px #00000022,0 4px 10px #00000012;will-change:transform,opacity;backface-visibility:hidden;pointer-events:auto;}
 .jacket:before,.jacket:after{content:"";position:absolute;inset:0;pointer-events:none;-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 0 14.6%,#000 15.4%);mask-image:radial-gradient(circle at 50% 50%,transparent 0 14.6%,#000 15.4%)}
 .jacket:before{z-index:0;background-color:var(--sleeve-colour,#f1f2f4);background-image:linear-gradient(112deg,#ffffff65 0%,transparent 25%,#0000000c 72%,#ffffff25 100%),repeating-linear-gradient(0deg,#00000009 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#ffffff0b 0 1px,transparent 1px 4px);box-shadow:inset 0 0 1px #fff,inset 0 -4px 10px #0000000d}
 .jacket:after{z-index:1;border:1px solid #00000018;background:linear-gradient(90deg,transparent 0 3%,#0000000a 3.2%,transparent 4% 96%,#ffffff48 96.2%,transparent 97%),linear-gradient(180deg,#ffffff65 0 1px,transparent 2px);box-shadow:inset 0 0 18px #0000000c,inset -5px 0 8px #0000000b}
@@ -177,18 +177,20 @@ jacket.addEventListener('pointerdown',event=>{
  dragging=true;
  startX=event.clientX-offset;
  startY=event.clientY;
- jacket.setPointerCapture(event.pointerId);
+ if(jacket.setPointerCapture)jacket.setPointerCapture(event.pointerId);
  jacket.style.transition='none';
  jacket.style.cursor='grabbing';
 });
 jacket.addEventListener('pointermove',event=>{
  if(!dragging||complete)return;
+ event.preventDefault();
  renderDrag(event.clientX-startX,event.clientY-startY);
  if(offset>maxPull()*.08)hint.textContent='keep sliding…';
 });
-const release=()=>{
+const release=event=>{
  if(!dragging||complete)return;
  dragging=false;
+ if(event&&jacket.hasPointerCapture&&jacket.hasPointerCapture(event.pointerId))jacket.releasePointerCapture(event.pointerId);
  jacket.style.cursor='grab';
  if(offset>=maxPull()*.38){finish();return}
  offset=0;
