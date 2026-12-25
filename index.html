@@ -408,6 +408,25 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#a
  .factory-scene{width:min(90vw,560px);height:clamp(230px,38vh,360px)}
 }
 
+
+/* keep the record platter geometrically centered in both creation steps */
+#musicStep .visual,#designStep .visual{position:relative;display:grid;place-items:center;overflow:visible}
+#musicStep .visual #studioDisc,#designStep .visual #designDisc{
+ position:absolute!important;
+ width:62%!important;
+ height:auto!important;
+ aspect-ratio:1!important;
+ left:50%!important;
+ right:auto!important;
+ top:50%!important;
+ bottom:auto!important;
+ margin:0!important;
+ transform:translate(-50%,-50%) rotateX(5deg)!important;
+}
+#musicStep .visual #studioDisc{width:78%!important}
+#designStep .visual .sleeve-art{z-index:1}
+#designStep .visual #designDisc{z-index:2}
+
 </style></head>
 <body class="menu-closed"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" title="Open menu">☰</button><div id="app">
 <aside class="sidebar" id="sidebar">
