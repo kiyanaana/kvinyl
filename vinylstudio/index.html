@@ -622,7 +622,7 @@ button.primary,button.secondary,.smallbtn,.upload,.visibility button{border-radi
 <div class="studioarea" id="musicStep">
 <div class="visual"><div class="vinyl" id="studioDisc"></div></div>
 <div class="controls">
-<div class="controlgroup"><span class="controltitle">01 / Find your music</span><div class="row"><input class="field" id="songSearch" placeholder="Search songs, artists or albums"><button class="smallbtn" id="searchSongs">Search</button></div><div class="provider-links" id="providerLinks" aria-label="search music services"><a data-provider="spotify" target="_blank" rel="noopener">spotify ↗</a><a data-provider="apple" target="_blank" rel="noopener">apple music ↗</a><a data-provider="deezer" target="_blank" rel="noopener">deezer ↗</a><a data-provider="soundcloud" target="_blank" rel="noopener">soundcloud ↗</a></div><div class="searchhint" id="searchHint">search the music catalogue or choose a music service above.</div><div class="results" id="songResults"></div></div>
+<div class="controlgroup"><span class="controltitle">01 / Find your music</span><div class="row"><input class="field" id="songSearch" placeholder="Search songs, artists or albums"><button class="smallbtn" id="searchSongs">Search</button></div><div class="provider-links" id="providerLinks" aria-label="search music services"><a data-provider="spotify" target="_blank" rel="noopener">spotify ↗</a><a data-provider="apple" target="_blank" rel="noopener">apple music ↗</a></div><div class="searchhint" id="searchHint">search apple music or open spotify to find songs.</div><div class="results" id="songResults"></div></div>
 <div class="controlgroup"><span class="controltitle">Your record · drag to arrange</span><div class="selectedtracks" id="selectedTracks"><div class="emptytracks">Your selected songs will appear here.</div></div></div>
 <div class="controlgroup"><span class="controltitle">Or use a playlist link</span><div class="row"><input class="field" id="musicLink" placeholder="Paste an Apple Music or Spotify link"><button class="smallbtn" id="linkPreview">↗</button></div><div class="searchhint">Open your playlist or search for its songs above to add them.</div></div>
 <div class="controlgroup"><label class="upload">＋ Add audio files<input id="audioFiles" type="file" accept="audio/*" multiple></label></div>
@@ -717,26 +717,26 @@ function moveTrack(i,d){const j=i+d;if(j<0||j>=draft.tracks.length)return;[draft
 let searchTimer=null,searchController=null,searchSequence=0,lastQuery='';
 function jsonp(url){return new Promise(res=>{const n='cb'+Math.random().toString(36).slice(2),t=document.createElement('script');const done=d=>{clearTimeout(k);t.remove();window[n]=()=>{};res(d)};const k=setTimeout(()=>done(null),8000);window[n]=done;t.onerror=()=>done(null);t.src=url+'&callback='+n;document.head.append(t)})}
 const itunes=(q,c)=>jsonp('https://itunes.apple.com/search?media=music&entity=song&limit=100&country='+c+'&term='+encodeURIComponent(q)).then(d=>(d&&d.results)||[]);
-const deezer=q=>jsonp('https://api.deezer.com/search?output=jsonp&limit=60&q='+encodeURIComponent(q)).then(d=>((d&&d.data)||[]).map(x=>({trackId:'dz'+x.id,trackName:x.title,artistName:x.artist.name,collectionName:x.album.title,artworkUrl100:x.album.cover_big,previewUrl:x.preview})));
+
 function updateProviderLinks(query){
  const q=encodeURIComponent(query.trim());
- const urls={spotify:'https://open.spotify.com/search/'+q,apple:'https://music.apple.com/search?term='+q,deezer:'https://www.deezer.com/search/'+q,soundcloud:'https://soundcloud.com/search?q='+q};
+ const urls={spotify:'https://open.spotify.com/search/'+q,apple:'https://music.apple.com/search?term='+q};
  Object.entries(urls).forEach(([key,url])=>{const link=$('#providerLinks [data-provider="'+key+'"]');if(link)link.href=url});
 }
 async function searchSongs(){
  const raw=$('#songSearch').value.trim();if(raw.length<2)return;
  const seq=++searchSequence;updateProviderLinks(raw);
- $('#searchHint').textContent='searching apple music and deezer…';
+ $('#searchHint').textContent='searching apple music…';
  $('#songResults').replaceChildren();
  const parts=raw.split(/\\s+[-–—]\\s+/),plain=parts.join(' ');
  const norm=x=>String(x||'').toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'');
  const words=norm(plain).split(/\\s+/).filter(Boolean),seen=new Set(),all=[];
  const score=x=>{const t=norm(x.trackName),a=norm(x.artistName),h=t+' '+a+' '+norm(x.collectionName);return words.reduce((n,w)=>n+(h.includes(w)?1:0),0)};
- const merge=items=>{if(seq!==searchSequence)return;for(const x of items||[]){const k=norm(x.trackName+'|'+x.artistName);if(!seen.has(k)&&score(x)>0){seen.add(k);all.push(x)}}all.sort((a,b)=>score(b)-score(a));searchResults=all.slice(0,60);renderSearchResults();if(searchResults.length)$('#searchHint').textContent=searchResults.length+' results · apple music + deezer'};
- const jobs=[itunes(plain,'gb'),itunes(plain,'us'),deezer(plain)];
+ const merge=items=>{if(seq!==searchSequence)return;for(const x of items||[]){const k=norm(x.trackName+'|'+x.artistName);if(!seen.has(k)&&score(x)>0){seen.add(k);all.push(x)}}all.sort((a,b)=>score(b)-score(a));searchResults=all.slice(0,60);renderSearchResults();if(searchResults.length)$('#searchHint').textContent=searchResults.length+' results · apple music'};
+ const jobs=[itunes(plain,'gb'),itunes(plain,'us')];
  await Promise.all(jobs.map(p=>p.then(merge).catch(()=>{})));
  if(seq!==searchSequence)return;
- if(searchResults.length){$('#searchHint').textContent=searchResults.length+' results · apple music + deezer'}
+ if(searchResults.length){$('#searchHint').textContent=searchResults.length+' results · apple music'}
  else{$('#searchHint').textContent='no catalogue matches found. try the same search directly on a music service below.'}
  const own=document.createElement('button');own.className='secondary';own.textContent='add “'+raw+'” manually';own.onclick=()=>{draft.tracks.push({trackId:'own'+Date.now(),title:raw,artist:''});renderSelected();own.textContent='added ✓';own.disabled=true};$('#songResults').append(own);
 }
