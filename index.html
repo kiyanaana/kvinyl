@@ -318,6 +318,62 @@ body.menu-open .menu-toggle{left:220px}
  .controls{font-size:12px}
  .controltitle{font-size:9px}
 }
+
+/* Sleeve and disc are separate physical objects: never let the cover mask the record. */
+#designStep .visual{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,28px);width:100%;height:auto;aspect-ratio:auto;min-height:0}
+#designStep .sleeve-art{position:relative;inset:auto;left:auto;top:auto;z-index:1;flex:0 0 38%;width:38%;height:auto;aspect-ratio:1;transform:translateX(10%);box-shadow:0 14px 28px #0002,0 2px 5px #0002}
+#designStep .vinyl{flex:0 0 64%;width:64%;max-width:64%;z-index:2;transform:rotateX(3deg);box-shadow:inset 0 2px 3px #ffffff55,inset 0 -15px 26px #000a,0 24px 36px #0003,0 4px 8px #0002}
+#designStep .vinyl:before{inset:36%;z-index:2;background-color:var(--label,#e6e0d3);background-image:var(--cover);background-size:cover;background-position:center;border:1px solid #ffffff55;box-shadow:0 0 0 5px #151515,inset 0 0 0 1px #0003}
+#designStep .vinyl:after{z-index:3;inset:0;width:auto;height:auto;left:0;top:0;border-radius:50%;background:linear-gradient(125deg,#ffffff38 0%,transparent 19%,transparent 56%,#ffffff13 69%,transparent 78%);box-shadow:inset 0 0 0 1px #ffffff16;pointer-events:none}
+#designStep .vinyl.has-cover:before{background-image:var(--cover);background-size:cover;background-position:center}
+.process{display:none;position:absolute;inset:0;z-index:5;overflow:auto;justify-content:center;align-items:center;gap:clamp(14px,2.4vh,24px);padding:clamp(20px,4vh,48px) clamp(18px,5vw,64px);background:#f4f2ed}
+.process.active{display:flex}
+.process-kicker{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#827d73;font-weight:650}
+.factory-scene{position:relative;display:grid;place-items:center;width:min(64vw,680px);height:clamp(220px,43vh,430px);flex:none;perspective:1100px;background:radial-gradient(ellipse at 50% 62%,#d8d2c7 0%,#e9e5dd 34%,#f4f2ed 72%);border-radius:8px;overflow:hidden}
+.factory-scene:before{content:"";position:absolute;left:8%;right:8%;bottom:16%;height:1px;background:#a49c8d66;box-shadow:0 10px 24px #80796b22}
+.press-machine{position:relative;width:min(44vw,390px);max-width:76%;aspect-ratio:1.12;border-radius:5px;background:linear-gradient(145deg,#e4e0d8,#b8b5ae 48%,#8d8a84);box-shadow:inset 0 1px 2px #fff,0 26px 48px #514b4238,0 3px 8px #514b4228;transform:perspective(900px) rotateX(7deg);transform-style:preserve-3d}
+.press-machine:before{width:76%;background:radial-gradient(circle,#aaa 0 3%,#282725 3.5% 5%,#141414 5.5% 70%,#57544f 71% 74%,#b4b0a7 75%);box-shadow:inset 0 3px 8px #fff5,0 5px 12px #0004}
+.press-machine:after{width:18%;height:18%;background:radial-gradient(circle at 35% 30%,#e7e1d5,#928c80 55%,#403d38);box-shadow:0 0 0 5px #262522,0 2px 5px #0005}
+.press-plate{height:13%;top:-5%;left:10%;right:10%;border-radius:3px;background:linear-gradient(180deg,#f7f6f1,#b7b5af 35%,#77756f 51%,#e3dfd6 72%,#8c8982);box-shadow:0 14px 20px #0004;animation:none}
+.press-platter{width:76%;background:radial-gradient(circle,#aaa 0 4%,#222 4.5% 5%,#151515 5.5% 70%,#555 71% 73%,#aaa 74%)}
+.press-disc{width:70%;background:repeating-radial-gradient(circle,#111 0 1px,#343434 1.4px 2.4px,#101010 3px 4px);box-shadow:inset 0 2px 6px #fff5,0 5px 12px #0006}
+.press-arm{display:none}
+.press-machine.spin .press-disc{animation:spin 7s linear infinite}
+.machine-light{position:absolute;right:9%;bottom:9%;width:7px;height:7px;border-radius:50%;background:#a34e35;box-shadow:0 0 0 3px #393732,0 0 12px #a34e3580}
+.process-material{position:absolute;inset:0;pointer-events:none}
+.process-material span,.process-material i,.process-material b{position:absolute;display:block;transition:all .8s cubic-bezier(.2,.7,.2,1)}
+.process-material span{width:18%;height:18%;left:14%;top:20%;border-radius:50%;background:radial-gradient(circle,#bbb 0 4%,#292929 5% 70%,#777 71%);opacity:0}
+.process-material i{width:30%;height:3px;left:35%;top:24%;background:#9a9386;transform:rotate(-18deg);opacity:0}
+.process-material b{width:22%;height:22%;right:13%;bottom:17%;border-radius:50%;border:5px solid #b1aa9d;opacity:0}
+.process[data-stage="0"] .process-material i{opacity:1;left:35%;top:20%;width:30%;background:#8c8375}
+.process[data-stage="1"] .process-material span{opacity:1;left:14%;top:21%;box-shadow:0 0 0 5px #aaa69d}
+.process[data-stage="1"] .press-arm{display:block}
+.process[data-stage="2"] .process-material span{opacity:1;background:radial-gradient(circle,#bbb 0 4%,#777 5% 70%,#aaa 71%);box-shadow:0 0 0 5px #777}
+.process[data-stage="2"] .process-material b{opacity:1}
+.process[data-stage="3"] .process-material b{opacity:1;right:25%;bottom:28%;width:48%;height:48%;border-width:8px;border-color:#aaa69d}
+.process[data-stage="4"] .press-plate{animation:realPress 1.7s ease-in-out infinite}
+.process[data-stage="4"] .press-disc{transform:scale(.94);filter:brightness(1.3)}
+.process[data-stage="5"] .press-disc{filter:brightness(1.22);transform:scale(.97)}
+.process[data-stage="6"] .process-material i{opacity:1;left:22%;top:72%;width:56%;transform:rotate(0);height:2px;background:#8d887f}
+.process-copy{width:min(64vw,680px);max-width:100%;display:grid;grid-template-columns:auto 1fr;column-gap:18px;row-gap:7px;align-items:baseline}
+.process-copy .process-count{grid-column:1/-1;text-align:left;font-size:9px;color:#8c857a}
+.processline{font-size:clamp(20px,2.2vw,28px);font-weight:550;letter-spacing:-.045em;text-transform:none;color:#292721;margin:0}
+.process-detail{position:static;inset:auto;text-align:left;font-size:13px;line-height:1.55;color:#777166;grid-column:2;max-width:460px}
+.process-copy .progress{grid-column:1/-1;width:100%;height:3px;background:#d9d4ca;margin-top:8px}
+.process-copy .progress i{height:100%;display:block;background:#4b4943}
+@keyframes realPress{0%,100%{transform:translateY(-8px) translateZ(28px)}50%{transform:translateY(25px) translateZ(28px)}}
+@media(min-width:761px){#designStep .visual{max-width: min(100%,650px)}}
+@media(max-width:760px){
+ #designStep .visual{width:min(94vw,440px);gap:8px}
+ #designStep .sleeve-art{flex-basis:38%;width:38%;transform:translateX(7%)}
+ #designStep .vinyl{flex-basis:64%;width:64%;max-width:64%}
+ .process{padding:24px 16px max(24px,env(safe-area-inset-bottom));gap:15px}
+ .factory-scene{width:min(94vw,560px);height:clamp(210px,38dvh,320px)}
+ .press-machine{width:min(68vw,330px)}
+ .process-copy{width:min(94vw,560px);grid-template-columns:1fr;gap:7px}
+ .process-copy .process-count,.process-copy .progress,.process-detail{grid-column:1}
+ .process-detail{font-size:12px}
+}
 </style></head>
 <body class="menu-closed"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" title="Open menu">☰</button><div id="app">
 <aside class="sidebar" id="sidebar"><div class="brand">THE VINYL ROOM</div>
@@ -351,7 +407,7 @@ body.menu-open .menu-toggle{left:220px}
 </div></div>
 <div class="studiofoot"><button class="secondary" id="studioPrev" style="display:none">Back</button><button class="primary" id="studioNext">Next →</button><button class="primary" id="makeVinyl" style="display:none">Make my vinyl</button></div>
 </div>
-<div class="process" id="process"><div class="factory-scene" id="factoryScene"><div class="press-machine spin"><div class="press-plate"></div><div class="press-platter"></div><div class="press-disc"></div><div class="press-arm"></div><div class="press-hub"></div></div><div class="process-detail" id="processDetail">Preparing the audio master</div></div><div class="processline" id="processLine">Mastering</div><div class="progress"><i id="progressBar"></i></div><div class="process-count" id="processCount">STEP 1 OF 7</div></div>
+<div class="process" id="process"><div class="process-kicker">THE RECORDING PROCESS</div><div class="factory-scene" id="factoryScene"><div class="press-machine spin"><div class="press-plate"></div><div class="press-platter"></div><div class="press-disc"></div><div class="press-arm"></div><div class="press-hub"></div><div class="machine-light"></div></div><div class="process-material" id="processMaterial" aria-hidden="true"><span></span><i></i><b></b></div></div><div class="process-copy"><div class="process-count" id="processCount">STEP 1 OF 7</div><h2 class="processline" id="processLine">Audio mastering</h2><p class="process-detail" id="processDetail">Preparing the audio master.</p><div class="progress"><i id="progressBar"></i></div></div></div>
 <div class="ready" id="ready"><div class="readyvinyl" id="finalVinyl"></div><h2>Your vinyl is ready.</h2><div class="readyactions"><div class="shareline"><button class="primary" id="shareBtn">Share it to a loved one ↗</button><button class="secondary" id="copyBtn">Copy link</button></div><button class="secondary" id="readyLibrary">Go to library</button><button class="secondary" id="readyListen">Go to listening room</button><button class="backtoedit" id="backToEdit">← Back to editing</button></div></div><div class="privacy-modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle"><div class="privacy-card"><span class="eyebrow">YOUR NEW RECORD</span><h2 id="privacyTitle">Your vinyl is ready to be shared.</h2><p>It will be public by default. Would you like to keep it private?</p><div class="privacy-choice" role="group" aria-label="Record visibility"><button type="button" class="privacy-option active" data-privacy="public" aria-pressed="true">Public</button><button type="button" class="privacy-option" data-privacy="private" aria-pressed="false">Private</button></div><button class="primary" id="privacyDone">Done</button></div></div>
 </section>
 <section class="view" id="library"><div class="library"><div class="viewhead"><h1>Library</h1><button class="primary" data-go="studio">＋ Create</button></div><div class="shelf" id="shelf"></div><div class="albumgrid" id="albumGrid"></div></div>
