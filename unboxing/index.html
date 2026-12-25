@@ -98,33 +98,100 @@ button:hover,.listen:hover{transform:translateY(-2px);background:#333}
  const giftCover=$('giftCover');giftCover.style.backgroundColor=sleeveColour;giftCover.style.backgroundImage=record.cover?'url("'+String(record.cover).replace(/"/g,'')+'")':'none';
  const listen=()=>{location.href='../listeningroom/?record='+encodeURIComponent(id)+'&autoplay=1'};
  $('listenButton').addEventListener('click',listen);
- let startX=0,startY=0,offset=0,dragging=false,done=false;
- const maxPull=()=>Math.max(150,Math.min(300,scene.clientWidth*.46));
- const setOffset=(x,y=0)=>{offset=Math.max(0,Math.min(maxPull(),x));const progress=offset/maxPull();const lift=Math.max(-10,Math.min(10,y*.07))-progress*5;const tilt=Math.max(-1,Math.min(4,progress*5));const turn=Math.min(16,progress*18);sleeve.style.transform='perspective(1100px) translate3d(calc(-50% + '+offset+'px),calc(-50% + '+lift+'px),0) rotateZ('+tilt+'deg) rotateY('+turn+'deg) scale('+(1-progress*.018)+')';sleeve.style.boxShadow=(18+progress*12)+'px '+(18+progress*13)+'px '+(30+progress*20)+'px #000'+(progress>.1?'3':'2')+', '+(2+progress*4)+'px 3px 8px #0002';sleeve.style.filter='brightness('+(1-progress*.035)+')';bar.style.width=(progress*100)+'%';sleeve.setAttribute('aria-valuenow',String(Math.round(progress*100)))};
- const finish=()=>{
-  if(done)return;done=true;
-  const reveal=$('giftCover').parentElement;
-  const disc=$('disc');
-  disc.style.transition='none';disc.style.opacity='0';
-  disc.style.position='absolute';
-  disc.style.width='var(--reveal-size)';
-  disc.style.height='var(--reveal-size)';
-  disc.style.left='calc(50% + var(--reveal-size) * .48)';
-  disc.style.top='50%';
-  disc.style.zIndex='1';
-  disc.style.filter='drop-shadow(0 18px 22px #0002)';
-  reveal.insertBefore(disc,$('giftCover'));requestAnimationFrame(()=>requestAnimationFrame(()=>{disc.style.transition='opacity .65s ease .12s,left 1.05s cubic-bezier(.2,.72,.2,1),top 1.05s cubic-bezier(.2,.72,.2,1),transform 1.05s cubic-bezier(.2,.72,.2,1)';disc.style.opacity='1';}));
-  sleeve.style.transition='transform .95s cubic-bezier(.18,.72,.18,1),opacity .32s ease .62s,box-shadow .55s ease';
-  sleeve.style.transform='perspective(1100px) translate3d(calc(-50% + '+(offset+scene.clientWidth*.72+180)+'px),calc(-50% - 24px),0) rotateZ(11deg) rotateY(24deg) scale(.97)';
-  sleeve.style.boxShadow='30px 28px 42px #0002';sleeve.style.opacity='0';sleeve.style.pointerEvents='none';
-  hint.textContent='';$('progress').style.opacity='0';
-  sleeve.addEventListener('transitionend',function removeSleeve(e){if(e.propertyName!=='transform')return;sleeve.removeEventListener('transitionend',removeSleeve);sleeve.hidden=true;sleeve.style.display='none';$('heading').textContent='the sleeve is off. the record is yours.';$('subtitle').textContent='would you like to listen to it?';noteStage.classList.add('visible');},{once:false});setTimeout(()=>{if(sleeve.hidden)return;sleeve.hidden=true;sleeve.style.display='none';$('heading').textContent='the sleeve is off. the record is yours.';$('subtitle').textContent='would you like to listen to it?';noteStage.classList.add('visible');},1050);
+ let startX=0,startY=0,offset=0,dragging=false,done=false,finishTimer=null;
+ const disc=$('disc'),cover=$('giftCover'),reveal=cover.parentElement;
+ const maxPull=()=>Math.max(190,Math.min(430,scene.clientWidth*.72));
+ const paint=(x,y=0)=>{
+  offset=Math.max(0,Math.min(maxPull(),x));
+  const p=offset/maxPull();
+  const lift=Math.max(-7,Math.min(7,y*.035))-p*3;
+  const angle=p*7;
+  sleeve.style.transform='translate3d(calc(-50% + '+offset+'px),calc(-50% + '+lift+'px),0) rotateZ('+angle+'deg) rotateY('+(p*10)+'deg)';
+  sleeve.style.boxShadow=(18+p*12)+'px '+(18+p*10)+'px '+(30+p*18)+'px #0002';
+  bar.style.width=(p*100)+'%';
+  sleeve.setAttribute('aria-valuenow',String(Math.round(p*100)));
  };
- sleeve.addEventListener('pointerdown',e=>{if(done)return;e.preventDefault();dragging=true;startX=e.clientX-offset;startY=e.clientY;sleeve.setPointerCapture(e.pointerId);sleeve.style.transition='none';sleeve.style.cursor='grabbing'});
- sleeve.addEventListener('pointermove',e=>{if(!dragging||done)return;const dx=e.clientX-startX,dy=e.clientY-startY;setOffset(dx,dy);if(offset>maxPull()*.08)hint.innerHTML='<strong>keep sliding…</strong> the paper is coming away';});
- const release=()=>{if(!dragging||done)return;dragging=false;sleeve.style.cursor='grab';if(offset>maxPull()*.58)finish();else{offset=0;sleeve.style.transition='transform .68s cubic-bezier(.22,.61,.36,1)';sleeve.style.transform='perspective(1400px) translate3d(-50%,-50%,0) rotateZ(0deg) rotateY(0deg)';bar.style.width='0%';sleeve.setAttribute('aria-valuenow','0');hint.textContent='keep sliding the paper sleeve away to reveal the record'}};
- sleeve.addEventListener('pointerup',release);sleeve.addEventListener('pointercancel',release);
- sleeve.addEventListener('keydown',e=>{if(done)return;if(e.key==='ArrowRight'){e.preventDefault();setOffset(offset+maxPull()*.22);if(offset>maxPull()*.72)finish()}if(e.key==='Enter'||e.key===' '){e.preventDefault();finish()}});
+ const showFinalReveal=()=>{
+  if(sleeve.hidden)return;
+  sleeve.hidden=true;
+  sleeve.style.display='none';
+  $('heading').textContent='the sleeve is off. the record is yours.';
+  $('subtitle').textContent='would you like to listen to it?';
+  noteStage.classList.add('visible');
+ };
+ const finish=()=>{
+  if(done)return;
+  done=true;dragging=false;
+  sleeve.style.pointerEvents='none';
+  sleeve.style.cursor='default';
+  hint.textContent='';
+  $('progress').style.opacity='0';
+  disc.style.transition='none';
+  disc.style.opacity='0';
+  disc.style.width='100%';
+  disc.style.height='100%';
+  disc.style.left='95%';
+  disc.style.top='50%';
+  disc.style.transform='translate(-50%,-50%)';
+  disc.style.zIndex='1';
+  disc.style.position='absolute';
+  disc.style.filter='drop-shadow(0 15px 20px #0002)';
+  reveal.insertBefore(disc,cover);
+  sleeve.style.transition='transform .92s cubic-bezier(.22,.72,.18,1),opacity .5s ease .42s,box-shadow .65s ease';
+  const exit=scene.clientWidth*.92+offset;
+  sleeve.style.transform='translate3d(calc(-50% + '+exit+'px),calc(-50% - 12px),0) rotateZ(9deg) rotateY(13deg) scale(.97)';
+  sleeve.style.opacity='0';
+  sleeve.style.boxShadow='30px 28px 42px #0000';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   disc.style.transition='opacity .65s ease .08s';
+   disc.style.opacity='1';
+  }));
+  let completed=false;
+  const complete=()=>{
+   if(completed)return;
+   completed=true;
+   clearTimeout(finishTimer);
+   showFinalReveal();
+  };
+  sleeve.addEventListener('transitionend',e=>{if(e.target===sleeve&&e.propertyName==='transform')complete()});
+  finishTimer=setTimeout(complete,1150);
+ };
+ sleeve.addEventListener('pointerdown',e=>{
+  if(done)return;
+  e.preventDefault();
+  dragging=true;
+  startX=e.clientX-offset;
+  startY=e.clientY;
+  sleeve.setPointerCapture(e.pointerId);
+  sleeve.style.transition='none';
+  sleeve.style.cursor='grabbing';
+ });
+ sleeve.addEventListener('pointermove',e=>{
+  if(!dragging||done)return;
+  const dx=e.clientX-startX,dy=e.clientY-startY;
+  paint(dx,dy);
+  if(offset>maxPull()*.06)hint.innerHTML='<strong>keep sliding…</strong> the paper is coming away';
+ });
+ const release=()=>{
+  if(!dragging||done)return;
+  dragging=false;
+  sleeve.style.cursor='grab';
+  if(offset>=maxPull()*.48){finish();return}
+  offset=0;
+  sleeve.style.transition='transform .62s cubic-bezier(.2,.72,.2,1),box-shadow .5s ease';
+  sleeve.style.transform='translate3d(-50%,-50%,0) rotateZ(0deg) rotateY(0deg)';
+  sleeve.style.boxShadow='0 18px 30px #0002,0 3px 7px #0002';
+  bar.style.width='0%';
+  sleeve.setAttribute('aria-valuenow','0');
+  hint.textContent='keep sliding the paper sleeve away to reveal the record';
+ };
+ sleeve.addEventListener('pointerup',release);
+ sleeve.addEventListener('pointercancel',release);
+ sleeve.addEventListener('keydown',e=>{
+  if(done)return;
+  if(e.key==='ArrowRight'){e.preventDefault();paint(offset+maxPull()*.22);if(offset>=maxPull()*.48)finish()}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();finish()}
+ });
  setTimeout(()=>{$('intro').classList.add('gone');scene.classList.add('ready')},1600);
 })();
 </script>
