@@ -628,7 +628,7 @@ button.primary,button.secondary,.smallbtn,.upload,.visibility button{border-radi
 </div></div></div>
 </section>
 
-<section class="view" id="listening"><div class="listening"><div class="listenlist"><h2>library</h2><div id="listenTracks"></div></div><div class="gramstage"><div class="deck"><div class="platter" id="platter"></div><svg class="needle" id="needle" viewBox="0 0 100 200"><circle cx="70" cy="30" r="22" fill="#d8d8dc"/><rect x="62" y="0" width="16" height="22" rx="4" fill="#222"/><path d="M70 30V112Q70 126 58 140L40 170" fill="none" stroke="#a9a9ae" stroke-width="6"/><rect x="26" y="162" width="18" height="30" rx="3" fill="#1d1d1f" transform="rotate(33 35 177)"/><circle cx="70" cy="30" r="9" fill="#666"/></svg><i class="led"></i></div><div class="nowplaying" id="nowPlaying">Choose a vinyl</div><div class="playercontrols"><button id="previous" aria-label="Previous">|◀</button><button id="play" aria-label="Play">▶</button><button id="pause" aria-label="Pause">Ⅱ</button><button id="next" aria-label="Next">▶|</button><button id="eject" aria-label="Eject">⏏</button></div></div></div></section>
+
 </div></div>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], KEY='vinylroom.records.v3';
@@ -636,7 +636,7 @@ let records=[];try{records=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){
 const welcome={id:'welcome-record',name:'A little welcome',artist:'From me to you',tracks:['A warm welcome','A song for you'],disc:'#171717',sleeve:'#f1f2f4',label:'#f1f2f4',note:'Welcome to The Vinyl Room.',visibility:'public',welcome:true};
 if(!records.some(r=>r.id===welcome.id))records.unshift(welcome);
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(records))}catch(e){alert('Browser storage is full. Delete an old record to keep new ones.')}}
-function showView(name){const target=document.getElementById(name);if(!target||!target.classList.contains('view'))return;$$('.view').forEach(v=>v.classList.toggle('active',v===target));$$('.nav').forEach(b=>b.classList.toggle('active',b.dataset.view===name));if(name==='studio')startStudio();if(name==='library')renderLibrary();if(name==='listening')renderListening();if(name==='home')$('#ready').classList.remove('active')}
+function showView(name){if(name==='listening'){const selected=records[current]?.id||'';location.href='/kvinyl/listeningroom/'+(selected?'?record='+encodeURIComponent(selected):'');return}const target=document.getElementById(name);if(!target||!target.classList.contains('view'))return;$$('.view').forEach(v=>v.classList.toggle('active',v===target));$$('.nav').forEach(b=>b.classList.toggle('active',b.dataset.view===name));if(name==='studio')startStudio();if(name==='library')renderLibrary();if(name==='listening')renderListening();if(name==='home')$('#ready').classList.remove('active')}
 document.addEventListener('click',e=>{const control=e.target.closest('[data-view],[data-go]');if(!control)return;const name=control.dataset.view||control.dataset.go;if(name){e.preventDefault();showView(name)}});
 const palette=['#171717','#292929','#f4f4f2','#7b3038','#a33d35','#526e5a','#244d42','#344d70','#243c64','#a7a9ac','#a7a9ac','#a7a9ac','#f1f2f4','#6e597c','#c9a9b5','#a7a9ac','#8c8a83','#a7a9ac'];
 let draft={name:'',artist:'',tracks:[],disc:'#171717',sleeve:'#f1f2f4',label:'#f1f2f4',cover:'',labelImage:'',note:'',visibility:'private'};
