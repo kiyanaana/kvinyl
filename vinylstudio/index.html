@@ -765,7 +765,8 @@ async function searchSongs(){
  const own=document.createElement('button');own.className='secondary';own.textContent='add “'+raw+'” manually';own.onclick=()=>{draft.tracks.push({trackId:'own'+Date.now(),title:raw,artist:''});renderSelected();own.textContent='added ✓';own.disabled=true};$('#songResults').append(own);
 }
 $('#searchSongs').onclick=searchSongs;
-$('#songSearch').addEventListener('input',()=>{searchSequence++;searchResults=[];$('#songResults').replaceChildren();updateProviderLinks($('#songSearch').value);$('#searchHint').textContent='press enter or search to check apple music + deezer.'});
+let songSearchTimer;
+$('#songSearch').addEventListener('input',()=>{clearTimeout(songSearchTimer);searchSequence++;searchResults=[];$('#songResults').replaceChildren();const query=$('#songSearch').value.trim();updateProviderLinks(query);if(query.length<2){$('#searchHint').textContent='type to search apple music + deezer.';return}$('#searchHint').textContent='searching soon…';songSearchTimer=setTimeout(()=>{if($('#songSearch').value.trim()===query)searchSongs()},700)});
 $('#songSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchSongs()}});
 $('#makeVinyl').type='button';
 $('#makeVinyl').onclick=()=>{
