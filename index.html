@@ -388,6 +388,26 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#a
 /* keep interface copy lowercase without changing input, icon, or component behaviour */
 #app, #app *{text-transform:lowercase !important}
 #app .sleeve-art span,#app .controltitle,#app .processline,#app .cover .covertext{text-transform:lowercase}
+
+/* creation alignment and manufacturing sequence visibility */
+#designStep .visual{width:min(68vh,620px);height:min(68vh,620px);aspect-ratio:1;justify-self:center;position:relative;overflow:visible}
+#designStep .visual .vinyl{width:62%;position:absolute;left:50%;right:auto;top:50%;transform:translate(-50%,-50%) rotateX(5deg);z-index:2}
+#designStep .visual .sleeve-art{width:58%;height:58%;left:2%;top:21%;z-index:1}
+.factory-scene{width:min(72vw,760px);height:clamp(270px,48vh,480px);margin-inline:auto}
+.process-visual{width:100%;height:100%;min-height:0}
+.pv-stage{width:100%;height:100%;overflow:visible}
+.process-material{display:block!important}
+.process-material span,.process-material i,.process-material b{opacity:0;display:block}
+.process[data-stage="1"] .process-material span,.process[data-stage="2"] .process-material span,.process[data-stage="3"] .process-material span,.process[data-stage="4"] .process-material span,.process[data-stage="5"] .process-material span,.process[data-stage="6"] .process-material span{opacity:1}
+.process[data-stage="2"] .process-material b,.process[data-stage="3"] .process-material b{opacity:1}
+.process[data-stage="6"] .process-material i{opacity:1}
+@media(max-width:760px){
+ #designStep .visual{width:min(78vw,380px);height:min(42vh,380px)}
+ #designStep .visual .vinyl{width:62%;left:50%;top:50%}
+ #designStep .visual .sleeve-art{width:58%;height:58%;left:2%;top:21%}
+ .factory-scene{width:min(90vw,560px);height:clamp(230px,38vh,360px)}
+}
+
 </style></head>
 <body class="menu-closed"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" title="Open menu">☰</button><div id="app">
 <aside class="sidebar" id="sidebar">
