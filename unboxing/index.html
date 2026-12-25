@@ -103,17 +103,17 @@ button:hover,.listen:hover{transform:translateY(-2px);background:#333}
  const listen=()=>{location.href='../listeningroom/?record='+encodeURIComponent(id)+'&autoplay=1'};
  $('listenButton').addEventListener('click',listen);
  let startX=0,startY=0,offset=0,dragging=false,done=false;
- const maxPull=()=>Math.min(460,scene.clientWidth*.9);
- const setOffset=(x,y=0)=>{offset=Math.max(0,Math.min(maxPull(),x));const lift=Math.max(-5,Math.min(5,y*.035));const tilt=Math.max(-1,Math.min(2,offset/220));sleeve.style.transform='perspective(1400px) translate3d(calc(-50% + '+offset+'px),calc(-50% + '+lift+'px),0) rotateZ('+tilt+'deg) rotateY('+Math.min(5,offset/125)+'deg)';bar.style.width=(offset/maxPull()*100)+'%';sleeve.setAttribute('aria-valuenow',String(Math.round(offset/maxPull()*100)))};
+ const maxPull=()=>Math.max(260,Math.min(520,scene.clientWidth*.78));
+ const setOffset=(x,y=0)=>{offset=Math.max(0,Math.min(maxPull(),x));const lift=Math.max(-7,Math.min(7,y*.045));const tilt=Math.max(-1.5,Math.min(3,offset/180));sleeve.style.transform='perspective(1600px) translate3d(calc(-50% + '+offset+'px),calc(-50% + '+lift+'px),0) rotateZ('+tilt+'deg) rotateY('+Math.min(9,offset/70)+'deg)';bar.style.width=(offset/maxPull()*100)+'%';sleeve.setAttribute('aria-valuenow',String(Math.round(offset/maxPull()*100)))};
  const finish=()=>{
-  if(done)return;done=true;sleeve.style.transition='transform .82s cubic-bezier(.22,.61,.36,1),opacity .3s ease .52s';sleeve.style.transform='perspective(1400px) translate3d(calc(-50% + '+(scene.clientWidth*.9+355)+'px),calc(-50% - 5px),0) rotateZ(3deg) rotateY(6deg)';sleeve.style.opacity='0';sleeve.style.pointerEvents='none';$('disc').style.filter='drop-shadow(0 28px 30px #0002)';hint.textContent='';$('progress').style.opacity='0';
+  if(done)return;done=true;sleeve.style.transition='transform .68s cubic-bezier(.18,.72,.24,1),opacity .22s ease .5s';sleeve.style.transform='perspective(1600px) translate3d(calc(-50% + '+(offset+scene.clientWidth*.72+180)+'px),calc(-50% - 10px),0) rotateZ(7deg) rotateY(13deg)';sleeve.style.opacity='0';sleeve.style.pointerEvents='none';$('disc').style.filter='drop-shadow(0 28px 30px #0002)';hint.textContent='';$('progress').style.opacity='0';
   setTimeout(()=>{sleeve.hidden=true;sleeve.style.display='none';noteStage.classList.add('visible');$('heading').textContent='the sleeve is off. the record is yours.';$('subtitle').textContent='would you like to listen to it?';hint.textContent='';},820);
  };
  sleeve.addEventListener('pointerdown',e=>{if(done)return;e.preventDefault();dragging=true;startX=e.clientX-offset;startY=e.clientY;sleeve.setPointerCapture(e.pointerId);sleeve.style.transition='none';sleeve.style.cursor='grabbing'});
  sleeve.addEventListener('pointermove',e=>{if(!dragging||done)return;const dx=e.clientX-startX,dy=e.clientY-startY;setOffset(dx,dy);if(offset>maxPull()*.08)hint.innerHTML='<strong>keep sliding…</strong> the paper is coming away';});
- const release=()=>{if(!dragging||done)return;dragging=false;sleeve.style.cursor='grab';if(offset>maxPull()*.32)finish();else{offset=0;sleeve.style.transition='transform .68s cubic-bezier(.22,.61,.36,1)';sleeve.style.transform='perspective(1400px) translate3d(-50%,-50%,0) rotateZ(0deg) rotateY(0deg)';bar.style.width='0%';sleeve.setAttribute('aria-valuenow','0');hint.textContent='keep sliding the paper sleeve away to reveal the record'}};
+ const release=()=>{if(!dragging||done)return;dragging=false;sleeve.style.cursor='grab';if(offset>maxPull()*.72)finish();else{offset=0;sleeve.style.transition='transform .68s cubic-bezier(.22,.61,.36,1)';sleeve.style.transform='perspective(1400px) translate3d(-50%,-50%,0) rotateZ(0deg) rotateY(0deg)';bar.style.width='0%';sleeve.setAttribute('aria-valuenow','0');hint.textContent='keep sliding the paper sleeve away to reveal the record'}};
  sleeve.addEventListener('pointerup',release);sleeve.addEventListener('pointercancel',release);
- sleeve.addEventListener('keydown',e=>{if(done)return;if(e.key==='ArrowRight'){e.preventDefault();setOffset(offset+maxPull()*.22);if(offset>maxPull()*.48)finish()}if(e.key==='Enter'||e.key===' '){e.preventDefault();finish()}});
+ sleeve.addEventListener('keydown',e=>{if(done)return;if(e.key==='ArrowRight'){e.preventDefault();setOffset(offset+maxPull()*.22);if(offset>maxPull()*.72)finish()}if(e.key==='Enter'||e.key===' '){e.preventDefault();finish()}});
  setTimeout(()=>{$('intro').classList.add('gone');scene.classList.add('ready')},1600);
 })();
 </script>
