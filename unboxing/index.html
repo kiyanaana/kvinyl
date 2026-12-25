@@ -36,11 +36,8 @@ h1{font-size:clamp(25px,5vw,36px);font-weight:500;letter-spacing:-.055em;margin:
 .note-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:transparent;opacity:0;visibility:hidden;transform:translateY(12px) scale(.985);transition:opacity .65s cubic-bezier(.22,.61,.36,1),transform .75s cubic-bezier(.22,.61,.36,1),visibility .65s;padding:12px;z-index:6;pointer-events:none}
 .note-stage.visible{opacity:1;visibility:visible;transform:translateY(0) scale(1);pointer-events:auto}
 .gift-reveal{position:relative;width:min(82vw,430px);height:min(76vw,350px);max-height:350px;display:block;margin:0 auto}
-.gift-disc{position:absolute;left:34%;top:50%;width:min(76%,300px);aspect-ratio:1;border-radius:50%;transform:translateY(-50%);background:repeating-radial-gradient(circle,#111 0 1px,#292929 1.5px 2px,#111 2.5px 3.5px);box-shadow:0 20px 34px #0004;z-index:1}
-.gift-disc:before{content:"";position:absolute;inset:8%;border:1px solid #ffffff20;border-radius:50%}
-.gift-disc:after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--label,#eee) var(--label-image,none) center/cover no-repeat;border:5px solid #202020;box-shadow:0 0 0 1px #ffffff50}
-.gift-cover{position:absolute;left:5%;top:50%;height:min(76%,300px);aspect-ratio:1;transform:translateY(-50%);background-color:var(--sleeve,#f1f2f4);background-size:cover;background-position:center;background-repeat:no-repeat;box-shadow:0 16px 30px #0003,0 2px 5px #0002;z-index:2;border:1px solid #00000018}
-.gift-note{position:absolute;left:9%;top:18%;width:82%;height:64%;z-index:3;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;color:#fff;mix-blend-mode:difference;font-family:"Bradley Hand","Segoe Print","Snell Roundhand",cursive;font-size:clamp(13px,2vw,20px);line-height:1.35;transform:rotate(-5deg);pointer-events:none;padding:8px}
+.gift-cover{position:absolute;left:50%;top:50%;height:min(76%,300px);aspect-ratio:1;transform:translate(-50%,-50%);background-color:var(--sleeve,#f1f2f4);background-size:cover;background-position:center;background-repeat:no-repeat;box-shadow:0 16px 30px #0003,0 2px 5px #0002;z-index:2;border:1px solid #00000018}
+ .gift-note{position:absolute;left:3%;top:8%;width:48%;height:65%;z-index:3;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;color:#28231f;font-family:"Bradley Hand","Segoe Print","Snell Roundhand",cursive;font-size:clamp(12px,1.15vw,19px);line-height:1.35;transform:rotate(-5deg);text-shadow:0 1px 0 #ffffff66;pointer-events:none}
 .note-stage button{z-index:4}
 @media(max-width:520px){.gift-reveal{width:min(88vw,390px);height:min(78vw,320px)}.gift-note{font-size:clamp(12px,3vw,16px)}}
 button,.listen{font:inherit;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:14px 25px;font-size:12px;font-weight:500;letter-spacing:.01em;border-radius:8px;cursor:pointer;transition:transform .2s,background .2s,border-radius .2s}
@@ -61,9 +58,7 @@ button:hover,.listen:hover{transform:translateY(-2px);background:#333}
 <div class="sleeve" id="sleeve" aria-label="swipe or drag the paper sleeve away to reveal the vinyl" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
 <div class="note-stage" id="noteStage">
 <div class="gift-reveal">
-<div class="gift-disc" id="giftDisc"></div>
-<div class="gift-cover" id="giftCover"></div>
-<div class="gift-note" id="noteText"></div>
+<div class="gift-cover" id="giftCover"><div class="gift-note" id="noteText"></div></div>
 </div>
 <button id="listenButton">listen to it</button>
 </div>
@@ -99,7 +94,7 @@ button:hover,.listen:hover{transform:translateY(-2px);background:#333}
  $('status').textContent=saved?(existing>=0?'this record is in your library':'added to your library'):'your browser could not save this record, but you can still open it';
  const hasNote=String(record.note||'').trim().length>0;
  $('noteText').textContent=record.note||'';if(!hasNote)$('noteText').hidden=true;
- const giftCover=$('giftCover');giftCover.style.backgroundColor=sleeveColour;giftCover.style.backgroundImage=record.cover?'url("'+String(record.cover).replace(/"/g,'')+'")':'none';const giftDisc=$('giftDisc');giftDisc.style.setProperty('--label',record.label||'#eee');giftDisc.style.setProperty('--label-image',record.labelImage||record.cover?'url("'+String(record.labelImage||record.cover).replace(/"/g,'')+'")':'none');giftDisc.style.backgroundColor=record.disc||'#171717';
+ const giftCover=$('giftCover');giftCover.style.backgroundColor=sleeveColour;giftCover.style.backgroundImage=record.cover?'url("'+String(record.cover).replace(/"/g,'')+'")':'none';
  const listen=()=>{location.href='../listeningroom/?record='+encodeURIComponent(id)+'&autoplay=1'};
  $('listenButton').addEventListener('click',listen);
  let startX=0,startY=0,offset=0,dragging=false,done=false;
