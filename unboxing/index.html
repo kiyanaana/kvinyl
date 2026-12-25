@@ -30,9 +30,9 @@ button{font:inherit}
 .jacket:active{cursor:grabbing}
 .jacket.is-hidden{display:none}
 .scene.is-entered .record{animation:record-enter .85s var(--ease) both}
-.scene.is-entered .jacket{animation:jacket-enter .9s var(--ease) both}
+.scene.is-entered .jacket{animation:jacket-enter .9s var(--ease) both;}
 @keyframes record-enter{from{opacity:.55;transform:translate(-50%,-47%) scale(.97)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-@keyframes jacket-enter{from{opacity:0;transform:translate3d(-50%,-46%,0) scale(.975)}to{opacity:1;transform:translate3d(-50%,-50%,0) scale(1)}}
+@keyframes jacket-enter{from{opacity:0}to{opacity:1}}
 .hint{min-height:20px;margin:5px 0 0;color:#777;font-size:12px;line-height:1.5}
 .progress{width:min(220px,55vw);height:2px;margin:12px auto 0;background:#e4e4e4;overflow:hidden;opacity:1;transition:opacity .35s ease}
 .progress span{display:block;width:0;height:100%;background:#252525;transition:width .12s linear}
