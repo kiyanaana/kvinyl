@@ -14,6 +14,11 @@
 @media(max-height:650px) and (min-width:761px){.studio{padding-top:12px;padding-bottom:12px;gap:8px}.visual{height:70vh}.controls{gap:10px}.fieldarea{height:52px}.library{padding-top:20px;gap:12px}.shelf{height:90px}}
 
 
+/* center the studio progress indicator on the viewport, independent of header actions */
+#studio .studiohead{position:relative}
+#studio .studiohead .steps{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2}
+/* keep the menu control interactive above the studio interface */
+.menu-toggle{pointer-events:auto;touch-action:manipulation}
 /* THE VINYL ROOM — contemporary Apple-inspired interface */
 :root{color-scheme:light;--ink:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--paper:#fff;--soft:#f5f5f7;--blue:#0071e3}
 *{box-sizing:border-box}
@@ -613,7 +618,7 @@ body:has(#studio.active) .menu-toggle{display:flex!important;visibility:visible!
 
 .provider-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.provider-links a{display:inline-flex;align-items:center;border:1px solid #e5e5e5;border-radius:2px;padding:7px 9px;color:#555;text-decoration:none;font-size:10px;transition:background .15s,border-color .15s}.provider-links a:hover{background:#f5f5f5;border-color:#bbb}
 </style></head>
-<body class="menu-closed"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" title="Open menu">☰</button><div id="app">
+<body class="menu-closed"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" title="Open menu">☰</button><div id="app">
 <aside class="sidebar" id="sidebar">
 <button class="nav active" data-view="home" data-icon="home">Home</button>
 <button class="nav" data-view="studio" data-icon="studio">vinyl studio</button>
