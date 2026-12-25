@@ -427,6 +427,20 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#a
 #designStep .visual .sleeve-art{z-index:1}
 #designStep .visual #designDisc{z-index:2}
 
+
+/* match the creation-stage record grooves to the listening-room platter */
+#musicStep .vinyl,#designStep .vinyl{
+ background-color:var(--disc-color,#111)!important;
+ background-image:
+  repeating-radial-gradient(circle at 50% 50%,#ffffff12 0 1px,#0000 2px 4px),
+  radial-gradient(circle at 50% 50%,#0000 0 32%,#ffffff20 32.2% 32.5%,#0000 32.8% 100%),
+  radial-gradient(circle at 35% 28%,#4442,#0000 58%)!important;
+}
+#musicStep .vinyl:before,#designStep .vinyl:before{
+ background-color:var(--label,#e6e0d3)!important;
+ background-image:var(--cover,none)!important;
+}
+
 </style></head>
 <body class="menu-closed"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" title="Open menu">☰</button><div id="app">
 <aside class="sidebar" id="sidebar">
