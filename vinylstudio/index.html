@@ -605,6 +605,7 @@ button.primary,button.secondary,.smallbtn,.upload,.visibility button{border-radi
  #studio .controls{gap:12px}
 }
 
+.provider-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.provider-links a{display:inline-flex;align-items:center;border:1px solid #e5e5e5;border-radius:2px;padding:7px 9px;color:#555;text-decoration:none;font-size:10px;transition:background .15s,border-color .15s}.provider-links a:hover{background:#f5f5f5;border-color:#bbb}
 </style></head>
 <body class="menu-closed"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" title="Open menu">☰</button><div id="app">
 <aside class="sidebar" id="sidebar">
@@ -621,7 +622,7 @@ button.primary,button.secondary,.smallbtn,.upload,.visibility button{border-radi
 <div class="studioarea" id="musicStep">
 <div class="visual"><div class="vinyl" id="studioDisc"></div></div>
 <div class="controls">
-<div class="controlgroup"><span class="controltitle">01 / Find your music</span><div class="row"><input class="field" id="songSearch" placeholder="Search songs, artists or albums"><button class="smallbtn" id="searchSongs">Search</button></div><div class="searchhint" id="searchHint">Search the music catalogue and add the songs you love.</div><div class="results" id="songResults"></div></div>
+<div class="controlgroup"><span class="controltitle">01 / Find your music</span><div class="row"><input class="field" id="songSearch" placeholder="Search songs, artists or albums"><button class="smallbtn" id="searchSongs">Search</button></div><div class="provider-links" id="providerLinks" aria-label="search music services"><a data-provider="spotify" target="_blank" rel="noopener">spotify ↗</a><a data-provider="apple" target="_blank" rel="noopener">apple music ↗</a><a data-provider="deezer" target="_blank" rel="noopener">deezer ↗</a><a data-provider="soundcloud" target="_blank" rel="noopener">soundcloud ↗</a></div><div class="searchhint" id="searchHint">search the music catalogue or choose a music service above.</div><div class="results" id="songResults"></div></div>
 <div class="controlgroup"><span class="controltitle">Your record · drag to arrange</span><div class="selectedtracks" id="selectedTracks"><div class="emptytracks">Your selected songs will appear here.</div></div></div>
 <div class="controlgroup"><span class="controltitle">Or use a playlist link</span><div class="row"><input class="field" id="musicLink" placeholder="Paste an Apple Music or Spotify link"><button class="smallbtn" id="linkPreview">↗</button></div><div class="searchhint">Open your playlist or search for its songs above to add them.</div></div>
 <div class="controlgroup"><label class="upload">＋ Add audio files<input id="audioFiles" type="file" accept="audio/*" multiple></label></div>
@@ -698,7 +699,7 @@ $('#studioPrev').onclick=()=>{$('#musicStep').style.display='grid';$('#designSte
 function imageInput(id,cb){$(id).onchange=e=>{let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>shrink(reader.result,600).then(cb);reader.readAsDataURL(file)}}
 imageInput('#coverFile',url=>{draft.cover=url;$('#sleevePreview').style.backgroundImage='url('+url+')';if(!draft.labelImage){draft.labelImage=url;paintDisc($('#designDisc'),draft.disc,draft.label,url)}});
 imageInput('#labelFile',url=>{draft.labelImage=url;paintDisc($('#designDisc'),draft.disc,draft.label,url)});
-$('#linkPreview').onclick=()=>{let u=$('#musicLink').value.trim();if(!u)return;window.open(u,'_blank','noopener')};
+$('#linkPreview').onclick=()=>{let u=$('#musicLink').value.trim();if(!u)return;try{const parsed=new URL(u);if(!['spotify.com','www.spotify.com','music.apple.com','www.deezer.com','deezer.com','soundcloud.com','www.soundcloud.com'].some(host=>parsed.hostname===host||parsed.hostname.endsWith('.'+host)))throw new Error('unsupported');window.open(parsed.href,'_blank','noopener')}catch(e){$('#searchHint').textContent='paste a valid spotify, apple music, deezer or soundcloud link.'}};
 $('#noteToggle').onclick=()=>{$('#note').style.display='block';$('#noteToggle').style.display='none';$('#note').focus()};
 // Live handwritten dedication on the physical sleeve.
 function renderHandwrittenNote(){
@@ -717,24 +718,31 @@ let searchTimer=null,searchController=null,searchSequence=0,lastQuery='';
 function jsonp(url){return new Promise(res=>{const n='cb'+Math.random().toString(36).slice(2),t=document.createElement('script');const done=d=>{clearTimeout(k);t.remove();window[n]=()=>{};res(d)};const k=setTimeout(()=>done(null),8000);window[n]=done;t.onerror=()=>done(null);t.src=url+'&callback='+n;document.head.append(t)})}
 const itunes=(q,c)=>jsonp('https://itunes.apple.com/search?media=music&entity=song&limit=100&country='+c+'&term='+encodeURIComponent(q)).then(d=>(d&&d.results)||[]);
 const deezer=q=>jsonp('https://api.deezer.com/search?output=jsonp&limit=60&q='+encodeURIComponent(q)).then(d=>((d&&d.data)||[]).map(x=>({trackId:'dz'+x.id,trackName:x.title,artistName:x.artist.name,collectionName:x.album.title,artworkUrl100:x.album.cover_big,previewUrl:x.preview})));
+function updateProviderLinks(query){
+ const q=encodeURIComponent(query.trim());
+ const urls={spotify:'https://open.spotify.com/search/'+q,apple:'https://music.apple.com/search?term='+q,deezer:'https://www.deezer.com/search/'+q,soundcloud:'https://soundcloud.com/search?q='+q};
+ Object.entries(urls).forEach(([key,url])=>{const link=$('#providerLinks [data-provider="'+key+'"]');if(link)link.href=url});
+}
 async function searchSongs(){
  const raw=$('#songSearch').value.trim();if(raw.length<2)return;
- const seq=++searchSequence;$('#searchHint').textContent='Searching Apple Music and Deezer…';
+ const seq=++searchSequence;updateProviderLinks(raw);
+ $('#searchHint').textContent='searching apple music and deezer…';
+ $('#songResults').replaceChildren();
  const parts=raw.split(/\\s+[-–—]\\s+/),plain=parts.join(' ');
  const norm=x=>String(x||'').toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'');
- const words=norm(plain).split(/\\s+/),seen=new Set(),all=[];
- const score=x=>{const t=norm(x.trackName),a=norm(x.artistName),h=t+' '+a+' '+norm(x.collectionName);return words.filter(w=>h.includes(w)).length*4+parts.filter(p=>t===norm(p)).length*6+parts.filter(p=>a===norm(p)).length*6};
- const merge=items=>{if(seq!==searchSequence)return;for(const x of items||[]){const k=norm(x.trackName+'|'+x.artistName);if(!seen.has(k)&&score(x)){seen.add(k);all.push(x)}}all.sort((a,b)=>score(b)-score(a));searchResults=all.slice(0,60);renderSearchResults();$('#searchHint').textContent=searchResults.length?searchResults.length+' results · Apple Music + Deezer':'Searching catalogue…'};
+ const words=norm(plain).split(/\\s+/).filter(Boolean),seen=new Set(),all=[];
+ const score=x=>{const t=norm(x.trackName),a=norm(x.artistName),h=t+' '+a+' '+norm(x.collectionName);return words.reduce((n,w)=>n+(h.includes(w)?1:0),0)};
+ const merge=items=>{if(seq!==searchSequence)return;for(const x of items||[]){const k=norm(x.trackName+'|'+x.artistName);if(!seen.has(k)&&score(x)>0){seen.add(k);all.push(x)}}all.sort((a,b)=>score(b)-score(a));searchResults=all.slice(0,60);renderSearchResults();if(searchResults.length)$('#searchHint').textContent=searchResults.length+' results · apple music + deezer'};
  const jobs=[itunes(plain,'gb'),itunes(plain,'us'),deezer(plain)];
- if(parts.length===2)jobs.push(deezer('artist:"'+parts[1]+'" track:"'+parts[0]+'"'),deezer('artist:"'+parts[0]+'" track:"'+parts[1]+'"'));
  await Promise.all(jobs.map(p=>p.then(merge).catch(()=>{})));
  if(seq!==searchSequence)return;
- $('#searchHint').textContent=searchResults.length?searchResults.length+' results · Apple Music + Deezer':'No match found.';
- const own=document.createElement('button');own.className='secondary';own.textContent='Add “'+raw+'” myself';own.onclick=()=>{draft.tracks.push({trackId:'own'+Date.now(),title:parts[0],artist:parts[1]||''});renderSelected();own.textContent='Added ✓';own.disabled=true};$('#songResults').append(own)
+ if(searchResults.length){$('#searchHint').textContent=searchResults.length+' results · apple music + deezer'}
+ else{$('#searchHint').textContent='no catalogue matches found. try the same search directly on a music service below.'}
+ const own=document.createElement('button');own.className='secondary';own.textContent='add “'+raw+'” manually';own.onclick=()=>{draft.tracks.push({trackId:'own'+Date.now(),title:raw,artist:''});renderSelected();own.textContent='added ✓';own.disabled=true};$('#songResults').append(own);
 }
 function scheduleSearch(){clearTimeout(searchTimer);const q=$('#songSearch').value.trim();if(q.length<2){if(searchController)searchController.abort();searchResults=[];renderSearchResults();$('#searchHint').textContent='Type at least two characters to search.';return}searchTimer=setTimeout(searchSongs,220)}
 $('#searchSongs').onclick=()=>{clearTimeout(searchTimer);searchSongs()};
-$('#songSearch').addEventListener('input',scheduleSearch);
+$('#songSearch').addEventListener('input',()=>{updateProviderLinks($('#songSearch').value);scheduleSearch()});
 $('#songSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(searchTimer);searchSongs()}});
 $('#makeVinyl').type='button';
 $('#makeVinyl').onclick=()=>{
