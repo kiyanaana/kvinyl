@@ -385,8 +385,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#a
  .factory-scene:after{width:min(18%,68px)}
 }
 
-/* keep all visible interface text lowercase, including elements with their own text styles */
-#app, #app *{text-transform:lowercase}
+/* keep interface copy lowercase without changing input, icon, or component behaviour */
+#app{text-transform:lowercase}
+#app .sleeve-art span,#app .controltitle,#app .processline,#app .cover .covertext{text-transform:lowercase}
 </style></head>
 <body class="menu-closed"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" title="Open menu">☰</button><div id="app">
 <aside class="sidebar" id="sidebar">
