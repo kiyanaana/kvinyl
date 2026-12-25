@@ -508,6 +508,29 @@ body,button,input,textarea,select{font-family:-apple-system,BlinkMacSystemFont,"
 }
 .deck .platter:before{background:var(--c,#f1f2f4)!important}
 
+
+/* vintage pressed-vinyl surface: irregular microgrooves, wear and light-catching scuffs */
+.vinyl,.readyvinyl,.deck .platter{
+ background-color:var(--disc-color,var(--d,#171717))!important;
+ background-image:
+  radial-gradient(ellipse at 31% 24%,#ffffff20 0,transparent 27%),
+  radial-gradient(ellipse at 72% 78%,#0009 0,transparent 38%),
+  repeating-radial-gradient(circle at 49.7% 50.3%,color-mix(in srgb,var(--disc-color,var(--d,#171717)),white 19%) 0 .65px,color-mix(in srgb,var(--disc-color,var(--d,#171717)),black 28%) 1.1px 1.8px,transparent 2.2px 3.15px),
+  radial-gradient(circle at 50% 50%,transparent 0 31.4%,#050505 31.7% 32.3%,#ffffff30 32.5% 32.8%,transparent 33.1% 100%),
+  radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--disc-color,var(--d,#171717)),white 24%),var(--disc-color,var(--d,#171717)) 56%,#050505 100%)!important;
+}
+.vinyl:after,.readyvinyl:after,.deck .platter:after{
+ content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+ background:
+  repeating-conic-gradient(from 13deg at 50% 50%,transparent 0deg 11.8deg,#ffffff0c 11.9deg 12deg,transparent 12.1deg 27deg),
+  radial-gradient(ellipse at 27% 18%,#ffffff20,transparent 36%),
+  radial-gradient(ellipse at 78% 84%,#0005,transparent 42%),
+  url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+ opacity:.72;mix-blend-mode:screen;
+}
+.deck .platter{overflow:hidden}
+.deck .platter:before{z-index:3}
+
 </style></head>
 <body class="menu-closed"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" title="Open menu">☰</button><div id="app">
 <aside class="sidebar" id="sidebar">
@@ -578,7 +601,8 @@ const palette=['#171717','#292929','#f4f4f2','#7b3038','#a33d35','#526e5a','#244
 let draft={name:'',artist:'',tracks:[],disc:'#171717',sleeve:'#f1f2f4',label:'#f1f2f4',cover:'',labelImage:'',note:'',visibility:'private'};
 function swatches(target,selected,fn){
  const host=$(target);if(!host)return;host.replaceChildren();
- palette.forEach((color,index)=>{
+ const colors=target==='#discColors'?['#171717','#292929','#4a171f','#762b3b','#a33d35','#244d42','#39705c','#173b38','#243c64','#315d91','#5b477d','#6e597c','#777b82','#a7a9ac','#e4e6e9']:palette;
+ colors.forEach((color,index)=>{
   const button=document.createElement('button');button.type='button';button.className='swatch'+(color.toLowerCase()===String(selected).toLowerCase()?' active':'');
   button.style.setProperty('--swatch-color',color);button.style.backgroundColor=color;
   button.setAttribute('aria-label','Select '+(target==='#discColors'?'disc':'sleeve')+' colour '+color);
