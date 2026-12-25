@@ -432,6 +432,55 @@ body{color:#1d1d1f;background:#fff}
  .studioarea .controls{width:100%;overflow:visible}
  .process{overflow:auto}
 }
+
+/* Consistent 2020s Apple visual language */
+:root{--ink:#1d1d1f;--muted:#86868b;--line:#e8e8ed;--soft:#f5f5f7;--accent:#0071e3}
+html,body,#app,.main,.view,.studio,.library,.listening{background:#fff!important}
+body,button,input,textarea,select{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Helvetica,Arial,sans-serif!important}
+.sidebar{background:#fbfbfd!important;border-right:1px solid #e8e8ed!important;box-shadow:none!important}
+.nav,.nav.active,.nav:hover{border:0!important;border-radius:10px!important;box-shadow:none!important;text-shadow:none!important;background:transparent!important;color:#6e6e73!important}
+.nav.active{background:#eaf3ff!important;color:#0066cc!important}
+.studiohead,.viewhead{border:0!important}
+.field{border:1px solid #d2d2d7!important;border-radius:10px!important;background:#fff!important;box-shadow:none!important;padding:12px 14px!important}
+.field:focus{border-color:#0071e3!important;box-shadow:0 0 0 4px #0071e31a!important}
+.primary,.smallbtn{background:#0071e3!important;border:1px solid #0071e3!important;border-radius:999px!important;color:white!important;text-shadow:none!important;box-shadow:none!important;padding:11px 18px!important}
+.primary:hover,.smallbtn:hover{background:#0077ed!important}
+.secondary{background:#f5f5f7!important;border:1px solid #e5e5ea!important;border-radius:999px!important;color:#1d1d1f!important;box-shadow:none!important}
+.swatches{display:grid!important;grid-template-columns:repeat(9,30px);gap:13px!important;max-width:380px;padding:5px 4px 8px}
+.swatch{width:30px!important;height:30px!important;border:1px solid #0002!important;box-shadow:inset 0 1px 2px #fff8,0 1px 2px #0001!important;cursor:pointer;position:relative}
+.swatch.active{outline:2px solid #0071e3!important;outline-offset:3px}
+.swatch:hover:after{content:attr(aria-label);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:#1d1d1f;color:#fff;padding:4px 7px;border-radius:5px;font-size:10px;white-space:nowrap;z-index:10}
+#designStep .controls{gap:17px}
+#designStep .controlgroup{gap:11px}
+#designStep .controltitle{font-size:11px;color:#6e6e73;letter-spacing:.04em;text-transform:none;font-weight:600}
+#sleevePreview{border-radius:2px;box-shadow:0 18px 38px #0002,0 3px 8px #0001}
+.handwritten-note{font-family:"Segoe Print","Bradley Hand","Snell Roundhand",cursive!important;font-size:clamp(13px,1.3vw,20px)!important;font-weight:500;line-height:1.45;letter-spacing:.01em;color:#292522!important;text-shadow:0 1px 0 #ffffff90!important;z-index:8!important}
+#sleevePreview .handwritten-note{left:8%;right:8%;top:12%;max-height:76%;padding:4px;transform:rotate(-6deg);display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+.note-toggle{color:#0071e3!important;padding:7px 0!important}
+.fieldarea{min-height:82px!important;border-radius:10px!important}
+.process{background:#fff!important;inset:0!important;gap:clamp(16px,3vh,28px)!important}
+.process-kicker{color:#86868b!important}
+.factory-scene{width:min(64vw,700px)!important;height:clamp(230px,44vh,450px)!important;background:linear-gradient(180deg,#fafafa,#f0f0f2)!important;border:1px solid #ececf0;border-radius:22px!important;box-shadow:inset 0 1px #fff,0 18px 50px #0000000a}
+.press-machine{border-radius:12px!important;background:linear-gradient(145deg,#f8f8f8,#c9c9cc 48%,#a7a7aa)!important;box-shadow:inset 0 2px 3px #fff,0 28px 50px #0002,0 5px 12px #0001!important}
+.press-plate{border-radius:6px!important}
+.process-copy{width:min(64vw,700px)!important}
+.processline{font-size:clamp(22px,2.4vw,30px)!important;font-weight:600!important;letter-spacing:-.04em!important;color:#1d1d1f!important}
+.process-detail{color:#6e6e73!important;font-size:13px!important}
+.process-copy .progress{background:#e5e5ea!important}
+.process-copy .progress i{background:#0071e3!important}
+.ready{background:#fff!important}
+.ready-sleeve{width:min(58vw,430px);height:min(34vh,270px);position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.ready-sleeve-art{position:absolute;width:55%;aspect-ratio:1;left:0;top:0;background-size:cover;background-position:center;box-shadow:0 14px 28px #0002;z-index:1}
+.readyvinyl{position:absolute;right:0;top:0;width:min(34vh,250px)!important;z-index:2}
+#finalNote{position:absolute;left:3%;top:8%;width:48%;height:65%;z-index:3;overflow:hidden;text-align:center;pointer-events:none}
+.ready h2{font-size:24px!important;font-weight:600!important;letter-spacing:-.04em}
+.readyactions{gap:10px!important}
+.readyactions button{min-height:42px}
+.share-fallback{width:min(420px,86vw);padding:11px 12px;border:1px solid #d2d2d7;border-radius:10px;margin-top:8px}
+.privacy-card{border:1px solid #e5e5ea!important;border-radius:22px!important;box-shadow:0 24px 80px #0002!important}
+.privacy-option{border-radius:10px!important}
+@media(min-width:761px){#app{min-height:0!important}.sidebar{width:210px!important;padding:30px 18px!important}.studio{padding:clamp(22px,3vh,38px) clamp(28px,4.5vw,76px) 24px!important}.studioarea{grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr)!important;gap:clamp(30px,5vw,76px)!important}.studioarea .visual{max-height:min(67vh,690px)!important}.studioarea .controls{max-height:min(70vh,740px)!important;overflow-y:auto!important;scrollbar-width:thin}}
+@media(max-width:760px){.swatches{grid-template-columns:repeat(6,30px)!important;justify-content:start}.ready-sleeve{width:86vw;height:30vh}.readyvinyl{width:min(29vh,210px)!important}.factory-scene{width:94vw!important}.process-copy{width:94vw!important}}
 </style></head>
 <body class="menu-closed"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" title="Open menu">☰</button><div id="app">
 <aside class="sidebar" id="sidebar"><div class="brand">THE VINYL ROOM</div>
@@ -512,15 +561,20 @@ function moveTrack(i,d){const j=i+d;if(j<0||j>=draft.tracks.length)return;[draft
 let searchTimer=null,searchController=null,searchSequence=0,lastQuery='';
 async function searchSongs(){
  const raw=$('#songSearch').value.trim();if(!raw){searchResults=[];renderSearchResults();$('#searchHint').textContent='Type a song, artist or album to search.';return}
- const seq=++searchSequence;if(searchController)searchController.abort();searchController=new AbortController();$('#searchHint').textContent='Searching Apple Music catalogue…';
- const terms=[raw,raw.replace(/\s[-–—]\s/g,' ').trim(),...raw.split(/\s[-–—]\s/).reverse().map(x=>x.trim())].filter((v,i,a)=>v&&a.indexOf(v)===i);
+ const seq=++searchSequence;if(searchController)searchController.abort();searchController=new AbortController();
+ $('#searchHint').textContent='Searching across music catalogues…';
+ const parts=raw.split(/\s[-–—]\s/).map(x=>x.trim()).filter(Boolean);
+ const queries=[raw,raw.replace(/\s[-–—]\s/g,' '),...parts,...parts.map(x=>x+' '+parts.filter(y=>y!==x).join(' '))];
+ const uniqueQueries=[...new Set(queries.map(x=>x.trim()).filter(Boolean))].slice(0,6);
+ const countries=['de','us','gb','ca','au'];
  try{
-  const responses=await Promise.all(terms.map(term=>fetch('https://itunes.apple.com/search?term='+encodeURIComponent(term)+'&entity=song&limit=50&country=de&media=music',{signal:searchController.signal}).then(r=>r.ok?r.json():{results:[]}).catch(()=>({results:[]}))));
-  if(seq!==searchSequence||raw!==$('#songSearch').value.trim())return;
-  const seen=new Set();searchResults=responses.flatMap(x=>x.results||[]).filter(song=>{if(seen.has(song.trackId))return false;seen.add(song.trackId);return true});
-  const bits=raw.toLowerCase().split(/\s[-–—]\s|\s+/).filter(Boolean);
-  searchResults.sort((a,b)=>{const score=s=>{const hay=(s.trackName+' '+s.artistName+' '+(s.collectionName||'')).toLowerCase();return bits.reduce((n,w)=>n+(hay.includes(w)?2:0),0)};return score(b)-score(a)});
-  renderSearchResults();$('#searchHint').textContent=searchResults.length?searchResults.length+' catalogue matches':'No matches in Apple Music. Try the title and artist separately.';
+  const jobs=[];for(const term of uniqueQueries)for(const country of countries)jobs.push(fetch('https://itunes.apple.com/search?term='+encodeURIComponent(term)+'&entity=song&limit=100&country='+country+'&media=music',{signal:searchController.signal}).then(r=>r.ok?r.json():{results:[]}).catch(()=>({results:[]})));
+  const responses=await Promise.all(jobs);if(seq!==searchSequence||raw!==$('#songSearch').value.trim())return;
+  const seen=new Set();searchResults=responses.flatMap(x=>x.results||[]).filter(song=>{if(!song.trackId||seen.has(song.trackId))return false;seen.add(song.trackId);return true});
+  const words=raw.toLowerCase().split(/\s[-–—]\s|\s+/).filter(Boolean);
+  const score=s=>{const title=(s.trackName||'').toLowerCase(),artist=(s.artistName||'').toLowerCase(),album=(s.collectionName||'').toLowerCase(),all=title+' '+artist+' '+album;let n=words.reduce((v,w)=>v+(all.includes(w)?3:0),0);if(parts.length===2){if(title.includes(parts[0].toLowerCase()))n+=8;if(artist.includes(parts[1].toLowerCase()))n+=10;if(title.includes(parts[1].toLowerCase()))n+=5;if(artist.includes(parts[0].toLowerCase()))n+=4}return n+(title===raw.toLowerCase()?8:0)};
+  searchResults.sort((x,y)=>score(y)-score(x));renderSearchResults();
+  $('#searchHint').textContent=searchResults.length?searchResults.length+' results · Apple Music / iTunes catalogue':'No catalogue match. Try the title and artist separately, or add it manually.';
  }catch(e){if(e.name!=='AbortError'&&seq===searchSequence)$('#searchHint').textContent='Music search is temporarily unavailable.'}
 }
 function scheduleSearch(){clearTimeout(searchTimer);const q=$('#songSearch').value.trim();if(q.length<2){if(searchController)searchController.abort();searchResults=[];renderSearchResults();$('#searchHint').textContent='Type at least two characters to search.';return}searchTimer=setTimeout(searchSongs,240)}
