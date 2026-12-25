@@ -531,6 +531,29 @@ body,button,input,textarea,select{font-family:-apple-system,BlinkMacSystemFont,"
 .deck .platter{overflow:hidden}
 .deck .platter:before{z-index:3}
 
+
+/* softer corners across the interface, while keeping records perfectly circular */
+button,.field,input,textarea,select,.songresult,.privacy-card,.edit-track,.shopitem,.cover,.spine,.ready-sleeve-art,.sleeve-art,.album-play,.trackpick,.share-fallback,.editpreview,.editfields,.listenlist{
+ border-radius:12px;
+}
+button.primary,button.secondary,.smallbtn,.upload,.visibility button{border-radius:12px}
+.cover,.sleeve-art,.ready-sleeve-art{overflow:hidden}
+.spine{border-radius:5px}
+.album-play,.playercontrols button,.swatch,.stepdot,.vinyl,.readyvinyl,.platter,.deck .platter:before{border-radius:50%}
+.readyvinyl:after{
+ background-color:var(--final-label,#f1f2f4)!important;
+ background-image:var(--final-cover,none)!important;
+ background-size:cover!important;
+ background-position:center!important;
+ clip-path:circle(50% at 50% 50%);
+}
+.deck .platter:before{
+ background-color:var(--c,#f1f2f4)!important;
+ background-image:var(--l,none)!important;
+ background-size:cover!important;
+ background-position:center!important;
+ clip-path:circle(50% at 50% 50%);
+}
 </style></head>
 <body class="menu-closed"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" title="Open menu">☰</button><div id="app">
 <aside class="sidebar" id="sidebar">
@@ -667,6 +690,7 @@ $('#makeVinyl').onclick=()=>{
  records.unshift({...draft,tracks:draft.tracks.map(t=>typeof t==='string'?{title:t,artist:''}:t)});current=0;persist();
  $('#finalVinyl').style.setProperty('--disc-color',draft.disc);
  $('#finalVinyl').style.setProperty('--final-label',draft.label);
+ $('#finalVinyl').style.setProperty('--final-cover',draft.cover?'url('+draft.cover+')':'none');
  $('#readySleeveArt').style.backgroundColor=draft.sleeve||'#fff';
  $('#readySleeveArt').style.setProperty('--sleeve-color',draft.sleeve||'#fff');
  $('#readySleeveArt').style.backgroundImage=draft.cover?'url('+draft.cover+')':'none';
@@ -706,7 +730,7 @@ $('#deleteRecord').onclick=()=>{if(!editing||editing.welcome)return;records=reco
 $('#editCover').onclick=()=>$('#editCoverFile').click();imageInput('#editCoverFile',url=>{if(editing){editing.cover=url;refreshEditPreview()}});
 $('#editLabel').onclick=()=>$('#editLabelFile').click();imageInput('#editLabelFile',url=>{if(editing){editing.labelImage=url;refreshEditPreview()}});
 let current=0;function renderListening(){let list=$('#listenTracks');list.innerHTML='';if(!records.length){$('#nowPlaying').textContent='No records yet';return}if(current<0||current>=records.length)current=0;records.forEach((r,i)=>{let b=document.createElement('button');b.className='trackpick'+(i===current?' active':'');b.textContent=r.name||'Untitled';b.onclick=()=>{current=i;selectRecord()};list.append(b)});selectRecord()}
-let activeAudio=null,platterSpin=null,platterAngle=0;function readPlatterAngle(){const tr=getComputedStyle($('#platter')).transform;if(!tr||tr==='none')return platterAngle;const m=new DOMMatrixReadOnly(tr);return Math.atan2(m.b,m.a)*180/Math.PI}function spinPlatter(){const disc=$('#platter');if(platterSpin)platterSpin.cancel();const from=readPlatterAngle();platterSpin=disc.animate([{transform:`rotate(${from}deg)`},{transform:`rotate(${from+360}deg)`}],{duration:2200,iterations:Infinity,easing:'linear'});disc.classList.add('playing')}function pausePlatter(){const disc=$('#platter');if(platterSpin){platterAngle=readPlatterAngle();platterSpin.cancel();platterSpin=null}disc.style.transform=`rotate(${platterAngle}deg)`;disc.classList.remove('playing')}function startPlayback(){if(activeAudio)activeAudio.pause();const r=records[current];if(!r)return;spinPlatter();$('#needle').classList.add('on');const track=(r.tracks||[]).find(t=>t&&t.preview);if(track&&track.preview){activeAudio=new Audio(track.preview);activeAudio.play().catch(()=>{})}}function selectRecord(){let r=records[current];if(!r)return;$('#nowPlaying').textContent=r.name+' · '+(r.artist||'');$$('.trackpick').forEach((b,i)=>b.classList.toggle('active',i===current));$('#platter').style.removeProperty('--l');$('#platter').style.setProperty('--disc-color',r.disc||'#171717');$('#platter').style.setProperty('--c',r.label||'#f1f2f4');$('#platter').style.setProperty('--d',r.disc||'#171717');void 'radial-gradient(circle,'+(r.label||'#c5bca9')+' 0 3%,#202020 3.5% 5%,#333 5.5% 6%,#'+(r.disc||'#111').replace('#','')+' 6.5% 70%,#555 71% 72%,#222 73%)';}
+let activeAudio=null,platterSpin=null,platterAngle=0;function readPlatterAngle(){const tr=getComputedStyle($('#platter')).transform;if(!tr||tr==='none')return platterAngle;const m=new DOMMatrixReadOnly(tr);return Math.atan2(m.b,m.a)*180/Math.PI}function spinPlatter(){const disc=$('#platter');if(platterSpin)platterSpin.cancel();const from=readPlatterAngle();platterSpin=disc.animate([{transform:`rotate(${from}deg)`},{transform:`rotate(${from+360}deg)`}],{duration:2200,iterations:Infinity,easing:'linear'});disc.classList.add('playing')}function pausePlatter(){const disc=$('#platter');if(platterSpin){platterAngle=readPlatterAngle();platterSpin.cancel();platterSpin=null}disc.style.transform=`rotate(${platterAngle}deg)`;disc.classList.remove('playing')}function startPlayback(){if(activeAudio)activeAudio.pause();const r=records[current];if(!r)return;spinPlatter();$('#needle').classList.add('on');const track=(r.tracks||[]).find(t=>t&&t.preview);if(track&&track.preview){activeAudio=new Audio(track.preview);activeAudio.play().catch(()=>{})}}function selectRecord(){let r=records[current];if(!r)return;$('#nowPlaying').textContent=r.name+' · '+(r.artist||'');$$('.trackpick').forEach((b,i)=>b.classList.toggle('active',i===current));$('#platter').style.setProperty('--l',r.cover?'url('+r.cover+')':'none');$('#platter').style.setProperty('--disc-color',r.disc||'#171717');$('#platter').style.setProperty('--c',r.label||'#f1f2f4');$('#platter').style.setProperty('--d',r.disc||'#171717');void 'radial-gradient(circle,'+(r.label||'#c5bca9')+' 0 3%,#202020 3.5% 5%,#333 5.5% 6%,#'+(r.disc||'#111').replace('#','')+' 6.5% 70%,#555 71% 72%,#222 73%)';}
 $('#play').onclick=()=>startPlayback();$('#pause').onclick=()=>{pausePlatter();if(activeAudio)activeAudio.pause()};$('#next').onclick=()=>{current=(current+1)%records.length;selectRecord()};$('#previous').onclick=()=>{current=(current-1+records.length)%records.length;selectRecord()};$('#eject').onclick=()=>{if(activeAudio){activeAudio.pause();activeAudio=null}pausePlatter();platterAngle=0;$('#platter').style.transform='rotate(0deg)';$('#needle').classList.remove('on');$('#nowPlaying').textContent='Choose a record'};
 const shared=new URLSearchParams(location.hash.slice(1)).get('shared');if(shared){try{const incoming=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(shared)))));if(incoming&&incoming.name){incoming.id='shared-'+Date.now();incoming.visibility='private';records.unshift(incoming);persist();history.replaceState(null,'',location.pathname);showView('library')}}catch(e){}}persist();startStudio();renderLibrary();
 $('#audioFiles').onchange=e=>{[...e.target.files].forEach(f=>draft.tracks.push({trackId:f.name+f.size,title:f.name.replace(/\.[^.]+$/,''),artist:'',preview:URL.createObjectURL(f)}));renderSelected();e.target.value=''};
