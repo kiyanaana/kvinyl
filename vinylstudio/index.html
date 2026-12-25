@@ -818,9 +818,9 @@ $('#deleteRecord').onclick=()=>{if(!editing||editing.welcome)return;records=reco
 $('#editCover').onclick=()=>$('#editCoverFile').click();imageInput('#editCoverFile',url=>{if(editing){editing.cover=url;refreshEditPreview()}});
 $('#editLabel').onclick=()=>$('#editLabelFile').click();imageInput('#editLabelFile',url=>{if(editing){editing.labelImage=url;refreshEditPreview()}});
 function openListeningRecord(index,autoplay=false){if(index<0||index>=records.length)return;const record=records[index];const params=new URLSearchParams({record:record.id||''});if(autoplay)params.set('autoplay','1');location.href='/kvinyl/listeningroom/?'+params.toString()}
-const shared=new URLSearchParams(location.hash.slice(1)).get('shared');if(shared){try{const incoming=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(shared)))));if(incoming&&incoming.name){incoming.id='shared-'+Date.now();incoming.visibility='private';records.unshift(incoming);persist();showView('library')}}catch(e){}}persist();startStudio();renderLibrary();if(location.pathname.startsWith('/kvinyl/vinylstudio')){showView('studio')}else if(shared||location.pathname.startsWith('/kvinyl/library')){showView('library')}else{showView('home')}
+const legacyShared=new URLSearchParams(location.hash.slice(1)).get('shared');if(legacyShared){location.replace('/kvinyl/unboxing/#vinyl='+encodeURIComponent(legacyShared))}else{persist();startStudio();renderLibrary();if(location.pathname.startsWith('/kvinyl/vinylstudio')){showView('studio')}else if(location.pathname.startsWith('/kvinyl/library')){showView('library')}else{showView('home')}}
 $('#audioFiles').onchange=e=>{[...e.target.files].forEach(f=>draft.tracks.push({trackId:f.name+f.size,title:f.name.replace(/\.[^.]+$/,''),artist:'',preview:URL.createObjectURL(f)}));renderSelected();e.target.value=''};
-window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#shared='))location.reload()});
+window.addEventListener('hashchange',()=>{const legacy=new URLSearchParams(location.hash.slice(1)).get('shared');if(legacy)location.replace('/kvinyl/unboxing/#vinyl='+encodeURIComponent(legacy))});
 </script><script>
 (()=> {
  const button=document.getElementById('menuToggle');
