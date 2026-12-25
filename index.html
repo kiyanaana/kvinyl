@@ -314,6 +314,19 @@ body,button,input,textarea{font-family:-apple-system,BlinkMacSystemFont,"SF Pro 
 @media(max-width:760px){.factory-scene{width:90vw;height:260px}.pv-lathe{width:180px;height:180px}.pv-press-frame{transform:scale(.8)}.pv-record-turn,.pv-record-qc{width:150px}}
 @media(prefers-reduced-motion:reduce){.pv-stage *{animation-duration:8s!important}}
 
+
+/* Warm the interface: replace the cool blue UI accents with muted oxblood. */
+:root{--blue:#a4473b}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#a4473b66}
+.nav.active{background:#f1e9e5;color:#8f3d34}
+.back,.plain,.upload,.note-toggle{color:#a4473b}
+.stepdot.active,.progress i{background:#a4473b}
+.field:focus{border-color:#a4473b;box-shadow:0 0 0 4px #a4473b18}
+.primary,.smallbtn{background:#292725;color:#fff}
+.primary:hover,.smallbtn:hover{background:#48413d}
+.swatch.active{outline-color:#a4473b}
+.privacy-option.active{background:#a4473b;border-color:#a4473b;color:#fff}
+.songresult button.added{background:#f1e9e5;color:#8f3d34;border-color:#e5d0c9}
 </style></head>
 <body class="menu-closed"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" title="Open menu">☰</button><div id="app">
 <aside class="sidebar" id="sidebar"><div class="brand">THE VINYL ROOM</div>
