@@ -120,7 +120,7 @@ button:hover,.listen:hover{transform:translateY(-2px);background:#333}
   sleeve.style.transform='perspective(1100px) translate3d(calc(-50% + '+(offset+scene.clientWidth*.72+180)+'px),calc(-50% - 24px),0) rotateZ(11deg) rotateY(24deg) scale(.97)';
   sleeve.style.boxShadow='30px 28px 42px #0002';sleeve.style.opacity='0';sleeve.style.pointerEvents='none';
   hint.textContent='';$('progress').style.opacity='0';
-  setTimeout(()=>{sleeve.hidden=true;sleeve.style.display='none';$('heading').textContent='the sleeve is off. the record is yours.';$('subtitle').textContent='would you like to listen to it?';noteStage.classList.add('visible');},1120);
+  sleeve.addEventListener('transitionend',function removeSleeve(e){if(e.propertyName!=='transform')return;sleeve.removeEventListener('transitionend',removeSleeve);sleeve.hidden=true;sleeve.style.display='none';$('heading').textContent='the sleeve is off. the record is yours.';$('subtitle').textContent='would you like to listen to it?';noteStage.classList.add('visible');},{once:false});setTimeout(()=>{if(sleeve.hidden)return;sleeve.hidden=true;sleeve.style.display='none';$('heading').textContent='the sleeve is off. the record is yours.';$('subtitle').textContent='would you like to listen to it?';noteStage.classList.add('visible');},1050);
  };
  sleeve.addEventListener('pointerdown',e=>{if(done)return;e.preventDefault();dragging=true;startX=e.clientX-offset;startY=e.clientY;sleeve.setPointerCapture(e.pointerId);sleeve.style.transition='none';sleeve.style.cursor='grabbing'});
  sleeve.addEventListener('pointermove',e=>{if(!dragging||done)return;const dx=e.clientX-startX,dy=e.clientY-startY;setOffset(dx,dy);if(offset>maxPull()*.08)hint.innerHTML='<strong>keep sliding…</strong> the paper is coming away';});
