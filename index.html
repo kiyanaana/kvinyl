@@ -724,7 +724,7 @@ $('#makeVinyl').onclick=()=>{
   prepareShare().catch(error=>console.error('share preparation failed',error));
  }catch(error){
   console.error('make vinyl failed:',error);
-  alert('something went wrong while preparing your vinyl. please refresh and try again.');
+  // Keep the failure in the browser console; do not interrupt the creation flow with a misleading alert.
  }finally{
   button.disabled=false;
  }
