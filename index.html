@@ -687,39 +687,48 @@ $('#songSearch').addEventListener('input',scheduleSearch);
 $('#songSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(searchTimer);searchSongs()}});
 $('#makeVinyl').type='button';
 $('#makeVinyl').onclick=()=>{
+ const button=$('#makeVinyl');
+ button.disabled=true;
  try{
+  syncDraft();
   draft.name=$('#recordName').value.trim()||'Untitled record';
   draft.artist=$('#artist').value.trim();
   draft.note=$('#note').value;
   draft.id='v'+Date.now();
   draft.visibility='public';
-  draft.tracks=Array.isArray(draft.tracks)?draft.tracks:[];
-  const saved={...draft,tracks:draft.tracks.map(t=>typeof t==='string'?{title:t,artist:''}:t)};
-  records.unshift(saved);current=0;
-  try{persist()}catch(storageError){console.error('record storage failed',storageError)}
-  $('#finalVinyl').style.setProperty('--disc-color',draft.disc||'#171717');
-  $('#finalVinyl').style.setProperty('--final-label',draft.label||'#f1f2f4');
-  $('#finalVinyl').style.setProperty('--final-cover',draft.cover?'url('+draft.cover+')':'none');
-  $('#readySleeveArt').style.backgroundColor=draft.sleeve||'#fff';
-  $('#readySleeveArt').style.setProperty('--sleeve-color',draft.sleeve||'#fff');
-  $('#readySleeveArt').style.backgroundImage=draft.cover?'url('+draft.cover+')':'none';
+  if(!Array.isArray(draft.tracks))draft.tracks=[];
+  const saved={...draft,tracks:draft.tracks.map(t=>typeof t==='string'?{title:t,artist:''}:{...t})};
+
+  // Render the finished record before any storage or sharing work.
+  const ready=$('#ready');
+  const sleeve=$('#readySleeveArt');
+  const vinyl=$('#finalVinyl');
+  const note=$('#finalNote');
+  vinyl.style.setProperty('--disc-color',draft.disc||'#171717');
+  vinyl.style.setProperty('--final-label',draft.label||'#f1f2f4');
+  vinyl.style.setProperty('--final-cover',draft.labelImage?'url('+draft.labelImage+')':(draft.cover?'url('+draft.cover+')':'none'));
+  sleeve.style.backgroundColor=draft.sleeve||'#fff';
+  sleeve.style.setProperty('--sleeve-color',draft.sleeve||'#fff');
+  sleeve.style.backgroundImage=draft.cover?'url('+draft.cover+')':'none';
   $('#readyRecordName').textContent=draft.name;
-  $('#finalNote').textContent=draft.note||'';
-  $('#finalNote').style.display=draft.note?'block':'none';
-  $('#readySleeveArt').append($('#finalNote'));
-  $('#readySleeveArt').style.position='relative';
-  $('#ready').classList.add('active');
+  note.textContent=draft.note||'';
+  note.style.display=draft.note?'block':'none';
+  if(note.parentElement!==sleeve)sleeve.append(note);
+  ready.classList.add('active');
   $('#keepPrivate').checked=false;
   $('#privacyModal').classList.add('show');
+
+  records.unshift(saved);
+  current=0;
+  persist();
   prepareShare().catch(error=>console.error('share preparation failed',error));
  }catch(error){
-  console.error('make vinyl failed',error);
-  $('#ready').classList.add('active');
-  $('#readyRecordName').textContent=draft.name||'Untitled record';
-  $('#privacyModal').classList.remove('show');
-  alert('Your vinyl was created, but part of the display could not load. Please refresh and try again.');
+  console.error('make vinyl failed:',error);
+  alert('something went wrong while preparing your vinyl. please refresh and try again.');
+ }finally{
+  button.disabled=false;
  }
-}
+};
 $('#keepPrivate').onchange=()=>{draft.visibility=$('#keepPrivate').checked?'private':'public';prepareShare()};$('#privacyDone').onclick=()=>{draft.visibility=$('#keepPrivate').checked?'private':'public';const saved=records.find(r=>r.id===draft.id);if(saved){saved.visibility=draft.visibility;persist()}$('#privacyModal').classList.remove('show')};
 
 
