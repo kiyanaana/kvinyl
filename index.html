@@ -30,7 +30,7 @@ h1{font-size:34px;letter-spacing:-.03em;margin:0 0 20px}h3{margin:18px 0 8px;fon
 .disc{--d:#111;--l:#e9e2d3;--i:none;aspect-ratio:1;border-radius:50%;position:relative;background:repeating-radial-gradient(circle,#0000 0 2px,#ffffff17 2.6px,#00000030 3.4px,#0000 4px),var(--d);box-shadow:0 14px 30px #0004,inset 0 0 0 2px #ffffff30,inset 0 0 0 9px #0002}
 .disc:before{content:"";position:absolute;inset:32%;border-radius:50%;background:var(--i) center/cover,var(--l);box-shadow:0 0 0 7px #0003}
 .disc:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fff 0 1.6%,#999 1.7% 2.1%,#0000 2.3%),conic-gradient(from 25deg,#fff0,#ffffff45 7%,#fff0 17%,#fff0 50%,#ffffff35 58%,#fff0 68%,#fff0)}
-.spin{animation:spin 1.8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 1.8s linear infinite}.spin.paused{animation-play-state:paused}@keyframes spin{to{transform:rotate(360deg)}}
 .sw{width:34px;height:34px;padding:0;border:3px solid #fff;box-shadow:0 0 0 1px #bbb}.sw.on{box-shadow:0 0 0 3px #0071e3}
 #make{text-align:center}
 .scene{position:relative;width:min(420px,86vw);aspect-ratio:1;margin:20px auto}
@@ -313,7 +313,7 @@ let current=0,track=0;
 const audio=new Audio();
 const rec=()=>records[current];
 const say=t=>$('#now').textContent=t;
-function running(on){$('#platter').classList.toggle('spin',on);$('#arm').classList.toggle('on',on);$('#play').textContent=on?'Pause':'Play'}
+function running(on){const platter=$('#platter');if(on){platter.classList.add('spin');platter.classList.remove('paused')}else if(platter.classList.contains('spin')){platter.classList.add('paused')}$('#arm').classList.toggle('on',on);$('#play').textContent=on?'Pause':'Play'}
 function stop(){audio.pause();running(false)}
 async function fresh(t){
   if(t.preview&&t.preview.startsWith('blob:'))return;
