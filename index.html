@@ -698,6 +698,22 @@ body,button,input,textarea,select{font-family:-apple-system,BlinkMacSystemFont,"
  #library .albumtools button{font-size:10px}
 }
 
+
+/* Quieter accent treatment: blue is now a restrained secondary detail, not the interface colour. */
+:root{--blue:#74818a;--accent:#74818a}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #74818a66;outline-offset:3px}
+.nav.active{background:#f1efeb!important;color:#343331!important;font-weight:600}
+.stepdot.active{background:#77736d!important}
+.field:focus{border-color:#a6a19a!important;box-shadow:0 0 0 3px #a6a19a1a!important}
+.primary,.smallbtn,.readyactions .primary{background:#242321!important;border-color:#242321!important;color:#fff!important}
+.primary:hover,.smallbtn:hover{background:#45433f!important;border-color:#45433f!important}
+.back,.plain,.upload,.note-toggle{color:#77736d!important}
+.swatch.active{outline:2px solid #77736d!important;outline-offset:3px}
+.process-copy .progress i,.progress i{background:#77736d!important}
+.privacy-option.active{background:#343331!important;border-color:#343331!important;color:#fff!important}
+.songresult button.added{background:#f1efeb!important;color:#55514b!important;border-color:#ddd8cf!important}
+.albumtools button{color:#77736d!important}
+
 </style></head>
 <body class="menu-closed"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" title="Open menu">☰</button><div id="app">
 <aside class="sidebar" id="sidebar"><div class="brand">THE VINYL ROOM</div>
