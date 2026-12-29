@@ -592,6 +592,47 @@ button.primary,button.secondary,.smallbtn,.upload,.visibility button{border-radi
   .albumgrid{gap:15px 9px}
   .albummeta{font-size:10px}
 }
+
+/* mobile unboxing: give the finished record a deliberate, spacious reveal */
+@media(max-width:760px){
+  #ready.ready{
+    position:absolute;inset:0;min-height:0;height:100%;overflow-x:hidden;overflow-y:auto;
+    justify-content:flex-start;gap:12px;
+    padding:calc(68px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));
+    -webkit-overflow-scrolling:touch;
+  }
+  #ready .ready-sleeve{
+    flex:none;width:min(88vw,420px);height:auto;aspect-ratio:1.48;
+    margin:4px 0 2px;
+  }
+  #ready .ready-sleeve-art{
+    width:61%;height:auto;aspect-ratio:1;left:1%;top:50%;
+    transform:translateY(-50%);
+  }
+  #ready .readyvinyl{
+    width:min(54vw,220px);height:auto;aspect-ratio:1;
+    right:1%;top:50%;left:auto;transform:translateY(-50%);
+  }
+  #ready .ready-record-name{max-width:100%;padding:0 8px;overflow-wrap:anywhere;line-height:1.4}
+  #ready h2{font-size:23px!important;line-height:1.2;text-align:center;margin:0 0 2px}
+  #ready .readyactions{width:min(100%,360px);gap:9px}
+  #ready .shareline{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #ready .shareline button{min-width:0;padding:11px 9px;font-size:12px}
+  #ready .readyactions>button{min-height:44px}
+  #ready .backtoedit{min-height:40px}
+}
+@media(max-width:390px){
+  #ready.ready{padding-left:14px;padding-right:14px;gap:10px}
+  #ready .ready-sleeve{width:min(90vw,370px);aspect-ratio:1.42}
+  #ready .readyvinyl{width:min(53vw,195px)}
+  #ready .shareline{grid-template-columns:1fr}
+}
+@media(max-height:700px) and (max-width:760px){
+  #ready.ready{gap:8px;padding-top:calc(58px + env(safe-area-inset-top))}
+  #ready .ready-sleeve{width:min(72vw,330px);aspect-ratio:1.6}
+  #ready .readyvinyl{width:min(42vw,175px)}
+  #ready h2{font-size:20px!important}
+}
 </style></head>
 <body class="menu-closed"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" title="Open menu">☰</button><div id="app">
 <aside class="sidebar" id="sidebar">
